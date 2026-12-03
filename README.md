@@ -206,7 +206,7 @@ npx tsc --noEmit
 
 ---
 
-## 📝 License
+## License
 
 Private project for **Unity University — Dept. of Computer Science — Intro to AI ** exam preparation.
 
