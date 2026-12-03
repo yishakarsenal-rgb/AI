@@ -171,7 +171,7 @@ ai-exam-prep/
 
 ---
 
-## 🌙 Theming
+## Theming
 
 - **Light** (default) / **Dark** mode toggle in navbar
 - Persists to `localStorage` (`theme: 'light' | 'dark'`)
