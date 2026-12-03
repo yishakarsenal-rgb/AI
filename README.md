@@ -112,7 +112,7 @@ ai-exam-prep/
 
 ---
 
-## 📖 Content Overview
+## Content Overview
 
 ### Chapter 1 — Introduction to AI
 
