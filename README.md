@@ -180,7 +180,7 @@ ai-exam-prep/
 
 ---
 
-## 💾 Data Persistence Schema
+## Data Persistence Schema
 
 ```typescript
 interface StoredProgress {
