@@ -7,6 +7,7 @@ A comprehensive, interactive study platform for the **Artificial Intelligence** 
 ## ✨ Features
 
 ### 📚 Study Notes (2 Chapters, 14 Sections)
+
 - **Chapter 1 — Introduction to AI** (7 sections)
   - Intelligence vs. AI, History & Foundations, Natural vs. Artificial Intelligence
   - AI Advocators & Four Approaches, Types of AI (Functionality & Capability)
@@ -18,12 +19,14 @@ A comprehensive, interactive study platform for the **Artificial Intelligence** 
 Each section includes: structured blocks, comparison tables, timelines, code snippets, and **key takeaways** for quick review.
 
 ### 🎯 Practice Quiz Engine (160 Questions Total)
+
 | Chapter | True/False | Multiple Choice | Fill-in-the-Blank | **Total** |
-|---------|-----------|-----------------|-------------------|-----------|
-| Ch. 1   | 30        | 40              | 10                | **80**    |
-| Ch. 2   | 30        | 40              | 10                | **80**    |
+| ------- | ---------- | --------------- | ----------------- | --------- |
+| Ch. 1   | 30         | 40              | 10                | **80**    |
+| Ch. 2   | 30         | 40              | 10                | **80**    |
 
 **Question Features:**
+
 - **Instant feedback** in Practice mode with detailed explanations
 - **Exam Simulator** mode with timer and deferred grading
 - **Fill-in-the-blank** with fuzzy matching (accepted variants)
@@ -32,12 +35,14 @@ Each section includes: structured blocks, comparison tables, timelines, code sni
 - **Two view modes**: Focus (1-by-1 with navigator) or List (all questions)
 
 ### 💾 Persistent Progress
+
 - Dark/Light theme preference
 - Reviewed section checkmarks per chapter
 - Quiz answers, flags, fill drafts, and mode state
 - All saved to `localStorage` — survives browser restarts
 
 ### 🎨 Polished UI/UX
+
 - Responsive design (mobile → desktop)
 - Dark mode with system preference detection
 - Accessible color contrasts, focus states, keyboard navigation
@@ -96,50 +101,54 @@ ai-exam-prep/
 
 ## 🛠 Tech Stack
 
-| Layer | Technology |
-|-------|------------|
-| Framework | **Next.js 14** (App Router) |
-| Language | **TypeScript** (strict mode) |
-| UI | **React 18** + **Tailwind CSS 3.4** |
-| State | React hooks + `localStorage` |
-| Icons | Custom inline SVGs (zero deps) |
-| Linting | ESLint (Next.js config) |
+| Layer     | Technology                          |
+| --------- | ----------------------------------- |
+| Framework | **Next.js 14** (App Router)         |
+| Language  | **TypeScript** (strict mode)        |
+| UI        | **React 18** + **Tailwind CSS 3.4** |
+| State     | React hooks + `localStorage`        |
+| Icons     | Custom inline SVGs (zero deps)      |
+| Linting   | ESLint (Next.js config)             |
 
 ---
 
 ## 📖 Content Overview
 
 ### Chapter 1 — Introduction to AI
-| Section | Key Topics |
-|---------|------------|
-| 1.1 | Intelligence definition, AI definition, intelligent behavior, why study AI |
-| 1.2 | Interdisciplinary foundations (Philosophy → CS), timeline 1943–1995 |
-| 1.3 | AI vs. NI comparison tables (permanence, creativity, cost, sensory) |
-| 1.4 | Strong/Weak AI, 4 Goals, 2×2 Approaches (Humanistic vs. Rationalist) |
-| 1.5 | 4 Functionality types (Reactive → Self-Aware), 3 Capability types (ANI/AGI/ASI) |
-| 1.6 | 7 AI areas, 4 industry application domains, $40B investment stat |
-| 1.7 | Expert Systems vs. ML (Declarative vs. Procedural), 3 driving forces (Data, GPUs, Algorithms) |
+
+| Section | Key Topics                                                                                    |
+| ------- | --------------------------------------------------------------------------------------------- |
+| 1.1     | Intelligence definition, AI definition, intelligent behavior, why study AI                    |
+| 1.2     | Interdisciplinary foundations (Philosophy → CS), timeline 1943–1995                           |
+| 1.3     | AI vs. NI comparison tables (permanence, creativity, cost, sensory)                           |
+| 1.4     | Strong/Weak AI, 4 Goals, 2×2 Approaches (Humanistic vs. Rationalist)                          |
+| 1.5     | 4 Functionality types (Reactive → Self-Aware), 3 Capability types (ANI/AGI/ASI)               |
+| 1.6     | 7 AI areas, 4 industry application domains, $40B investment stat                              |
+| 1.7     | Expert Systems vs. ML (Declarative vs. Procedural), 3 driving forces (Data, GPUs, Algorithms) |
 
 ### Chapter 2 — Intelligent Agents
-| Section | Key Topics |
-|---------|------------|
-| 2.1 | Turing Test (4 capabilities), IA definition, percepts/actions, agent function f:P*→A |
-| 2.2 | PEAS framework, Taxi driver example, 5 application agents table |
-| 2.3 | 6 Environment dimensions, 6-environment property matrix |
-| 2.4 | Rationality ≠ Omniscience, Bounded Rationality (Simon 1957), Agent = Architecture + Program |
-| 2.5 | All 8 agent types with pseudocode, comparison table, examples |
+
+| Section | Key Topics                                                                                  |
+| ------- | ------------------------------------------------------------------------------------------- |
+| 2.1     | Turing Test (4 capabilities), IA definition, percepts/actions, agent function f:P\*→A       |
+| 2.2     | PEAS framework, Taxi driver example, 5 application agents table                             |
+| 2.3     | 6 Environment dimensions, 6-environment property matrix                                     |
+| 2.4     | Rationality ≠ Omniscience, Bounded Rationality (Simon 1957), Agent = Architecture + Program |
+| 2.5     | All 8 agent types with pseudocode, comparison table, examples                               |
 
 ---
 
 ## 🎮 Quiz Engine Deep Dive
 
 ### Practice Mode (Default)
+
 - Answer TF/MCQ → instant correct/incorrect feedback
 - Fill-in-blank → type answer → click **Check** (Enter key works)
 - Explanation revealed immediately
 - Progress stats update live by type
 
 ### Exam Simulator Mode
+
 - Timer starts on mode switch
 - No instant feedback — all answers hidden
 - Fill drafts auto-saved
@@ -147,12 +156,14 @@ ai-exam-prep/
 - Review mistakes using **Incorrect** filter
 
 ### Question Navigator (Focus Mode)
+
 - 8×10 grid palette (up to 80 questions)
 - Color coding: 🟢 Correct, 🔴 Incorrect, 🔵 Answered, 🟡 Flagged, ⚪ Unanswered
 - Click any cell to jump, ring highlight on current
 - Sticky sidebar on desktop
 
 ### Filters & Controls
+
 - **Type**: All / True-False (30) / Multiple Choice (40) / Fill-in-Blank (10)
 - **Status**: All / Unanswered / Incorrect / Flagged
 - **View**: Focus (1-by-1) / List (all expanded)
@@ -173,8 +184,8 @@ ai-exam-prep/
 
 ```typescript
 interface StoredProgress {
-  theme: 'light' | 'dark';
-  reviewedSections: Record<1 | 2, string[]>;  // section IDs checked off
+  theme: "light" | "dark";
+  reviewedSections: Record<1 | 2, string[]>; // section IDs checked off
   quizState: Record<1 | 2, ChapterQuizState>; // answers, flags, fill drafts, mode
 }
 ```
@@ -197,16 +208,12 @@ npx tsc --noEmit
 
 ## 📝 License
 
-Private project for **Unity University — Dept. of Computer Science — Intro to AI (Zebiba Yesuf)** midterm preparation.
+Private project for **Unity University — Dept. of Computer Science — Intro to AI ** exam preparation.
 
 ---
 
 ## 🤝 Acknowledgments
 
-- Course material: **Unity University — Intro to AI (Zebiba Yesuf)**
+- Course material: **Unity University — Intro to AI **
 - Framework: **Next.js**, **React**, **Tailwind CSS**
 - Icons: Custom inline SVGs inspired by Heroicons
-
----
-
-**Good luck on your exam!** 🎓
