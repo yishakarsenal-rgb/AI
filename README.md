@@ -212,7 +212,7 @@ Private project for **Unity University — Dept. of Computer Science — Intro t
 
 ---
 
-## 🤝 Acknowledgments
+## Acknowledgments
 
 - Course material: **Unity University — Intro to AI **
 - Framework: **Next.js**, **React**, **Tailwind CSS**
