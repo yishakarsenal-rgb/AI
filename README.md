@@ -138,7 +138,7 @@ ai-exam-prep/
 
 ---
 
-## 🎮 Quiz Engine Deep Dive
+## Quiz Engine Deep Dive
 
 ### Practice Mode (Default)
 
