@@ -194,7 +194,7 @@ Key: `ai-midterm-prep-v1`
 
 ---
 
-## 🧪 Development
+## Development
 
 ```bash
 # Lint
