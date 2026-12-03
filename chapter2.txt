@@ -1,0 +1,272 @@
+Chapter Two
+Intelligent Agents
+Intelligent Agents (IA)
+• The Turing test (The Imitation Game): Operational definition of intelligence.
+
+Computer needs to possess: Natural language processing, Knowledge representation, Automated reasoning, and Machine learning
+Intelligent Agents (IA)…
+• One time Turing test
+– AI System: hello My Name is ChatBot, what is your name?
+– Interrogator : Lawrent
+– AI System : Nice to meet you Lawrent
+– Interrogator: Can you test the Turing Test?
+– AI System : You be the Judge of that Lawrent
+– Interrogator: Tell me about yourself
+– AI System: I am an Artificial Linguistic Entity
+– Interrogator: Sorry, you just failed the Turing test
+Intelligent Agents (IA)…
+• Personal View of AI
+–I want to build a robot that will
+• Clean my house
+• Cook when I don not want to
+• Wash my clothes
+• Cut my hair
+• Take a note when I am in a meeting
+• Do things the things that I don’t feel like doing
+Intelligent Agents (IA)…
+• IA:- Anything that can be viewed as perceiving its environment through sensors and acting upon that environment through its effectors to maximize progress towards its goals.
+– The set of inputs at a given time is called a percept.
+– The sequence of percept influence the action of an agent. Action is operations involving an effectors .
+– Agent can gave a goal which is tries to achieve.
+– The performance measure is used to evaluate an agent.
+•
+2.1 An agent and its environment
+sensors
+percepts
+<w:tab w:val="left" w:pos="9444"/></w:tabs><w:spacing w:before="0" w:after="0" w:line="576" w:lineRule="atLeast"/><w:ind w:left="610"/><w:rPr><w:sz w:val="48"/><w:szCs w:val="48"/></w:rPr></w:pPr><w:r><w:rPr><w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:eastAsia="Times New Roman" w:cs="Times New Roman"/><w:b w:val="0"/><w:bCs w:val="0"/><w:color w:val="000000"/><w:sz w:val="48"/><w:szCs w:val="48"/></w:rPr><w:t xml:space="preserve">environment</w:r><w:r><w:rPr><w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:eastAsia="Times New Roman" w:cs="Times New Roman"/><w:b w:val="0"/><w:bCs w:val="0"/><w:color w:val="000000"/><w:sz w:val="48"/><w:szCs w:val="48"/></w:rPr><w:t xml:space="preserve">?
+agent
+actions
+effectors
+Intelligent Agents (IA)…
+• The agent perceives its environment via sensors and acts in that environment with its effectors. Properties:
+– Autonomous
+– Interacts with other agents plus the environment
+– Reactive to the environment
+– Goal-directed
+• An autonomous agent decides autonomously which action to take in the current situation to maximize progress towards its goals.
+Behavior and performance of IAs
+• The behavior and the performance of an agent is evaluated in terms of the agent function.
+• The agent function implements a mapping from perception history to action
+• Perception (sequence) to Action Mapping: f : P* → A
+– Ideal mapping: specifies which actions an agent ought to take at any point in time
+– Description: Look-Up-Table, Closed Form, etc.
+– Performance measure: a subjective measure to characterize how successful an agent is (e.g., speed, power usage, accuracy, money, etc.)
+– (degree of) Autonomy: to what extent is the agent able to make decisions and take actions on its own?
+Intelligent Agents (IA)…
+• Knowledge of Environment (World)
+– Different to sensory information from environment
+• World knowledge can be (pre)-programmed in
+– Can also be updated/inferred by sensory information
+• Using knowledge to inform choice of actions:
+– Use knowledge of current state of the world
+– Use knowledge of previous states of the world
+– Use knowledge of how its actions change the world
+• Example of agent :
+– Chess agent
+• World knowledge is the board state (all the pieces)
+• Sensory information is the opponents move
+• It’s moves also change the board state
+– Human : sensor(eye, ears, skins, taste). effectors (Hand, fingers , legs, mouth)
+– Robot: sensor (camera, infrared,..), effectors (gripper, wheel, speaker,.)
+– Soft ware agent : function as sensor and actuator
+Task of the Environment
+• The are four elements to take account when designing an agent to solve a particular problem
+• PEAS
+– Performance: measure the success of an agents behaviour
+– Environment: where an agent operates
+– Actuator: agent acts with in its environment
+– Sensor: the agent senses its environment
+• E.g. Taxi driver
+– P: safe, fast, legal, maximize profit
+– E:road, other traffic, customer, pedestrian
+– A: brake, accelerator, signal, horn, steering wheel
+– S: camera, sonar, speedometer, GPS, odometer, engin sensor, keyboard.
+Details of the Environment
+• Must take into account:
+– some qualities of the world
+• Imagine:
+– A robot in the real world
+– A software agent dealing with web data streaming in
+• considerations:
+– Accessibility, Determinism
+– Episodes
+– Dynamic/Static, Discrete/Continuous
+Accessibility of Environment
+• Is everything an agent requires to choose its actions available to it via its sensors?
+–If so, the environment is fully accessible –E.g. Chess
+• If not, parts of the environment are inaccessible
+–Agent must make informed guesses about world
+–E.g. Poker ,taxi driver, medical, image analysis
+Determinism in the Environment
+• Does the change in world state
+– Depend only on current state and agent’s action?
+– E.g. Chess, image analysis
+• Non-deterministic environments
+– Have aspects beyond the control of the agent
+– Utility functions have to guess at changes in world
+– People moved chairs to block its path
+– E.g. Card game, medical diagnosis, taxi-driver
+Episodic Environments
+• Episodic: The agent’s experience is divided into independent “episodes,” each episode consisting of agent perceiving and then acting. Quality of action depends just on the episode itself, because subsequent episodes do not depend on what actions occur in previous episodes. → Do not need to think ahead
+• E.g. image analysis
+• Is the choice of current action
+– Dependent on previous actions?
+– If not, then the environment is episodic
+• In non-episodic/ sequential environments:
+– Agent has to plan ahead:
+• Current choice will affect future actions
+– E.g. Taxi driver, puzzle, poker, medical
+Static or Dynamic Environments
+• Static environments don’t change
+– While the agent is deliberating over what to do
+– E.g. puzzle
+• Dynamic environments do change
+– So agent should/could consult the world when choosing actions
+– Alternatively: anticipate the change during deliberation
+– Alternatively: make decision very fast
+– E.g. Taxi driver, medical, image analysis
+Examples of agents in different types of applications
+Agent type
+Percepts
+Actions
+Goals
+Environment
+Medical diagnosis system
+Symptoms, findings, patient&apos;s answers
+Questions, tests, treatments
+Healthy patients, minimize costs
+Patient, hospital
+Satellite image analysis system
+Pixels of varying intensity, color
+Print a categorization of scene
+Correct categorization
+Images from orbiting satellite
+Part-picking robot
+Pixels of varying intensity
+Pick up parts and sort into bins
+Place parts in correct bins
+Conveyor belts with parts
+Refinery controller
+Temperature, pressure readings
+Open, close valves; adjust temperature
+Maximize purity, yield, safety
+Refinery
+Interactive English tutor
+Typed words
+Print exercises, suggestions, corrections
+Maximize student&apos;s score on test
+Set of students
+16
+2.3 Acting of Intelligent Agents (Rationality)
+• An Intelligent Agent must sense, must act, and must be autonomous (to some extent). It also must be rational.
+• AI is about building rational agents. An agent is something that perceives and acts. A rational agent always does the right thing.
+1. What are the functionalities (goals)?
+2. What are the components?
+3. How do we build them?
+Rationality
+• Perfect Rationality assumes that the rational agent knows all and will take the action that maximizes her utility. Human beings do not satisfy this definition of rationality.
+• Rational Action is the action that maximizes the expected value of the performance measure given the percept sequence to date.
+Rationality…
+• However, a rational agent is not omniscient. It does not know the actual outcome of its actions, and it may not know certain aspects of its environment. Therefore rationality must take into account the limitations of the agent.
+• The agent has too select the best action to the best of its knowledge depending on its percept sequence, its background knowledge and its feasible actions. An agent also has to deal with the expected outcome of the actions where the action effects are not deterministic.
+Bounded Rationality
+• In 1957, Simon proposed the notion of Bounded Rationality: that property of an agent that behaves in a manner that is nearly optimal with respect to its goals as its resources will allow.
+• Under these promises an intelligent agent will be expected to act optimally to the best of its abilities and its resource constraints.
+2.4 Structure of Intelligent Agents
+agent = architecture + program
+Agent program: the implementation of
+f : P* → A, the agent’s perception-action mapping
+•Architecture: a device that can execute the agent program (e.g., general-purpose computer, specialized device, etc.)
+Ideal Rational Agent: For each possible percept sequence, such an agent does whatever action is expected to maximize its performance measure, on the basis of the evidence provided by the percept sequence and whatever built-in knowledge the agent has.
+Physical agents vs. software agents(software agents = softbots)
+2.5 Agent types
+1. Table-driven agent
+2. Simple reflex agent
+3. Reflex agent with internal state
+4. Agent with explicit goals
+5. Utility-based agent
+6. Learning Agents
+7. Multi-Agent Systems (MAS)
+8. Hierarchical agents
+1. Table-driven agent
+function TABLE-DRIVEN-AGENT (percept) returns action static: percepts, a sequence, initially empty
+table, a table, indexed by percept sequences, initially fully specified
+append percept to the end of perceptsaction  LOOKUP(percepts, table)return action
+An agent based on a prespecified lookup table. It keeps track of percept sequence and just looks up the best action
+• Problems
+– Huge number of possible percepts (consider an automated taxi with a camera as the sensor) => lookup table would be huge
+– Takes long time to build the table
+– Not adaptive to changes in the environment; requires entire table to
+<w:tab w:val="left" w:pos="11952"/></w:tabs><w:spacing w:before="0" w:after="0" w:line="480" w:lineRule="atLeast"/><w:ind w:left="960"/><w:rPr><w:sz w:val="40"/><w:szCs w:val="40"/></w:rPr></w:pPr><w:r><w:rPr><w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:eastAsia="Times New Roman" w:cs="Times New Roman"/><w:color w:val="000000"/><w:sz w:val="40"/><w:szCs w:val="40"/></w:rPr><w:t xml:space="preserve">be updated if changes occur</w:r><w:r><w:rPr><w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:eastAsia="Times New Roman" w:cs="Times New Roman"/><w:color w:val="898989"/><w:sz w:val="24"/><w:szCs w:val="24"/></w:rPr><w:t xml:space="preserve">24
+2. Simple reflex agent
+• Differs from the lookup table based agent is that the condition (that determines the action) Simple reflex agents act solely on the current percept using predefined condition–action rules, without storing or considering any history. They are fast and easy to implement, making them suitable for fully observable, stable environments with clear and simple rules. However, they tend to fail in dynamic or partially observable situations because they lack memory and deeper reasoning capabilities.
+• Key Characteristics:
+• Reactive: These agents respond immediately to inputs without consideration for prior events or predicting future outcomes.
+• Limited Scope: They excel in predictable environments where tasks are straightforward and the relationships between actions and results are well understood.
+• Quick Response: Since decisions are made based only on immediate input, it can react without delay.
+• No Learning: These agents cannot improve or change their behavior based
+<w:tab w:val="left" w:pos="12672"/></w:tabs><w:spacing w:before="0" w:after="0" w:line="480" w:lineRule="atLeast"/><w:ind w:left="540"/><w:rPr><w:sz w:val="40"/><w:szCs w:val="40"/></w:rPr></w:pPr><w:r><w:rPr><w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:eastAsia="Calibri" w:cs="Calibri"/><w:color w:val="000000"/><w:sz w:val="40"/><w:szCs w:val="40"/></w:rPr><w:t xml:space="preserve">on past experiences.</w:r><w:r><w:rPr><w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:eastAsia="Times New Roman" w:cs="Times New Roman"/><w:color w:val="898989"/><w:sz w:val="24"/><w:szCs w:val="24"/></w:rPr><w:t xml:space="preserve">25
+2. Simple reflex agent
+When to Use: They are ideal in controlled, well-defined environments such as basic automation like home automation systems or real-time reactive systems like sensors or switches. Example: Traffic light control systems that change signals based on fixed timing.
+
+3. Reflex agent with internal state
+Model-based reflex agents enhance the simple reflex approach by maintaining an internal state or model of the world, that tracks aspects of the environment not directly observable at each moment. This enables them to deal with partial observability and dynamic changes more effectively, although their decisions are still largely reactive and dependent on the accuracy of the model they maintain.
+Key Characteristics:
+•Internal State: By maintaining an internal model of the environment, these agents can handle scenarios where some aspects are not directly observable thus it provides more flexible decision-making.
+•Adaptive: They update their internal model based on new information which allows them to adapt to changes in the environment.
+•Better Decision-Making: The ability to refer to the internal model helps agents make more informed decisions which reduces the risk of making impulsive or suboptimal choices.
+•Increased Complexity: Maintaining an internal model increases computational demands which requires more memory and processing power to track changes in the environment.
+3. Reflex agent with internal state
+When to Use: They are beneficial in situations where the environment is dynamic and not all elements can be directly observed at once. Autonomous driving, robotics and surveillance systems are good examples.
+Example: Robot vacuum cleaners that map rooms and tracks cleaned areas.
+
+4. Agent with explicit goals
+Goal-based agents select actions by considering future states relative to explicit goals. They are capable of planning sequences of actions to reach these goals rather than just reacting to the current state which enables more flexible and intelligent problem-solving. However, they require well-defined goals and effective planning algorithms to perform well in complex domains.
+Key Characteristics:
+•Goal-Oriented: They have explicit goals and make decisions based on how well their actions align with these objectives.
+•Planning and Search: They often use planning algorithms that explore multiple possible actions to find the most effective sequence of steps that lead to their goal.
+•Flexible: If conditions change or new information arises, it can re-plan and adjust their strategies to stay on track toward their objective. •Future-Oriented: Unlike reflex agents,they think ahead and predict future outcomes to find the best course of action.
+Agent with explicit goals …
+When to Use: They are important in applications that require strategic decisionmaking and planning such as robotics (pathfinding), project management (task scheduling) and AI in games (character decision-making).
+Example: Logistics routing agents that find optimal delivery routes based on factors like distance and time. They continuously adjust to reach the most efficient route.
+
+5. Utility-based agent
+Utility-based agents extend goal-based reasoning by considering not only whether a goal is met but also how valuable or desirable a particular outcome is. They use a utility function to quantify preferences and make trade-offs between competing objectives, enabling nuanced decision-making in uncertain or resource-limited situations. Designing an appropriate utility function is crucial for their effectiveness.
+Key Characteristics:
+•Multi-Criteria Decision Making: These agents fin multiple factors like cost, benefits, risk, time, etc to find the best possible course of action. •Trade-Offs: They can make decisions by balancing competing goals and preferences often finding the best "compromise."
+•Subjectivity: They are customizable to reflect subjective preferences or goals, making them more adjustable to individual or organizational needs. •Increased Complexity: Finding utility functions for different factors can be computationally intensive and complex.
+Utility-based agent …
+When to Use: They are ideal for tasks where multiple criteria need to be evaluated simultaneously such as financial planning, resource management or personal recommendation systems.
+Example: Financial portfolio management agents that evaluate investments based on factors like risk, return and diversification operate by choosing options that provide the most value.
+
+6. Learning Agents
+Learning agents improve their performance over time by learning from experience and updating their internal models, strategies or policies. They can adapt to changes in the environment and often outperform static agents in dynamic contexts. Learning may involve supervised, unsupervised or reinforcement learning techniques and these agents typically contain both a performance element (for acting) and a learning element (for improving future actions).
+Key Characteristics:
+•Adaptive Learning: It improve their decision-making through continuous feedback from their actions.
+•Exploration vs. Exploitation: These agents balance exploring new actions that may lead to better outcomes with exploiting known successful strategies.
+•Flexibility: They can adapt to a wide variety of tasks or environments by modifying their behavior based on new data.
+•Generalization: It can apply lessons learned in one context to new, similar situations enhancing their versatility.
+6. Learning Agents
+When to Use: They are well-suited for dynamic environments that change over time such as recommendation systems, fraud detection and personalized healthcare management.
+Example: Customer service chatbots can improve response accuracy over time by learning from previous interactions and adapting to user needs.
+
+7. Multi-Agent Systems (MAS)
+Multi-agent systems operate in environments shared with other agents, either cooperating or competing to achieve individual or group goals. These systems are decentralized, often requiring communication, negotiation or coordination protocols. They are well-suited to distributed problem solving but can be complex to design due to emergent and unpredictable behaviors. Types of multi-agent systems: •Cooperative MAS: Agents work together toward shared objectives.
+•Competitive MAS: Agents pursue individual goals that may conflict. •Mixed MAS: Agents cooperate in some scenarios and compete in others. Key Characteristics:
+•Autonomous Agents: Each agent acts on its own based on its goals and knowledge. •Interactions:Agents communicate, cooperate or compete to achieve individual or shared objectives.
+•Distributed Problem Solving: Agents work together to solve complex problems more efficiently than they could alone.
+•Decentralization: No central control, agents make decisions independently.
+Multi-Agent Systems (MAS)
+When to Use: They are ideal for decentralized environments like traffic control, robotics or large-scale simulations where agents need to collaborate or make decisions independently.
+Example: A warehouse robot might use:•Model-based reflexes for navigation•Goal-based planning for task sequencing•Utility-based decision-making for prioritizing tasks•Learning capabilities for route optimization
+
+9. Hierarchical Agents
+Hierarchical agents organize behavior into multiple layers such as strategic, tactical and operational. Higher levels make abstract decisions that break down into more specific subgoals for lower levels to execute. This structure improves scalability, reusability of skills and management of complex tasks, but requires designing effective interfaces between layers.
+Key Characteristics:
+•Structured Decision-Making: Decision-making is divided into different levels for more efficient task handling.
+•Task Division: Complex tasks are broken down into simpler subtasks. •Control and Guidance: Higher levels direct lower levels for coordinated action.
+Hierarchical Agents
+When to Use: They are useful in scenarios where tasks can be broken into distinct stages such as robotics or industrial automation.
+Example: Drone delivery systems in which fleet management is done at top level and individual navigation at lower level.
+
+End

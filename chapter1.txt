@@ -1,0 +1,345 @@
+Unity University Department of Computer Science,
+Jan 2025
+
+INTRODUCTIONTOARTIFICIALINTELLIGENCE
+Crhr : 4hrsContact: 2lecture and 4lab hrs
+By: Zebiba Yesuf
+Outlines
+❖Basic Concepts of an Artificial Intelligence
+➢Introduction to Artificial Intelligence
+➢Foundations of AI➢History of AI➢AI Advocators➢Approaches of AI➢Areas of Study➢Application of AI
+CHAPTER ONE
+INTRODUCTION TO ARTIFICIAL INTELLIGENCE
+What is Intelligence?
+❑Is the ability to acquire and apply knowledge and skills
+❑We might list elements of intelligence:
+understanding, reasoning, problem solving, learning, common sense, generalizing, inference, analogy, recall, intuition, emotion, self-awareness
+➢The dictionary definition of intelligence is
+“The ability to comprehend; to understand and profit from
+experience”
+Intelligence vs Artificial Intelligence
+Intelligence is a property/ability attributed to people such as to know, to think, to talk, to learn, to understand.
+Intelligence = Knowledge + ability to perceive, feel, comprehend, process, communicate, judge, learn …
+Artificial Intelligence is an interdisciplinary field aiming at developing techniques and tools for solving problems that people at good.
+Why Study AI?
+➢It is an emerging technologies
+➢Growing an AI Services and Applications in various areas including: smart cities, healthcare, transport, logistics, trade, safety and security, etc.
+➢Business trends and new opportunities➢makes computers more useful
+➢Intelligent computer would have huge impact on civilization ➢Computer is a good metaphor for talking and thinking about intelligence
+…..Why Study AI?
+➢Turning theory into working programs forces us to work out the details ➢AI provide good results for Computer Science
+➢AI provide good results for other fields➢Computers make good experimental subjects
+What is AI ?
+• Many Definitions of AI; Some of them are
+1. The ability of a digital computer or computer-controlled robot to perform tasks commonly associated with intelligent beings.
+2. A machine completing the tasks which involve a certain degree of intelligence which was previously deemed only to be done by humans
+3. Is the simulation of human intelligence processes by machines, especially computer systems. These processes include learning, reasoning, and self-correction.
+4. The capability of a machine to imitate the intelligent human behavior
+Cont...d
+➢AI is development computer system which are capable of performing tasks that normally require human intelligence, such as decision making, object detection, solving complex problems and so on.
+➢AI is the study of idea that enable computers to be intelligent
+All the above definitions boils down to
+“How close or how well a computer can imitate or go beyond,
+when compared to human being”
+What is Intelligent Behavior?
+❖Learn from experience
+✓Respond flexibly in situation that are✓New or not anticipated✓Ambiguous (not clearly defined)✓Specified by contradictory information
+❖Apply ‘learnt’ or ‘programmed’ knowledge to solve problems
+❖Use reasoning in solving problem
+❖Understand and infer facts and rules
+❖Recognize the relative importance of different elements in a situation
+History of AI
+McCulloch & Pitts: Boolean circuit model of brain Turing&apos;s "Computing Machinery and Intelligence"
+•1943•1950
+•1956 Dartmouth meeting: "Artificial Intelligence" adopted •1950s Early AI programs, including Samuel&apos;s checkers
+program, Newell & Simon&apos;s Logic Theorist, Gelernter&apos;s Geometry Engine
+•1965 Robinson&apos;s complete algorithm for logical reasoning •1966—73
+AI discovers computational complexity
+Neural network research almost disappears
+Early development of knowledge-based systems
+•1969—79
+•1980-- AI becomes an industry
+•1986-- Neural networks return to popularity•1987-- AI becomes a science
+•1995-- The emergence of intelligent agents
+Foundations of AI
+❑Philosophy
+o450 BC, Socrates asked for algorithm to distinguish pious from non-pious individuals
+oAristotle developed laws for reasoning
+❑Mathematics❑Economics
+o1847, Boole introduced formal language for making logical inference
+o1776, Smith views economies as consisting of agents maximizing their own well being (payoff)
+❑Neuroscience❑Psychology❑Linguistics
+o1861, Study how brains process informationo1879, Cognitive psychology initiated
+o1957, Skinner studied behaviorist approach to language learning
+What is AI concerned with?
+❖Mainly AI is concerned with two basic ideas:
+1. It involves studying thought processes of humans to understand what intelligence is.
+2. It deals with representing thought processes using computers to create artificially intelligent entities for testing the theories of intelligence.
+Artificial Intelligence vs Natural Intelligence
+
+Natural Intelligence vs Artificial Intelligence
+
+AI Advocators
+• AI advocators on the ultimate goal
+– AI researchers are generally categorized as weak and strong AI advocators
+– Strong AI advocators
+•In the future technologists will one day be able to build a computer with all cognitive, memory, and emotional capabilities of the human brain.
+•They believe that computers will someday be more intelligent than human beings
+– Weak AI advocators
+•If people need to make a computer that thinks, they should replace the circuits with proteins
+•They believe that we will achieve to build robust computer systems that mostly provide decision support and decision making
+GOALS OFARTIFICIALINTELLIGENCE
+➢ Replicate human intelligence
+➢ Solve Knowledge-intensive tasks
+➢ An intelligent connection of perception and action
+➢ Building a machine which can perform tasks that requires human intelligence such as:
+✓ Proving a theorem✓ Playing chess
+✓ Plan some surgical operation✓ Driving a car in traffic
+➢ Creating some system which can exhibit intelligent behaviour, learn new things by itself,
+demonstrate, explain, and can advise to its user.
+Approaches of AI
+• AI can be explained as approaches centered as both around human and rationality
+• The Humanistic-Centered approach
+– The scientific part
+– Involves an empirical science
+– It involves two goals: THNKING AND ACTING HUMANLY
+Approaches of AI…
+• Humanistic-centered approach
+– Thinking Humanly: The Cognitive Modeling
+•Reasons like humans do
+–Programs that behaves like humans
+–Example: Asked to write a program that play chess. Instead of making the best possible chess-playing program, you would make one that play chess like people do.
+•Requires understanding of the internal activities of the brain
+–See how humans behave in certain situations and see if you could make computers behave in that same way
+Approaches of AI…
+• Humanistic-centered approach…
+– Acting Humanly: The Turing Test
+•Can machines think?
+•Can machines behave intelligently?
+•Turing Test: Operational test for intelligent behavior
+–Do experiments on the ability to achieve human-level performance.
+–Acting like humans require AI programs to interact with people –Suggested major components of AI: Knowledge, reasoning, language understanding, learning
+–“The touring test contest”– developing a system that pass the touring test…
+Approaches of AI…
+• The Rationalist Approach
+• Thinking rationally: The Laws of thought
+– A system is rational if it thinks/does the right thing through correct reasoning
+– Aristotle provided that the correct arguments/ thought structures that gave correct conclusions given correct premises
+– Abebe is a man, all men are moral: therefore Abebe is mortal
+– These laws of thought governed the operation of the mind and initiated the filed of logic
+Approaches of AI…
+• Acting rationally: The rational agent
+– Doing the right thing so as to achieve one’s goal, given one’s beliefs.
+– AI is the study and construction of rational agents (an agent that perceives and acts)
+– Rational actions requires the ability to represent knowledge and reason with it so as to reach good decision
+•Learning for better understanding of how the world works
+Other Example of AI Systems
+✓Translation of Caterpillar truck manuals into 20 languages ✓Shuttle packing
+✓Military planning (Desert Storm)
+✓Intelligent vehicle highway negotiation
+✓Credit card transaction monitoring
+✓Billiards robot✓Juggling robot
+✓Credit card fraud detection ✓Lymphatic system diagnoses ✓Mars rover
+✓Sky survey galaxy data analysis
+Main Areas of AI
+
+▪Knowledge representation(including formal logic)
+<w:tab w:val="left" w:pos="10922"/></w:tabs><w:spacing w:before="0" w:after="0" w:line="434" w:lineRule="atLeast"/><w:ind w:left="7416"/><w:rPr><w:sz w:val="36"/><w:szCs w:val="36"/></w:rPr></w:pPr><w:r><w:rPr><w:rFonts w:ascii="Comic Sans MS" w:hAnsi="Comic Sans MS" w:eastAsia="Comic Sans MS" w:cs="Comic Sans MS"/><w:color w:val="000000"/><w:sz w:val="36"/><w:szCs w:val="36"/></w:rPr><w:t xml:space="preserve">Agent</w:r><w:r><w:rPr><w:rFonts w:ascii="Comic Sans MS" w:hAnsi="Comic Sans MS" w:eastAsia="Comic Sans MS" w:cs="Comic Sans MS"/><w:color w:val="000000"/><w:sz w:val="36"/><w:szCs w:val="36"/></w:rPr><w:t xml:space="preserve">Perception
+▪Search, especially heuristicsearch (puzzles, games)
+Robotics
+<w:tab w:val="left" w:pos="7201"/></w:tabs><w:spacing w:before="0" w:after="0" w:line="579" w:lineRule="atLeast"/><w:rPr><w:sz w:val="48"/><w:szCs w:val="48"/></w:rPr></w:pPr><w:r><w:rPr><w:rFonts w:ascii="Wingdings" w:hAnsi="Wingdings" w:eastAsia="Wingdings" w:cs="Wingdings"/><w:b w:val="0"/><w:bCs w:val="0"/><w:color w:val="3333CC"/><w:sz w:val="48"/><w:szCs w:val="48"/></w:rPr><w:t xml:space="preserve">▪Planning</w:r><w:r><w:rPr><w:rFonts w:ascii="Comic Sans MS" w:hAnsi="Comic Sans MS" w:eastAsia="Comic Sans MS" w:cs="Comic Sans MS"/><w:b w:val="0"/><w:bCs w:val="0"/><w:color w:val="000000"/><w:sz w:val="36"/><w:szCs w:val="36"/></w:rPr><w:t xml:space="preserve">Reasoning
+<w:tab w:val="left" w:pos="9361"/></w:tabs><w:spacing w:before="43" w:after="0" w:line="579" w:lineRule="atLeast"/><w:rPr><w:sz w:val="48"/><w:szCs w:val="48"/></w:rPr></w:pPr><w:r><w:rPr><w:rFonts w:ascii="Wingdings" w:hAnsi="Wingdings" w:eastAsia="Wingdings" w:cs="Wingdings"/><w:b w:val="0"/><w:bCs w:val="0"/><w:color w:val="3333CC"/><w:sz w:val="48"/><w:szCs w:val="48"/></w:rPr><w:t xml:space="preserve">▪Reasoning under</w:r><w:r><w:rPr><w:rFonts w:ascii="Comic Sans MS" w:hAnsi="Comic Sans MS" w:eastAsia="Comic Sans MS" w:cs="Comic Sans MS"/><w:b w:val="0"/><w:bCs w:val="0"/><w:color w:val="3333CC"/><w:sz w:val="36"/><w:szCs w:val="36"/></w:rPr><w:t xml:space="preserve">Search
+Learning
+uncertainty, including
+<w:tab w:val="left" w:pos="9002"/></w:tabs><w:spacing w:before="0" w:after="0" w:line="579" w:lineRule="atLeast"/><w:ind w:left="271"/><w:rPr><w:sz w:val="48"/><w:szCs w:val="48"/></w:rPr></w:pPr><w:r><w:rPr><w:rFonts w:ascii="Comic Sans MS" w:hAnsi="Comic Sans MS" w:eastAsia="Comic Sans MS" w:cs="Comic Sans MS"/><w:b w:val="0"/><w:bCs w:val="0"/><w:color w:val="000000"/><w:sz w:val="48"/><w:szCs w:val="48"/></w:rPr><w:t xml:space="preserve">probabilistic reasoning</w:r><w:r><w:rPr><w:rFonts w:ascii="Comic Sans MS" w:hAnsi="Comic Sans MS" w:eastAsia="Comic Sans MS" w:cs="Comic Sans MS"/><w:b w:val="0"/><w:bCs w:val="0"/><w:color w:val="990000"/><w:sz w:val="36"/><w:szCs w:val="36"/></w:rPr><w:t xml:space="preserve">Knowledge
+Constraint rep. satisfaction
+<w:tab w:val="left" w:pos="7321"/></w:tabs><w:spacing w:before="0" w:after="0" w:line="579" w:lineRule="atLeast"/><w:rPr><w:sz w:val="48"/><w:szCs w:val="48"/></w:rPr></w:pPr><w:r><w:rPr><w:rFonts w:ascii="Wingdings" w:hAnsi="Wingdings" w:eastAsia="Wingdings" w:cs="Wingdings"/><w:b w:val="0"/><w:bCs w:val="0"/><w:color w:val="3333CC"/><w:sz w:val="48"/><w:szCs w:val="48"/></w:rPr><w:t xml:space="preserve">▪Learning</w:r><w:r><w:rPr><w:rFonts w:ascii="Comic Sans MS" w:hAnsi="Comic Sans MS" w:eastAsia="Comic Sans MS" w:cs="Comic Sans MS"/><w:b w:val="0"/><w:bCs w:val="0"/><w:color w:val="000000"/><w:sz w:val="36"/><w:szCs w:val="36"/></w:rPr><w:t xml:space="preserve">Planning
+▪Agent architectures▪Robotics and perception
+▪Natural language processing Natural
+Expert Systems
+language
+...
+Other Example of AI Systems
+✓Knowledge Representation ✓Search
+✓Problem solving ✓Planning✓Machine learning
+✓Natural language processing ✓Uncertainty reasoning ✓Computer Vision ✓Robotics
+Areas of Study
+➢Computer Science – algorithms, data representations, programs to test theories ➢Psychology – theories of mind, memory, learning, experiments with human and animal intelligence
+➢Philosophy – mind/body problem, study of logic➢Linguistics – study of language (syntax, semantics) ➢Neurology/Biology – study of the brain (both human and animal), study of memory, learning
+➢Engineering – many AI domains are in engineering disciplines, also AI is often thought of as much as engineering as it is a science
+➢Mathematics – many algorithms are mathematical in nature (neural networks, statistical approaches)
+Applications Of Artificial Intelligence
+Application of AI
+• AI is important because it can help solve immensely difficult issues in various industries, such as entertainment, education, health, commerce, transport, and utilities.
+• Although AI has been around since the 1950s, it is only recently that the technology has begun to find real-world applications (such as Apple’s Siri).
+• The investment in AI by both tech giants as well as start-ups has increased 3 folds to $40 Billion as of 2017.
+Diverse Application Areas of AI
+AI is not confined to a single domain; its applications are vast and continue to expand, driving innovation across nearly every sector of the global economy. global economy. Understanding these applications provides context for the theoretical concepts.
+
+
+<w:tab w:val="left" w:pos="6534"/></w:tabs><w:spacing w:before="250" w:after="0" w:line="265" w:lineRule="atLeast"/><w:rPr><w:sz w:val="22"/><w:szCs w:val="22"/></w:rPr></w:pPr><w:r><w:rPr><w:rFonts w:ascii="Montserrat Bold" w:hAnsi="Montserrat Bold" w:eastAsia="Montserrat Bold" w:cs="Montserrat Bold"/><w:b/><w:bCs/><w:color w:val="FF0000"/><w:sz w:val="22"/><w:szCs w:val="22"/></w:rPr><w:t xml:space="preserve">Healthcare and Medicine</w:r><w:r><w:rPr><w:rFonts w:ascii="Montserrat Bold" w:hAnsi="Montserrat Bold" w:eastAsia="Montserrat Bold" w:cs="Montserrat Bold"/><w:b/><w:bCs/><w:color w:val="FF0000"/><w:sz w:val="22"/><w:szCs w:val="22"/></w:rPr><w:t xml:space="preserve">Finance and Banking
+AI systems are used for diagnosis assistance (e.g., analyzing medical images like Applications include algorithmic trading, fraud detection (identifying unusual
+<w:tab w:val="left" w:pos="6534"/></w:tabs><w:spacing w:before="71" w:after="0" w:line="229" w:lineRule="atLeast"/><w:rPr><w:sz w:val="19"/><w:szCs w:val="19"/></w:rPr></w:pPr><w:r><w:rPr><w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:eastAsia="Calibri" w:cs="Calibri"/><w:color w:val="3D3838"/><w:sz w:val="19"/><w:szCs w:val="19"/></w:rPr><w:t xml:space="preserve">images like X-rays and MRIs), drug discovery, personalized medicine, and</w:r><w:r><w:rPr><w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:eastAsia="Calibri" w:cs="Calibri"/><w:color w:val="3D3838"/><w:sz w:val="19"/><w:szCs w:val="19"/></w:rPr><w:t xml:space="preserve">unusual patterns in transactions), credit risk assessment, and personalized
+<w:tab w:val="left" w:pos="6534"/></w:tabs><w:spacing w:before="71" w:after="0" w:line="229" w:lineRule="atLeast"/><w:rPr><w:sz w:val="19"/><w:szCs w:val="19"/></w:rPr></w:pPr><w:r><w:rPr><w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:eastAsia="Calibri" w:cs="Calibri"/><w:color w:val="3D3838"/><w:sz w:val="19"/><w:szCs w:val="19"/></w:rPr><w:t xml:space="preserve">and predicting patient outcomes. This leads to earlier detection and tailored</w:r><w:r><w:rPr><w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:eastAsia="Calibri" w:cs="Calibri"/><w:color w:val="3D3838"/><w:sz w:val="19"/><w:szCs w:val="19"/></w:rPr><w:t xml:space="preserve">personalized financial advisory services via chatbots.
+tailored treatments.
+
+
+<w:tab w:val="left" w:pos="6534"/></w:tabs><w:spacing w:before="250" w:after="0" w:line="265" w:lineRule="atLeast"/><w:rPr><w:sz w:val="22"/><w:szCs w:val="22"/></w:rPr></w:pPr><w:r><w:rPr><w:rFonts w:ascii="Montserrat Bold" w:hAnsi="Montserrat Bold" w:eastAsia="Montserrat Bold" w:cs="Montserrat Bold"/><w:b/><w:bCs/><w:color w:val="FF0000"/><w:sz w:val="22"/><w:szCs w:val="22"/></w:rPr><w:t xml:space="preserve">Transportation and Logistics</w:r><w:r><w:rPr><w:rFonts w:ascii="Montserrat Bold" w:hAnsi="Montserrat Bold" w:eastAsia="Montserrat Bold" w:cs="Montserrat Bold"/><w:b/><w:bCs/><w:color w:val="FF0000"/><w:sz w:val="22"/><w:szCs w:val="22"/></w:rPr><w:t xml:space="preserve">Manufacturing and Robotics
+<w:tab w:val="left" w:pos="6534"/></w:tabs><w:spacing w:before="177" w:after="0" w:line="229" w:lineRule="atLeast"/><w:rPr><w:sz w:val="19"/><w:szCs w:val="19"/></w:rPr></w:pPr><w:r><w:rPr><w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:eastAsia="Calibri" w:cs="Calibri"/><w:color w:val="3D3838"/><w:sz w:val="19"/><w:szCs w:val="19"/></w:rPr><w:t xml:space="preserve">This domain encompasses self-driving cars, optimizing supply chain routes,</w:r><w:r><w:rPr><w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:eastAsia="Calibri" w:cs="Calibri"/><w:color w:val="3D3838"/><w:sz w:val="19"/><w:szCs w:val="19"/></w:rPr><w:t xml:space="preserve">AI powers quality control through computer vision, predictive maintenance of
+<w:tab w:val="left" w:pos="6534"/></w:tabs><w:spacing w:before="71" w:after="0" w:line="229" w:lineRule="atLeast"/><w:rPr><w:sz w:val="19"/><w:szCs w:val="19"/></w:rPr></w:pPr><w:r><w:rPr><w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:eastAsia="Calibri" w:cs="Calibri"/><w:color w:val="3D3838"/><w:sz w:val="19"/><w:szCs w:val="19"/></w:rPr><w:t xml:space="preserve">routes, warehouse automation (using robotics), and managing complex air</w:r><w:r><w:rPr><w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:eastAsia="Calibri" w:cs="Calibri"/><w:color w:val="3D3838"/><w:sz w:val="19"/><w:szCs w:val="19"/></w:rPr><w:t xml:space="preserve">machinery, and advanced robotics for assembly lines, leading to higher
+<w:tab w:val="left" w:pos="6534"/></w:tabs><w:spacing w:before="71" w:after="0" w:line="229" w:lineRule="atLeast"/><w:rPr><w:sz w:val="19"/><w:szCs w:val="19"/></w:rPr></w:pPr><w:r><w:rPr><w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:eastAsia="Calibri" w:cs="Calibri"/><w:color w:val="3D3838"/><w:sz w:val="19"/><w:szCs w:val="19"/></w:rPr><w:t xml:space="preserve">complex air traffic control systems efficiently.</w:r><w:r><w:rPr><w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:eastAsia="Calibri" w:cs="Calibri"/><w:color w:val="3D3838"/><w:sz w:val="19"/><w:szCs w:val="19"/></w:rPr><w:t xml:space="preserve">efficiency and reduced downtime.
+
+So, Machine Learning?
+
+Manage your scheduleControl your smart phoneMake your reservations
+So, Deep Learning?
+
+Manage your scheduleControl your smart phoneMake your reservations
+TYPES OFARTIFICIALINTELLIGENCE
+The main aim ofArtificial Intelligence aim is to enable machines to perform a human-like function
+Artificial Intelligence can be divided in various types, there are mainly two types of main categorization which are based on capabilities and based on functionally ofAI.
+
+
+BASED ON FUNCTIONALITY
+1. REACTIVE MACHINES
+➢ Purely reactive machines are the most basic types ofArtificial Intelligence.
+➢ SuchAI systems do not store memories or past experiences for future actions.
+➢ These machines only focus on current scenarios and react on it as per possible best action. ➢ IBM&apos;s Deep Blue system is an example of reactive machines.
+➢ Google&apos;sAlphaGo is also an example of reactive machines.
+2. LIMITED MEMORY
+➢ Limited memory machines can store past experiences or some data for a short period of time. ➢ These machines can use stored data for a limited time period only.
+➢ Self-driving cars are one of the best examples of Limited Memory systems. These cars can
+store recent speed of nearby cars, the distance of other cars, speed limit, and other information to navigate the road.
+3. THEORYOFMIND
+➢ Theory of MindAI should understand the human emotions, people, beliefs, and be able to
+interact socially like humans.
+➢ This type ofAI machines are still not developed, but researchers are making lots of efforts and
+improvement for developing suchAI machines.
+4. SELF-AWARENESS
+➢ Self-awarenessAI is the future of Artificial Intelligence. These machines will be super
+intelligent, and will have their own consciousness, sentiments, and self-awareness.
+➢ These machines will be smarter than human mind.
+➢ Self-Awareness AI does not exist in reality still and it is a hypothetical concept.
+BASED ON CAPABILITIES
+1. WEAKAI OR NARROWAI:
+➢ NarrowAI is a type ofAI which is able to perform a dedicated task with intelligence. The most
+common and currently availableAI is NarrowAI in the world ofArtificial Intelligence.
+➢ NarrowAI cannot perform beyond its field or limitations, as it is only trained for one specific
+task. Hence it is also termed as weakAI. NarrowAI can fail in unpredictable ways if it goes beyond its limits.
+➢ Apple Siriis a good example of NarrowAI, but it operates with a limited pre-defined range of
+functions.
+➢ IBM&apos;sWatsonsupercomputer also comes under NarrowAI, as it uses an Expert system
+approach combined with Machine learning and natural language processing.
+➢ Some Examples of NarrowAI are playing chess, purchasing suggestions on e-commerce site,
+self-driving cars, speech recognition, and image recognition.
+2. GENERALAI:
+➢ GeneralAI is a type of intelligence which could perform any intellectual task with efficiency
+like a human.
+➢ The idea behind the generalAI to make such a system which could be smarter and think like a
+human by its own.
+➢ Currently, there is no such system exist which could come undergeneralAI and can perform
+any task as perfect as a human.
+➢ The worldwide researchers are now focused on developing machines with GeneralAI.
+➢ As systems with generalAI are still under research, and it will take lots of efforts and time to
+develop such systems.
+3. SUPERAI:
+➢ SuperAI is a level of Intelligence of Systems at which machines could surpass human
+intelligence, and can perform any task better than human with cognitive properties. It is an outcome of generalAI.
+➢ Some key characteristics of strongAI include capability include the ability to think, to reason,
+solve the puzzle, make judgments, plan, learn, and communicate by its own.
+➢ SuperAIis still a hypothetical concept ofArtificial Intelligence. Development of such
+systems in real is still world changing task.
+
+Diverse Application Areas of AI
+AI is not confined to a single domain; its applications are vast and continue to expand, to expand, driving innovation across nearly every sector of the global economy. economy. Understanding these applications provides context for the theoretical theoretical concepts.
+
+Healthcare and Medicine AI systems are used for diagnosis
+
+Finance and Banking Applications include algorithmic trading, assistance (e.g., analyzing medical images trading, fraud detection (identifying images like X-rays and MRIs), drug
+unusual patterns in transactions), credit credit risk assessment, and personalized personalized financial advisory services via This leads to earlier detection and tailored services via chatbots.
+discovery, personalized medicine, and and predicting patient outcomes. This
+tailored treatments.
+
+Transportation and Logistics
+
+Manufacturing and Robotics
+This domain encompasses self-driving cars, AI powers quality control through driving cars, optimizing supply chain
+routes, warehouse automation (using
+computer vision, predictive maintenance
+of machinery, and advanced robotics for and reduced downtime.
+robotics), and managing complex air traffic assembly lines, leading to higher efficiency traffic control systems efficiently.
+
+Distinction: Expert Systems vs. Other Systems
+Expert Systems are a specific type of AI designed to emulate the decision-making ability of a human expert. Understanding their structure and constraints is essential for appreciating the evolution of AI toward modern machine learning approaches.
+Advice, diagnosis, complex problem solving based on rules.
+Primary Purpose
+Knowledge Representation Symbolic knowledge,
+heuristic rules, facts (Knowledge Base). How Decisions Are Made Inference engine uses
+rules (IF-THEN) and chaining logic.
+Handling Ambiguity
+Can handle uncertainty, fuzzy logic, and provide explanations.
+Development Challenge Acquiring and encoding
+human expert knowledge (Knowledge Elicitation).
+Data processing, numerical calculations, executing predefined steps.
+Data files, tables, relational databases.
+Sequential execution of algorithms and code.
+Requires precise input and deterministic logic; struggles with ambiguity.
+Defining and coding thenecessary step-by-step procedures.
+
+The Shift to Machine Learning
+While Expert Systems (ES) were prominent in early AI, modern systems are predominantly driven by Machine Learning (ML). ML represents a fundamental shift in how knowledge is acquired and used by the system.
+Expert Systems (Rule-Based)
+In ES, the knowledge is explicitly programmed by human experts. The system operates on a predefined set of rules. If a situation doesn&apos;t fit the rules, it fails. They are excellent for domains where knowledge is stable and well-defined, but they are costly to maintain and cannot learn from experience.
+• Knowledge is Declarative (stated facts and rules).
+• System is Brittle outside its narrow scope.
+• Requires constant human oversight for updates.
+Machine Learning Systems (Data-Driven)
+In ML, the system derives knowledge (the model) automatically from large datasets. The system identifies patterns and creates its own implicit rules. It excels in complex, fluid domains like image recognition and natural language processing.
+• Knowledge is Procedural (implicit patterns in the model).
+• System is Adaptive and scales with data volume.
+
+• Performance improves with more data exposure.
+The Driving Force: Data and Algorithms
+The current explosion in AI capabilities is not solely due to new concepts, but the perfect convergence of three key factors: vast amounts of data, increased computational power, and sophisticated, adaptable algorithms.
+
+
+
+<w:tab w:val="left" w:pos="4714"/></w:tabs><w:spacing w:before="302" w:after="0" w:line="386" w:lineRule="atLeast"/><w:ind w:left="362"/><w:rPr><w:sz w:val="32"/><w:szCs w:val="32"/></w:rPr></w:pPr><w:r><w:rPr><w:rFonts w:ascii="Comic Sans MS" w:hAnsi="Comic Sans MS" w:eastAsia="Comic Sans MS" w:cs="Comic Sans MS"/><w:b/><w:bCs/><w:color w:val="FF0000"/><w:sz w:val="32"/><w:szCs w:val="32"/></w:rPr><w:t xml:space="preserve">Big Data Availability</w:r><w:r><w:rPr><w:rFonts w:ascii="Comic Sans MS" w:hAnsi="Comic Sans MS" w:eastAsia="Comic Sans MS" w:cs="Comic Sans MS"/><w:b/><w:bCs/><w:color w:val="FF0000"/><w:sz w:val="32"/><w:szCs w:val="32"/></w:rPr><w:t xml:space="preserve">Computational Power (GPUs) Advanced Algorithms
+<w:tab w:val="left" w:pos="4714"/><w:tab w:val="left" w:pos="9066"/></w:tabs><w:spacing w:before="0" w:after="0" w:line="386" w:lineRule="atLeast"/><w:ind w:left="362"/><w:rPr><w:sz w:val="32"/><w:szCs w:val="32"/></w:rPr></w:pPr><w:r><w:rPr><w:rFonts w:ascii="Comic Sans MS" w:hAnsi="Comic Sans MS" w:eastAsia="Comic Sans MS" w:cs="Comic Sans MS"/><w:color w:val="3D3838"/><w:sz w:val="32"/><w:szCs w:val="32"/></w:rPr><w:t xml:space="preserve">The digital age produces</w:r><w:r><w:rPr><w:rFonts w:ascii="Comic Sans MS" w:hAnsi="Comic Sans MS" w:eastAsia="Comic Sans MS" w:cs="Comic Sans MS"/><w:color w:val="3D3838"/><w:sz w:val="32"/><w:szCs w:val="32"/></w:rPr><w:t xml:space="preserve">The development of</w:r><w:r><w:rPr><w:rFonts w:ascii="Comic Sans MS" w:hAnsi="Comic Sans MS" w:eastAsia="Comic Sans MS" w:cs="Comic Sans MS"/><w:color w:val="3D3838"/><w:sz w:val="32"/><w:szCs w:val="32"/></w:rPr><w:t xml:space="preserve">Innovations in
+<w:tab w:val="left" w:pos="4714"/><w:tab w:val="left" w:pos="9066"/></w:tabs><w:spacing w:before="0" w:after="0" w:line="386" w:lineRule="atLeast"/><w:ind w:left="362"/><w:rPr><w:sz w:val="32"/><w:szCs w:val="32"/></w:rPr></w:pPr><w:r><w:rPr><w:rFonts w:ascii="Comic Sans MS" w:hAnsi="Comic Sans MS" w:eastAsia="Comic Sans MS" w:cs="Comic Sans MS"/><w:color w:val="3D3838"/><w:sz w:val="32"/><w:szCs w:val="32"/></w:rPr><w:t xml:space="preserve">exabytes of data daily</w:r><w:r><w:rPr><w:rFonts w:ascii="Comic Sans MS" w:hAnsi="Comic Sans MS" w:eastAsia="Comic Sans MS" w:cs="Comic Sans MS"/><w:color w:val="3D3838"/><w:sz w:val="32"/><w:szCs w:val="32"/></w:rPr><w:t xml:space="preserve">specialized hardware,</w:r><w:r><w:rPr><w:rFonts w:ascii="Comic Sans MS" w:hAnsi="Comic Sans MS" w:eastAsia="Comic Sans MS" w:cs="Comic Sans MS"/><w:color w:val="3D3838"/><w:sz w:val="32"/><w:szCs w:val="32"/></w:rPr><w:t xml:space="preserve">algorithms—such as
+<w:tab w:val="left" w:pos="4714"/><w:tab w:val="left" w:pos="9066"/></w:tabs><w:spacing w:before="0" w:after="0" w:line="386" w:lineRule="atLeast"/><w:ind w:left="362"/><w:rPr><w:sz w:val="32"/><w:szCs w:val="32"/></w:rPr></w:pPr><w:r><w:rPr><w:rFonts w:ascii="Comic Sans MS" w:hAnsi="Comic Sans MS" w:eastAsia="Comic Sans MS" w:cs="Comic Sans MS"/><w:color w:val="3D3838"/><w:sz w:val="32"/><w:szCs w:val="32"/></w:rPr><w:t xml:space="preserve">(images, text,</w:r><w:r><w:rPr><w:rFonts w:ascii="Comic Sans MS" w:hAnsi="Comic Sans MS" w:eastAsia="Comic Sans MS" w:cs="Comic Sans MS"/><w:color w:val="3D3838"/><w:sz w:val="32"/><w:szCs w:val="32"/></w:rPr><w:t xml:space="preserve">particularly Graphics</w:r><w:r><w:rPr><w:rFonts w:ascii="Comic Sans MS" w:hAnsi="Comic Sans MS" w:eastAsia="Comic Sans MS" w:cs="Comic Sans MS"/><w:color w:val="3D3838"/><w:sz w:val="32"/><w:szCs w:val="32"/></w:rPr><w:t xml:space="preserve">convolutional neural
+<w:tab w:val="left" w:pos="4714"/><w:tab w:val="left" w:pos="9066"/></w:tabs><w:spacing w:before="0" w:after="0" w:line="386" w:lineRule="atLeast"/><w:ind w:left="362"/><w:rPr><w:sz w:val="32"/><w:szCs w:val="32"/></w:rPr></w:pPr><w:r><w:rPr><w:rFonts w:ascii="Comic Sans MS" w:hAnsi="Comic Sans MS" w:eastAsia="Comic Sans MS" w:cs="Comic Sans MS"/><w:color w:val="3D3838"/><w:sz w:val="32"/><w:szCs w:val="32"/></w:rPr><w:t xml:space="preserve">transactions). This</w:r><w:r><w:rPr><w:rFonts w:ascii="Comic Sans MS" w:hAnsi="Comic Sans MS" w:eastAsia="Comic Sans MS" w:cs="Comic Sans MS"/><w:color w:val="3D3838"/><w:sz w:val="32"/><w:szCs w:val="32"/></w:rPr><w:t xml:space="preserve">Processing Units (GPUs),</w:r><w:r><w:rPr><w:rFonts w:ascii="Comic Sans MS" w:hAnsi="Comic Sans MS" w:eastAsia="Comic Sans MS" w:cs="Comic Sans MS"/><w:color w:val="3D3838"/><w:sz w:val="32"/><w:szCs w:val="32"/></w:rPr><w:t xml:space="preserve">networks (CNNs),
+<w:tab w:val="left" w:pos="4714"/><w:tab w:val="left" w:pos="9066"/></w:tabs><w:spacing w:before="0" w:after="0" w:line="386" w:lineRule="atLeast"/><w:ind w:left="362"/><w:rPr><w:sz w:val="32"/><w:szCs w:val="32"/></w:rPr></w:pPr><w:r><w:rPr><w:rFonts w:ascii="Comic Sans MS" w:hAnsi="Comic Sans MS" w:eastAsia="Comic Sans MS" w:cs="Comic Sans MS"/><w:color w:val="3D3838"/><w:sz w:val="32"/><w:szCs w:val="32"/></w:rPr><w:t xml:space="preserve">massive supply of</w:r><w:r><w:rPr><w:rFonts w:ascii="Comic Sans MS" w:hAnsi="Comic Sans MS" w:eastAsia="Comic Sans MS" w:cs="Comic Sans MS"/><w:color w:val="3D3838"/><w:sz w:val="32"/><w:szCs w:val="32"/></w:rPr><w:t xml:space="preserve">provides the parallel</w:r><w:r><w:rPr><w:rFonts w:ascii="Comic Sans MS" w:hAnsi="Comic Sans MS" w:eastAsia="Comic Sans MS" w:cs="Comic Sans MS"/><w:color w:val="3D3838"/><w:sz w:val="32"/><w:szCs w:val="32"/></w:rPr><w:t xml:space="preserve">recurrent neural
+<w:tab w:val="left" w:pos="4714"/><w:tab w:val="left" w:pos="9066"/></w:tabs><w:spacing w:before="0" w:after="0" w:line="386" w:lineRule="atLeast"/><w:ind w:left="362"/><w:rPr><w:sz w:val="32"/><w:szCs w:val="32"/></w:rPr></w:pPr><w:r><w:rPr><w:rFonts w:ascii="Comic Sans MS" w:hAnsi="Comic Sans MS" w:eastAsia="Comic Sans MS" w:cs="Comic Sans MS"/><w:color w:val="3D3838"/><w:sz w:val="32"/><w:szCs w:val="32"/></w:rPr><w:t xml:space="preserve">training data is the fuel</w:r><w:r><w:rPr><w:rFonts w:ascii="Comic Sans MS" w:hAnsi="Comic Sans MS" w:eastAsia="Comic Sans MS" w:cs="Comic Sans MS"/><w:color w:val="3D3838"/><w:sz w:val="32"/><w:szCs w:val="32"/></w:rPr><w:t xml:space="preserve">processing capacity</w:r><w:r><w:rPr><w:rFonts w:ascii="Comic Sans MS" w:hAnsi="Comic Sans MS" w:eastAsia="Comic Sans MS" w:cs="Comic Sans MS"/><w:color w:val="3D3838"/><w:sz w:val="32"/><w:szCs w:val="32"/></w:rPr><w:t xml:space="preserve">networks (RNNs), and
+<w:tab w:val="left" w:pos="4714"/><w:tab w:val="left" w:pos="9066"/></w:tabs><w:spacing w:before="0" w:after="0" w:line="386" w:lineRule="atLeast"/><w:ind w:left="362"/><w:rPr><w:sz w:val="32"/><w:szCs w:val="32"/></w:rPr></w:pPr><w:r><w:rPr><w:rFonts w:ascii="Comic Sans MS" w:hAnsi="Comic Sans MS" w:eastAsia="Comic Sans MS" w:cs="Comic Sans MS"/><w:color w:val="3D3838"/><w:sz w:val="32"/><w:szCs w:val="32"/></w:rPr><w:t xml:space="preserve">for modern deep learning</w:r><w:r><w:rPr><w:rFonts w:ascii="Comic Sans MS" w:hAnsi="Comic Sans MS" w:eastAsia="Comic Sans MS" w:cs="Comic Sans MS"/><w:color w:val="3D3838"/><w:sz w:val="32"/><w:szCs w:val="32"/></w:rPr><w:t xml:space="preserve">necessary to train large</w:r><w:r><w:rPr><w:rFonts w:ascii="Comic Sans MS" w:hAnsi="Comic Sans MS" w:eastAsia="Comic Sans MS" w:cs="Comic Sans MS"/><w:color w:val="3D3838"/><w:sz w:val="32"/><w:szCs w:val="32"/></w:rPr><w:t xml:space="preserve">Transformer models—
+<w:tab w:val="left" w:pos="4714"/><w:tab w:val="left" w:pos="9066"/></w:tabs><w:spacing w:before="0" w:after="0" w:line="386" w:lineRule="atLeast"/><w:ind w:left="362"/><w:rPr><w:sz w:val="32"/><w:szCs w:val="32"/></w:rPr></w:pPr><w:r><w:rPr><w:rFonts w:ascii="Comic Sans MS" w:hAnsi="Comic Sans MS" w:eastAsia="Comic Sans MS" w:cs="Comic Sans MS"/><w:color w:val="3D3838"/><w:sz w:val="32"/><w:szCs w:val="32"/></w:rPr><w:t xml:space="preserve">models, allowing them to</w:r><w:r><w:rPr><w:rFonts w:ascii="Comic Sans MS" w:hAnsi="Comic Sans MS" w:eastAsia="Comic Sans MS" w:cs="Comic Sans MS"/><w:color w:val="3D3838"/><w:sz w:val="32"/><w:szCs w:val="32"/></w:rPr><w:t xml:space="preserve">neural networks in</w:r><w:r><w:rPr><w:rFonts w:ascii="Comic Sans MS" w:hAnsi="Comic Sans MS" w:eastAsia="Comic Sans MS" w:cs="Comic Sans MS"/><w:color w:val="3D3838"/><w:sz w:val="32"/><w:szCs w:val="32"/></w:rPr><w:t xml:space="preserve">have unlocked new levels
+<w:tab w:val="left" w:pos="4714"/><w:tab w:val="left" w:pos="9066"/></w:tabs><w:spacing w:before="0" w:after="0" w:line="386" w:lineRule="atLeast"/><w:ind w:left="362"/><w:rPr><w:sz w:val="32"/><w:szCs w:val="32"/></w:rPr></w:pPr><w:r><w:rPr><w:rFonts w:ascii="Comic Sans MS" w:hAnsi="Comic Sans MS" w:eastAsia="Comic Sans MS" w:cs="Comic Sans MS"/><w:color w:val="3D3838"/><w:sz w:val="32"/><w:szCs w:val="32"/></w:rPr><w:t xml:space="preserve">generalize and recognize</w:r><w:r><w:rPr><w:rFonts w:ascii="Comic Sans MS" w:hAnsi="Comic Sans MS" w:eastAsia="Comic Sans MS" w:cs="Comic Sans MS"/><w:color w:val="3D3838"/><w:sz w:val="32"/><w:szCs w:val="32"/></w:rPr><w:t xml:space="preserve">reasonable timeframes, a</w:r><w:r><w:rPr><w:rFonts w:ascii="Comic Sans MS" w:hAnsi="Comic Sans MS" w:eastAsia="Comic Sans MS" w:cs="Comic Sans MS"/><w:color w:val="3D3838"/><w:sz w:val="32"/><w:szCs w:val="32"/></w:rPr><w:t xml:space="preserve">of performance in areas
+<w:tab w:val="left" w:pos="4714"/><w:tab w:val="left" w:pos="9066"/></w:tabs><w:spacing w:before="0" w:after="0" w:line="386" w:lineRule="atLeast"/><w:ind w:left="362"/><w:rPr><w:sz w:val="32"/><w:szCs w:val="32"/></w:rPr></w:pPr><w:r><w:rPr><w:rFonts w:ascii="Comic Sans MS" w:hAnsi="Comic Sans MS" w:eastAsia="Comic Sans MS" w:cs="Comic Sans MS"/><w:color w:val="3D3838"/><w:sz w:val="32"/><w:szCs w:val="32"/></w:rPr><w:t xml:space="preserve">complex patterns</w:r><w:r><w:rPr><w:rFonts w:ascii="Comic Sans MS" w:hAnsi="Comic Sans MS" w:eastAsia="Comic Sans MS" w:cs="Comic Sans MS"/><w:color w:val="3D3838"/><w:sz w:val="32"/><w:szCs w:val="32"/></w:rPr><w:t xml:space="preserve">task impossible a decade</w:r><w:r><w:rPr><w:rFonts w:ascii="Comic Sans MS" w:hAnsi="Comic Sans MS" w:eastAsia="Comic Sans MS" w:cs="Comic Sans MS"/><w:color w:val="3D3838"/><w:sz w:val="32"/><w:szCs w:val="32"/></w:rPr><w:t xml:space="preserve">like computer vision and
+<w:tab w:val="left" w:pos="4714"/><w:tab w:val="left" w:pos="9066"/></w:tabs><w:spacing w:before="0" w:after="0" w:line="384" w:lineRule="atLeast"/><w:ind w:left="9066" w:hanging="8704"/><w:rPr><w:sz w:val="32"/><w:szCs w:val="32"/></w:rPr></w:pPr><w:r><w:rPr><w:rFonts w:ascii="Comic Sans MS" w:hAnsi="Comic Sans MS" w:eastAsia="Comic Sans MS" w:cs="Comic Sans MS"/><w:color w:val="3D3838"/><w:sz w:val="32"/><w:szCs w:val="32"/></w:rPr><w:t xml:space="preserve">effectively.</w:r><w:r><w:rPr><w:rFonts w:ascii="Comic Sans MS" w:hAnsi="Comic Sans MS" w:eastAsia="Comic Sans MS" w:cs="Comic Sans MS"/><w:color w:val="3D3838"/><w:sz w:val="32"/><w:szCs w:val="32"/></w:rPr><w:t xml:space="preserve">ago.</w:r><w:r><w:rPr><w:rFonts w:ascii="Comic Sans MS" w:hAnsi="Comic Sans MS" w:eastAsia="Comic Sans MS" w:cs="Comic Sans MS"/><w:color w:val="3D3838"/><w:sz w:val="32"/><w:szCs w:val="32"/></w:rPr><w:t xml:space="preserve">natural language understanding.
+Mastering these foundational elements—understanding the difference between symbolic (rule-based) and sub-symbolic (data-driven) AI—is critical for any computer scientist entering the field.
+
+Key Takeaways and Next Steps
+You have now grasped the foundational concepts of AI, the architecture of intelligent systems, the spectrum of AI types, and the philosophical underpinnings driving the field. AI is a rapidly evolving discipline where continuous learning is paramount.
+AI is Diverse Remember that AI ranges from the task-specific ANI systems we use daily to the theoretical AGI and ASI.
+Applications are Broad AI is revolutionizing healthcare, finance, and logistics, offering immense career opportunities for
+skilled professionals.
+Next Steps for Your AI Journey
+Systems are Architected
+All intelligent systems rely on core components: perception, learning, reasoning, planning, and action, often integrating a centralized Knowledge Base. Focus on Data and Algorithms
+hinges
+Modern
+data
+success
+on
+availability, computational power, and advanced ML algorithms, moving beyond the static limitations of traditional Expert Systems.
+To build on this foundation, focus on practical implementation: explore Python libraries (TensorFlow, PyTorch), dive into foundational ML algorithms (linear regression, decision trees), and engage in projects utilizing publicly available datasets to bring these concepts to life.
+
+AI Questions
+1. Can we make something that is as intelligent as a human?
+2. Can we make something that is as intelligent as a bee?
+3. Can we make something that is evolutionary, self improving, autonomous, and flexible?
+4. Can we start a new industry of handwriting, face, retina, iris and speech recognition agents?
+Reading Assignment
+Environment Properties:
+✓Fully observable vs. partially observable ✓Deterministic vs. stochastic / strategic ✓Episodic vs. sequential
+✓Static vs. dynamic✓Discrete vs. continuous✓Single agent vs. multi-agent
