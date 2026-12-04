@@ -6,7 +6,7 @@ A comprehensive, interactive study platform for the **Artificial Intelligence** 
 
 ## ✨ Features
 
-### 📚 Study Notes (2 Chapters, 14 Sections)
+### Study Notes (2 Chapters, 14 Sections)
 
 - **Chapter 1 — Introduction to AI** (7 sections)
   - Intelligence vs. AI, History & Foundations, Natural vs. Artificial Intelligence
