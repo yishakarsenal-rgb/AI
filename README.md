@@ -50,7 +50,7 @@ Each section includes: structured blocks, comparison tables, timelines, code sni
 
 ---
 
-## 🚀 Quick Start
+## sQuick Start
 
 ```bash
 # Install dependencies
