@@ -41,7 +41,7 @@ Each section includes: structured blocks, comparison tables, timelines, code sni
 - Quiz answers, flags, fill drafts, and mode state
 - All saved to `localStorage` — survives browser restarts
 
-### 🎨 Polished UI/UX
+### Polished UI/UX
 
 - Responsive design (mobile → desktop)
 - Dark mode with system preference detection
