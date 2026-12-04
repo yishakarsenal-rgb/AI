@@ -99,7 +99,7 @@ ai-exam-prep/
 
 ---
 
-## 🛠 Tech Stack
+## Tech Stack
 
 | Layer     | Technology                          |
 | --------- | ----------------------------------- |
