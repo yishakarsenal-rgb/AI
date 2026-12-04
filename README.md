@@ -34,7 +34,7 @@ Each section includes: structured blocks, comparison tables, timelines, code sni
 - **Filtering** by type (TF / MCQ / Fill) and status (unanswered / incorrect / flagged)
 - **Two view modes**: Focus (1-by-1 with navigator) or List (all questions)
 
-### 💾 Persistent Progress
+### Persistent Progress
 
 - Dark/Light theme preference
 - Reviewed section checkmarks per chapter
