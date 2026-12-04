@@ -4,7 +4,7 @@ A comprehensive, interactive study platform for the **Artificial Intelligence** 
 
 ---
 
-## ✨ Features
+## Features
 
 ### Study Notes (2 Chapters, 14 Sections)
 
