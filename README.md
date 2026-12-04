@@ -18,7 +18,7 @@ A comprehensive, interactive study platform for the **Artificial Intelligence** 
 
 Each section includes: structured blocks, comparison tables, timelines, code snippets, and **key takeaways** for quick review.
 
-### 🎯 Practice Quiz Engine (160 Questions Total)
+### Practice Quiz Engine (160 Questions Total)
 
 | Chapter | True/False | Multiple Choice | Fill-in-the-Blank | **Total** |
 | ------- | ---------- | --------------- | ----------------- | --------- |
