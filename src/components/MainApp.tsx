@@ -4,7 +4,10 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { chapters } from '@/data/chapters';
 import { ch1Questions } from '@/data/questions-ch1';
 import { ch2Questions } from '@/data/questions-ch2';
+import { ch3Questions } from '@/data/questions-ch3';
 import {
+  CalcQuestion,
+  ChapterId,
   FillBlankQuestion,
   isFillBlankCorrect,
   McqQuestion,
@@ -28,30 +31,32 @@ const STORAGE_KEY = 'ai-midterm-prep-v1';
 
 interface StoredProgress {
   theme: 'light' | 'dark';
-  reviewedSections: Record<1 | 2, string[]>;
-  quizState: Record<1 | 2, ChapterQuizState>;
+  reviewedSections: Record<ChapterId, string[]>;
+  quizState: Record<ChapterId, ChapterQuizState>;
 }
 
 function computeStats(
   questions: QuizQuestion[],
   quiz: ChapterQuizState,
   reviewedCount: number,
-  totalSections: number
+  totalSections: number,
+  breakdownLabel: string
 ): ChapterStats {
   let answeredCount = 0;
   let correctCount = 0;
 
   for (const q of questions) {
     const ans = quiz.answers[q.id];
+    const isText = q.type === 'fill' || q.type === 'calc';
     const hasAns =
-      ans !== undefined && (q.type !== 'fill' || (typeof ans === 'string' && ans.trim().length > 0));
+      ans !== undefined && (!isText || (typeof ans === 'string' && ans.trim().length > 0));
     if (!hasAns) continue;
 
     answeredCount += 1;
     const revealed =
       quiz.mode === 'exam'
         ? quiz.examSubmitted
-        : q.type === 'fill'
+        : isText
         ? Boolean(quiz.checkedFillIds[q.id])
         : true;
 
@@ -59,7 +64,7 @@ function computeStats(
       let ok = false;
       if (q.type === 'tf') ok = ans === (q as TrueFalseQuestion).answer;
       else if (q.type === 'mcq') ok = ans === (q as McqQuestion).correctIndex;
-      else ok = isFillBlankCorrect(q as FillBlankQuestion, String(ans));
+      else ok = isFillBlankCorrect(q as FillBlankQuestion | CalcQuestion, String(ans));
       if (ok) correctCount += 1;
     }
   }
@@ -70,22 +75,25 @@ function computeStats(
     answeredCount,
     correctCount,
     totalQuestions: questions.length,
+    breakdownLabel,
   };
 }
 
 export function MainApp() {
-  const [activeChapter, setActiveChapter] = useState<1 | 2>(1);
+  const [activeChapter, setActiveChapter] = useState<ChapterId>(1);
   const [activeView, setActiveView] = useState<'notes' | 'quiz'>('notes');
   const [isDark, setIsDark] = useState(false);
   const [hydrated, setHydrated] = useState(false);
 
-  const [reviewedSections, setReviewedSections] = useState<Record<1 | 2, string[]>>({
+  const [reviewedSections, setReviewedSections] = useState<Record<ChapterId, string[]>>({
     1: [],
     2: [],
+    3: [],
   });
-  const [quizStates, setQuizStates] = useState<Record<1 | 2, ChapterQuizState>>({
+  const [quizStates, setQuizStates] = useState<Record<ChapterId, ChapterQuizState>>({
     1: { ...INITIAL_QUIZ_STATE },
     2: { ...INITIAL_QUIZ_STATE },
+    3: { ...INITIAL_QUIZ_STATE },
   });
 
   // Load saved state once on mount
@@ -105,12 +113,14 @@ export function MainApp() {
           setReviewedSections({
             1: parsed.reviewedSections[1] ?? [],
             2: parsed.reviewedSections[2] ?? [],
+            3: parsed.reviewedSections[3] ?? [],
           });
         }
         if (parsed.quizState) {
           setQuizStates({
             1: { ...INITIAL_QUIZ_STATE, ...(parsed.quizState[1] ?? {}) },
             2: { ...INITIAL_QUIZ_STATE, ...(parsed.quizState[2] ?? {}) },
+            3: { ...INITIAL_QUIZ_STATE, ...(parsed.quizState[3] ?? {}) },
           });
         }
       } else if (
@@ -181,27 +191,43 @@ export function MainApp() {
   };
 
   const currentChapter = chapters.find((c) => c.id === activeChapter) ?? chapters[0];
-  const currentQuestions = activeChapter === 1 ? ch1Questions : ch2Questions;
+  const currentQuestions =
+    activeChapter === 1 ? ch1Questions : activeChapter === 2 ? ch2Questions : ch3Questions;
 
-  const statsByChapter = useMemo<Record<1 | 2, ChapterStats>>(() => {
+  const statsByChapter = useMemo<Record<ChapterId, ChapterStats>>(() => {
     return {
       1: computeStats(
         ch1Questions,
         quizStates[1],
         reviewedSections[1].length,
-        chapters[0].sections.length
+        chapters[0].sections.length,
+        '30 T/F • 40 MCQ • 10 Fill'
       ),
       2: computeStats(
         ch2Questions,
         quizStates[2],
         reviewedSections[2].length,
-        chapters[1].sections.length
+        chapters[1].sections.length,
+        '30 T/F • 40 MCQ • 10 Fill'
+      ),
+      3: computeStats(
+        ch3Questions,
+        quizStates[3],
+        reviewedSections[3].length,
+        chapters[2].sections.length,
+        '30 T/F • 40 MCQ • 10 Fill • 20 Calc'
       ),
     };
   }, [quizStates, reviewedSections]);
 
-  const totalAnswered = statsByChapter[1].answeredCount + statsByChapter[2].answeredCount;
-  const totalQuestions = statsByChapter[1].totalQuestions + statsByChapter[2].totalQuestions;
+  const totalAnswered =
+    statsByChapter[1].answeredCount +
+    statsByChapter[2].answeredCount +
+    statsByChapter[3].answeredCount;
+  const totalQuestions =
+    statsByChapter[1].totalQuestions +
+    statsByChapter[2].totalQuestions +
+    statsByChapter[3].totalQuestions;
 
   return (
     <div className="min-h-screen flex flex-col">
@@ -212,6 +238,7 @@ export function MainApp() {
         onSelectView={(v) => setActiveView(v)}
         isDark={isDark}
         onToggleTheme={handleToggleTheme}
+        currentChapterQuestionsCount={currentQuestions.length}
         totalAnswered={totalAnswered}
         totalQuestions={totalQuestions}
       />
@@ -231,6 +258,12 @@ export function MainApp() {
         {activeView === 'notes' ? (
           <StudyNotes
             chapter={currentChapter}
+            questionCount={currentQuestions.length}
+            questionBreakdown={
+              activeChapter === 3
+                ? '30 True/False, 40 Multiple Choice, 10 Fill-in-the-Blank, and 20 Calculation & Ordering'
+                : '30 True/False, 40 Multiple Choice, and 10 Fill-in-the-Blank'
+            }
             reviewedSections={reviewedSections[activeChapter]}
             onToggleReviewed={handleToggleReviewed}
             onStartQuiz={() => {
@@ -253,7 +286,7 @@ export function MainApp() {
       <footer className="no-print border-t border-slate-200 dark:border-slate-800 bg-white/60 dark:bg-slate-950/60 py-5 mt-12">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
           <p>
-            AI Midterm Prep • Chapter 1 &amp; Chapter 2 Study Notes + 160 Practice Questions
+            AI Midterm Prep • Chapters 1–3 Study Notes + {totalQuestions} Practice Questions
           </p>
           <p>Progress is saved locally in your browser • Good luck on your exam!</p>
         </div>

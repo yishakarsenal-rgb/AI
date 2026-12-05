@@ -1,8 +1,9 @@
-export type QuestionType = 'tf' | 'mcq' | 'fill';
+export type ChapterId = 1 | 2 | 3;
+export type QuestionType = 'tf' | 'mcq' | 'fill' | 'calc';
 
 export interface TrueFalseQuestion {
   id: string;
-  chapterId: 1 | 2;
+  chapterId: ChapterId;
   type: 'tf';
   topic: string;
   question: string;
@@ -12,7 +13,7 @@ export interface TrueFalseQuestion {
 
 export interface McqQuestion {
   id: string;
-  chapterId: 1 | 2;
+  chapterId: ChapterId;
   type: 'mcq';
   topic: string;
   question: string;
@@ -23,7 +24,7 @@ export interface McqQuestion {
 
 export interface FillBlankQuestion {
   id: string;
-  chapterId: 1 | 2;
+  chapterId: ChapterId;
   type: 'fill';
   topic: string;
   question: string;
@@ -32,18 +33,36 @@ export interface FillBlankQuestion {
   explanation: string;
 }
 
-export type QuizQuestion = TrueFalseQuestion | McqQuestion | FillBlankQuestion;
+export interface CalcQuestion {
+  id: string;
+  chapterId: ChapterId;
+  type: 'calc';
+  topic: string;
+  question: string;
+  context?: string;
+  answer: string;
+  acceptedAnswers: string[];
+  steps?: string[];
+  explanation: string;
+}
+
+export type QuizQuestion = TrueFalseQuestion | McqQuestion | FillBlankQuestion | CalcQuestion;
 
 export function normalizeAnswer(input: string): string {
   return input
     .trim()
     .toLowerCase()
-    .replace(/['"`.,!?;:()\-_/]/g, ' ')
+    .replace(/->|=>|→/g, ' ')
+    .replace(/['"`.,!?;:()_/[\]]/g, ' ')
+    .replace(/-(?!\d)/g, ' ')
     .replace(/\s+/g, ' ')
     .trim();
 }
 
-export function isFillBlankCorrect(q: FillBlankQuestion, userInput: string): boolean {
+export function isFillBlankCorrect(
+  q: FillBlankQuestion | CalcQuestion,
+  userInput: string
+): boolean {
   const normalized = normalizeAnswer(userInput);
   if (!normalized) return false;
   const targets = [q.answer, ...q.acceptedAnswers].map(normalizeAnswer);

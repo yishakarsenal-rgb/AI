@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { ChapterContent } from '@/data/chapters';
 import {
   CheckCircleIcon,
@@ -11,6 +11,8 @@ import {
 
 interface StudyNotesProps {
   chapter: ChapterContent;
+  questionCount: number;
+  questionBreakdown: string;
   reviewedSections: string[];
   onToggleReviewed: (sectionId: string) => void;
   onStartQuiz: () => void;
@@ -18,6 +20,8 @@ interface StudyNotesProps {
 
 export function StudyNotes({
   chapter,
+  questionCount,
+  questionBreakdown,
   reviewedSections,
   onToggleReviewed,
   onStartQuiz,
@@ -26,6 +30,11 @@ export function StudyNotes({
   const [activeSectionId, setActiveSectionId] = useState<string>(
     chapter.sections[0]?.id ?? ''
   );
+
+  useEffect(() => {
+    setActiveSectionId(chapter.sections[0]?.id ?? '');
+    setSearchQuery('');
+  }, [chapter.id, chapter.sections]);
 
   const filteredSections = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
@@ -137,7 +146,7 @@ export function StudyNotes({
               className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-primary-600 hover:bg-primary-700 text-white text-sm font-semibold shadow-sm transition-colors"
             >
               <ClipboardCheckIcon className="w-4 h-4" />
-              <span>Test Yourself (80 Qs)</span>
+              <span>Test Yourself ({questionCount} Qs)</span>
             </button>
             <button
               type="button"
@@ -391,7 +400,7 @@ export function StudyNotes({
               Ready to test your {chapter.numberLabel} knowledge?
             </h3>
             <p className="text-sm text-primary-100 mt-0.5">
-              Practice 30 True/False, 40 Multiple Choice, and 10 Fill-in-the-Blank questions with instant explanations.
+              Practice {questionBreakdown} with instant explanations.
             </p>
           </div>
           <button

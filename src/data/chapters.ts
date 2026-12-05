@@ -1,3 +1,5 @@
+import { ChapterId } from './questions';
+
 export interface ChapterTable {
   caption?: string;
   headers: string[];
@@ -28,7 +30,7 @@ export interface ChapterSection {
 }
 
 export interface ChapterContent {
-  id: 1 | 2;
+  id: ChapterId;
   numberLabel: string;
   title: string;
   shortTitle: string;
@@ -719,6 +721,385 @@ export const chapters: ChapterContent[] = [
           'Goal-based asks "Will this reach my goal?"; Utility-based asks "How happy/valuable is this outcome?"',
           'Learning agents balance exploration vs. exploitation using performance + learning elements.',
           'MAS types: Cooperative, Competitive, Mixed; Hierarchical layers: Strategic, Tactical, Operational.',
+        ],
+      },
+    ],
+  },
+  {
+    id: 3,
+    numberLabel: 'Chapter 03',
+    title: 'Solving Problems by Searching',
+    shortTitle: 'Ch. 3: Search',
+    subtitle:
+      'Problem & goal formulation, problem types, state-space puzzles, uninformed & informed search (BFS, DFS, UCS, IDS, Greedy, A*, IDA*, SMA*), local search, GAs, and Minimax with α-β pruning.',
+    instructorNote: 'Chapter Three • Solving Problems by Searching',
+    estimatedReadMinutes: 22,
+    sections: [
+      {
+        id: 'problem-solving-agents-formulation',
+        title: '3.1 Problem-Solving Agents & Formulation',
+        summary:
+          'Which agents use search, how problems and goals are formulated, the Formulate–Search–Execute cycle, and well-defined vs. ill-defined problems.',
+        blocks: [
+          {
+            heading: 'Agents That Solve Problems by Searching',
+            points: [
+              'Search is NOT used by simple reflex or model-based reflex agents because those lack an explicit target.',
+              'Problem-solving agents can be Goal-based, Utility-based, or Learning agents.',
+              'The agent knows that achieving a goal requires sequential changes to the environment state directed toward that goal.',
+            ],
+          },
+          {
+            heading: 'Problem Formulation vs. Goal Formulation',
+            points: [
+              'Goal Formulation: Understanding the agent’s objective based on the state description of the final environment (e.g., Vacuum world goal: [Clean, Clean, Agent at any block]).',
+              'Problem Formulation: Involves (1) abstracting the real environment configuration into state information using a preferred data structure, (2) describing the initial state (e.g., [Dirty, Dirty, A]), (3) deciding the set of all possible actions (e.g., Suck, MoveRight, MoveLeft), (4) determining valid actions at a specific state, and (5) specifying the cost of each action.',
+              'Solution: A sequence of world states whose final state satisfies the goal, OR an action sequence whose final action leads to the goal state.',
+              'Formulate–Search–Execute Algorithm: First formulate goal & problem, search for an action sequence (offline simulation), then execute actions one by one.',
+            ],
+          },
+          {
+            heading: 'Well-Defined Problems (4 Components) vs. Ill-Defined Problems',
+            points: [
+              'A well-defined problem knows in advance: (1) Initial state (e.g., "at Awasa"), (2) Successor function S(x) = set of <action, next-state> pairs (e.g., S(Awasa) = {<Awasa→Addis Ababa, Addis Ababa>, <Awasa→Nazarez, Nazarez>}), (3) Goal test — either explicit (x = "at Gondar") or implicit (CheckGoal(x)), and (4) Constraints & additive Path Cost where step cost c(x, a, y) ≥ 0 and invalid actions (that do not change state) are avoided.',
+              'Ill-defined problems cannot have their goals or rules precisely formulated in advance (e.g., cooking dinner, writing a term paper). This course focuses on well-defined problems.',
+              'Selecting a State Space: Real-world problems are absurdly complex, so states, actions, and solutions must be abstracted (e.g., "Awasa → Addis Ababa" abstracts away detours, speed, and rest stops).',
+            ],
+          },
+        ],
+        codeSnippet: {
+          title: 'Simple Problem-Solving Agent (Formulate–Search–Execute)',
+          code: `function SIMPLE-PROBLEM-SOLVING-AGENT(percept) returns an action
+  static: seq, an action sequence, initially empty
+          state, some description of the current world state
+          goal, a goal, initially null
+          problem, a problem formulation
+
+  state <- UPDATE-STATE(state, percept)
+  if seq is empty then do
+    goal    <- FORMULATE-GOAL(state)
+    problem <- FORMULATE-PROBLEM(state, goal)
+    seq     <- SEARCH(problem, goal)
+  action <- FIRST(seq)
+  seq    <- REST(seq)
+  return action`,
+        },
+        keyTakeaways: [
+          'Search agents are Goal-based, Utility-based, or Learning agents—never simple reflex.',
+          'Well-defined problem = Initial state + Successor function S(x) + Goal test + Path cost/constraints (step cost c(x,a,y) ≥ 0).',
+          'Cycle: Formulate Goal → Formulate Problem → Search → Execute.',
+        ],
+      },
+      {
+        id: 'problem-types-and-examples',
+        title: '3.2 Problem Types & Classic Search Benchmarks',
+        summary:
+          'Single-state, sensorless, contingency, and exploration problems in the Vacuum World, plus the Ethiopia Road Map and classic AI puzzles.',
+        blocks: [
+          {
+            heading: 'Four Types of Problems (Based on Environment)',
+            points: [
+              '1. Single-State Problem: Deterministic and fully observable. Agent knows exact initial state and exact effect of each action; solution is a fixed action sequence. Example: Vacuum starts in #5 → Solution: [Right, Suck].',
+              '2. Sensorless (Conformant / Multi-State) Problem: Non-observable. Agent has no sensors and may not know its current state (belief state = {1,2,3,4,5,6,7,8}), yet can still find a guaranteed action sequence: [Right, Suck, Left, Suck].',
+              '3. Contingency Problem: Nondeterministic and/or partially observable. Action effects are uncertain (e.g., Suck might dirty a clean carpet) and percepts provide runtime information. Solution is a branching tree/plan: [Right, if dirt then Suck] (e.g., percept [L, Clean] means #5 or #7).',
+              '4. Exploration Problem: Partially observable with an unknown state space (no map). Agent must explore to discover states and reach the goal (e.g., finding an unknown city without a map).',
+            ],
+          },
+          {
+            heading: 'Classic Search Problems from Lecture',
+            points: [
+              'Vacuum World (8 states): States = dirt in A/B + robot in L/R (8 configurations); Actions = Left, Right, Suck; Goal = no dirt in either square; Path cost = 1 per action.',
+              '8-Puzzle: States = tile positions (3×3 grid); Actions = move blank Left, Right, Up, Down; Goal test = matches target configuration; Path cost = 1 per move. Optimal solution of the n-puzzle family is NP-hard.',
+              'Robotic Assembly: States = real-valued joint angles and part coordinates; Actions = continuous joint motions; Goal = complete assembly; Path cost = execution time.',
+              '3 Cats & 3 Mice (and 3 Cannibals & 3 Missionaries): State = [#cats_L, #mice_L, boat_loc, #cats_R, #mice_R], Initial = [3,3,Left,0,0], Goal = [0,0,Right,3,3]. Boat holds 1 or 2; constraint: cats cannot outnumber mice (or missionaries cannot outnumber cannibals) on either bank. Optimal crossing takes 11 boat trips: Move-2c-lr, Move-1c-rl, Move-2c-lr, Move-1c-rl, Move-2m-lr, Move-1m1c-rl, Move-2m-lr, Move-1c-rl, Move-2c-lr, Move-1c-rl, Move-2c-lr.',
+              'Water Jug Problem (5L & 3L jugs): State = [amount_in_5L, amount_in_3L] (or [3L, 5L] as written in slide trace: [0,0] → F3 → [3,0] → P3→5 → [0,3] → F3 → [3,3] → P_part3→5 → [1,5] to reach goal [1, ANY] or [ANY, 1] in 4 actions).',
+              'Colored Block World (Red & Green boxes): Two containers, each holding one box width-wise (can stack). State = [Left_Bottom, Left_Top, Robot_Loc, Right_Bottom, Right_Top]. Actions: Flip (inverts stacked boxes), Hold, Drop, Move Left, Move Right.',
+            ],
+          },
+        ],
+        tables: [
+          {
+            caption: 'Ethiopia Road Map — Road Distances (Step Costs in km) & Straight-Line Distance hSLD to Gondar',
+            headers: ['City', 'hSLD to Gondar (km)', 'Direct Road Connections (Distance in km)'],
+            rows: [
+              ['Gondar (Goal)', '0', 'Bahr Dar (110), Lalibela (180), Mekele (200), Dessie (250)'],
+              ['Bahr Dar', '90', 'Gondar (110), Debre Markos (170)'],
+              ['Aksum', '100', 'Mekele (100)'],
+              ['Lalibela', '110', 'Mekele (80), Dessie (150), Gondar (180)'],
+              ['Mekele', '150', 'Aksum (100), Lalibela (80), Gondar (200)'],
+              ['Debre Markos', '170', 'Bahr Dar (170), Addis Ababa (230)'],
+              ['Dessie', '210', 'Lalibela (150), Gondar (250), Addis Ababa (330)'],
+              ['Jima', '300', 'Addis Ababa (330)'],
+              ['Addis Ababa', '321', 'Nazarez (100), Debre Markos (230), Awasa (320), Dessie (330), Jima (330), Nekemt (370), Dire Dawa (400), Gambela (430)'],
+              ['Nazarez', '340', 'Addis Ababa (100), Awasa (230)'],
+              ['Dire Dawa', '350', 'Addis Ababa (400)'],
+              ['Gambela', '410', 'Addis Ababa (430)'],
+              ['Nekemt', '420', 'Addis Ababa (370)'],
+              ['Awasa (Start)', '500', 'Nazarez (230), Addis Ababa (320)'],
+            ],
+          },
+        ],
+        keyTakeaways: [
+          'Single-state = deterministic + fully observable; Sensorless = non-observable; Contingency = nondeterministic/partial; Exploration = unknown state space.',
+          'Water Jug (5L, 3L) reaches 1 liter in 4 actions: F3 → P3→5 → F3 → P_part3→5.',
+          '3 Missionaries & 3 Cannibals (or 3 Cats & 3 Mice) requires 11 boat crossings while preserving safety constraints.',
+        ],
+      },
+      {
+        id: 'uninformed-search',
+        title: '3.3 Tree Search & Uninformed (Blind) Search Strategies',
+        summary:
+          'States vs. search tree nodes, general tree/graph search, evaluation criteria (b, d, m), and all 6 uninformed strategies (BFS, UCS, DFS, DLS, IDS, Bidirectional).',
+        blocks: [
+          {
+            heading: 'States vs. Nodes & Tree vs. Graph Search',
+            points: [
+              'State: Representation of a physical world configuration.',
+              'Node: A search-tree data structure containing 5 components: (1) State, (2) Parent node, (3) Action applied, (4) Depth, and (5) Path/evaluation cost(s) such as g(n), h(n), f(n).',
+              'Tree Search uses Successor-Fn and Expand to explore paths via a Fringe (open list). Failure to detect repeated states can turn a linear problem into an exponential one!',
+              'Graph Search adds a Closed list (explored set) so states already expanded are not re-expanded.',
+              'Complexity Parameters: b = maximum branching factor; d = depth of the least-cost (shallowest) solution; m = maximum depth of the state space (may be ∞).',
+              'Four Evaluation Dimensions: Completeness (always finds a solution if one exists?), Time complexity (nodes generated), Space complexity (max nodes in memory), Optimality (always finds least-cost solution?).',
+            ],
+          },
+          {
+            heading: 'Uninformed (Blind) Search Strategies',
+            points: [
+              'Uninformed search uses ONLY information in the problem definition—no heuristic estimate of distance or cost to the goal.',
+              '1. Breadth-First Search (BFS): Expands shallowest unexpanded node using a FIFO queue (new successors appended to end). Complete if b is finite; Time = 1 + b + b² + ... + b^d = O(b^(d+1)); Space = O(b^d) / O(b^(d+1)) (keeps all frontier nodes in memory—space is the main bottleneck); Optimal if step cost is constant.',
+              '2. Uniform-Cost Search (UCS): Expands node with lowest path cost g(n) (fringe ordered by path cost). Equivalent to BFS when all step costs are equal. Complete and Optimal if step costs ≥ ε > 0 (g(successor(n)) ≥ g(n)). Worst-case Time & Space = O(b^⌈C*/ε⌉) where C* is optimal cost and ε is min step cost. Slide example S→G: S→A(1), S→B(5), S→C(15), A→G(10), B→G(5), C→G(5); UCS expands S, A(1), B(5), then G via B with cost 10 (beating S→A→G = 11).',
+              '3. Depth-First Search (DFS): Expands deepest unexpanded node using a LIFO stack (new successors placed at front). Incomplete in infinite-depth spaces or spaces with loops (complete only in finite spaces with cycle checking); Time = O(b^m); Space = O(bm) linear!; Not optimal.',
+              '4. Depth-Limited Search (DLS): DFS with depth cutoff limit l (nodes at depth l have no successors). Returns solution, "cutoff" (if l < m and limit reached), or "failure". Incomplete if all solutions are deeper than l; Time = O(b^l); Space = O(bl); Not optimal.',
+              '5. Iterative Deepening Search (IDS): Repeatedly runs DLS with increasing limits l = 0, 1, 2, 3, ... Combines BFS completeness/optimality with DFS linear memory! Complete; Optimal (if step cost = 1); Space = O(bd); Time = (d+1)b⁰ + d·b¹ + (d-1)b² + ... + b^d = O(b^d).',
+              '6. Bidirectional Search: Searches simultaneously forward from initial state and backward from goal state, stopping when the two frontiers intersect in the middle. Efficient when there are only one or two goal states.',
+            ],
+          },
+        ],
+        codeSnippet: {
+          title: 'General Tree Search vs. Graph Search & IDS Prototype',
+          code: `function TREE-SEARCH(problem, fringe) returns a solution, or failure
+  fringe <- INSERT(MAKE-NODE(INITIAL-STATE[problem]), fringe)
+  loop do
+    if fringe is empty then return failure
+    node <- REMOVE-FRONT(fringe)
+    if GOAL-TEST[problem](STATE[node]) then return SOLUTION(node)
+    fringe <- INSERT-ALL(EXPAND(node, problem), fringe)
+
+function GRAPH-SEARCH(problem, fringe) returns a solution, or failure
+  closed <- an empty set
+  fringe <- INSERT(MAKE-NODE(INITIAL-STATE[problem]), fringe)
+  loop do
+    if fringe is empty then return failure
+    node <- REMOVE-FRONT(fringe)
+    if GOAL-TEST[problem](STATE[node]) then return SOLUTION(node)
+    if STATE[node] is not in closed then
+      add STATE[node] to closed
+      fringe <- INSERT-ALL(EXPAND(node, problem), fringe)
+
+function ITERATIVE-DEEPENING-SEARCH(problem) returns a solution, or failure
+  for depth <- 0 to infinity do
+    result <- DEPTH-LIMITED-SEARCH(problem, depth)
+    if result != cutoff then return result`,
+        },
+        tables: [
+          {
+            caption: 'Summary Comparison of Uninformed Search Algorithms (From Slide 65)',
+            headers: ['Criterion', 'Breadth-First (BFS)', 'Uniform-Cost (UCS)', 'Depth-First (DFS)', 'Depth-Limited (DLS)', 'Iterative Deepening (IDS)'],
+            rows: [
+              ['Data Structure (Fringe)', 'FIFO Queue', 'Priority Queue (by g(n))', 'LIFO Stack', 'LIFO / Recursive (limit l)', 'Repeated DLS (l = 0, 1, ...)'],
+              ['Complete?', 'Yes (if b finite)', 'Yes (step cost ≥ ε > 0)', 'No (infinite/loops)', 'No (if solution depth > l)', 'Yes (if b finite)'],
+              ['Time Complexity', 'O(b^(d+1))', 'O(b^⌈C*/ε⌉)', 'O(b^m)', 'O(b^l)', 'O(b^d)'],
+              ['Space Complexity', 'O(b^d) / O(b^(d+1))', 'O(b^⌈C*/ε⌉)', 'O(bm)', 'O(bl)', 'O(bd)'],
+              ['Optimal?', 'Yes (constant step cost)', 'Yes', 'No', 'No', 'Yes (if step cost = 1)'],
+            ],
+          },
+        ],
+        keyTakeaways: [
+          'BFS uses FIFO and O(b^d) memory (memory is its biggest drawback); DFS uses LIFO and only O(bm) linear memory.',
+          'IDS gives the best of both worlds: Complete & Optimal like BFS, with O(bd) linear space like DFS.',
+          'UCS expands lowest g(n) and is optimal whenever step costs ≥ ε > 0.',
+        ],
+      },
+      {
+        id: 'informed-heuristic-search',
+        title: '3.4 Informed (Heuristic) Search: Greedy, A*, IDA* & SMA*',
+        summary:
+          'Evaluation function f(n), Greedy Best-First vs. A* worked traces, admissibility & dominance, 8-puzzle heuristics, and memory-bounded IDA* and SMA*.',
+        blocks: [
+          {
+            heading: 'Best-First & Greedy Best-First Search',
+            points: [
+              'Informed search uses heuristic information h(n) estimating the cost from node n to a goal.',
+              'Best-First Search orders the fringe by an evaluation function f(n) (expanding the most desirable / lowest-f node first).',
+              'Greedy Best-First Search sets f(n) = h(n), expanding whichever node appears closest to the goal.',
+              'Properties of Greedy Best-First: Complete only if repetition is controlled (otherwise loops); Time = O(b^m); Space = O(b^m); NOT optimal.',
+              'Ethiopia Map (Awasa → Gondar) with Greedy: Awasa (h=500) → Addis Ababa (h=321, beats Nazarez 340) → Debre Markos (h=170, beats Dessie 210) → Bahr Dar (h=90) → Gondar (h=0), cost = 830 km.',
+              'Example Two Tree (Greedy trace): Root R(h=100) → Open [A(60), C(70), B(80)] → expands A → Open [E(40), D(65), C(70), B(80)] → expands E(leaf) → expands D → Open [I(20), C(70), B(80)] → expands I(leaf) → expands C → Open [G2(0), H(10), B(80)] → expands G2! Path: R → C → G2 (cost 115).',
+            ],
+          },
+          {
+            heading: 'A* Search, Admissibility, Dominance & Proof of Optimality',
+            points: [
+              'A* Evaluation Function: f(n) = g(n) + h(n), where g(n) = actual path cost from start to n, h(n) = estimated cost from n to goal, and f(n) = estimated total cost through n.',
+              'Admissible Heuristic: h(n) ≤ h*(n) for every node n, where h*(n) is the true minimum cost from n to goal (optimistic—never overestimates, e.g., straight-line distance hSLD). Theorem: If h(n) is admissible, A* TREE-SEARCH is optimal.',
+              'Optimality Proof Sketch: Suppose suboptimal goal G2 (g(G2) > f*) is in the fringe and n is on an optimal path to G. Since h is admissible, f(n) = g(n) + h(n) ≤ g(n) + h*(n) = f* < g(G2) = f(G2) (since h(G2)=0). Thus f(n) < f(G2), so A* always expands n before G2.',
+              '8-Puzzle Heuristics (pic_22 Start vs Goal): h1(n) = number of misplaced tiles → h1(S) = 8. h2(n) = Manhattan (city-block) distance = sum of horizontal + vertical tile distances → h2(S) = 3+1+2+2+2+3+3+2 = 18.',
+              'Dominance: If h2(n) ≥ h1(n) for all n and both are admissible, h2 dominates h1 and is strictly better (expands fewer or equal nodes). Here h2 (18) dominates h1 (8).',
+              'Properties of A*: Complete (unless infinitely many nodes with f ≤ f(G)); Optimal (with admissible h); Best-case Time = O(d) when h = h*; Worst-case Time = O(b^⌈C*/ε⌉); Space = O(b^m) exponential (keeps all nodes in memory).',
+            ],
+          },
+          {
+            heading: 'Memory-Bounded Heuristic Search: IDA* & SMA*',
+            points: [
+              'Iterative Deepening A* (IDA*): Applies iterative deepening using an f-cost threshold (initialized to f(root)) instead of depth limit. Each iteration cuts off nodes with f(node) > f-limit and sets the next threshold to the minimum f-value that exceeded the previous limit. Complete & optimal like A* with linear space, but if each new f-contour adds only 1 node and A* expands N nodes, IDA* expands 1 + 2 + ... + N = O(N²) nodes.',
+              'Simplified Memory-Bounded A* (SMA*): Uses all available memory. Expands the deepest least f-cost node; if memory is full, deletes the shallowest highest f-cost node and backs up its f-value to its parent so the best forgotten path is remembered. Optimal if enough memory exists to store the shallowest optimal solution path.',
+            ],
+          },
+        ],
+        tables: [
+          {
+            caption: 'Example Two Tree (Slide 72 & 75) — Greedy vs. A* Comparison',
+            headers: ['Algorithm', 'Evaluation Function', 'Node Expansion Order (Closed List)', 'Goal Found & Cost'],
+            rows: [
+              ['Greedy Best-First', 'f(n) = h(n)', 'R, A, E, D, I, C, G2', 'G2 via R → C → G2 (cost = 115)'],
+              ['A* Search', 'f(n) = g(n) + h(n)', 'R(100), E(85) after A(95), B(120), G1(102)', 'G1 via R → B → G1 (cost = 102; note F had f=103)'],
+            ],
+          },
+        ],
+        keyTakeaways: [
+          'Greedy uses f(n) = h(n) (fast, not optimal); A* uses f(n) = g(n) + h(n) (optimal if h is admissible: h(n) ≤ h*(n)).',
+          'For the slide 8-puzzle: misplaced tiles h1(S) = 8, Manhattan distance h2(S) = 18; h2 dominates h1.',
+          'A* space is exponential O(b^m); IDA* (f-contour) and SMA* (bounded memory queue) solve A*’s memory bottleneck.',
+        ],
+      },
+      {
+        id: 'local-search-and-ga',
+        title: '3.5 Local Search & Genetic Algorithms',
+        summary:
+          'Iterative improvement when the path is irrelevant: Hill-Climbing, Simulated Annealing, Local Beam Search, and Genetic Algorithms (Selection, Crossover, Mutation).',
+        blocks: [
+          {
+            heading: 'Iterative Improvement (Local Search)',
+            points: [
+              'Used in optimization problems where the path to the goal is irrelevant and the goal state itself is the solution (e.g., n-queens: place n queens on an n×n board with no two attacking by row, column, or diagonal).',
+              'Maintains only a single "current" state and moves to neighboring states—minimal memory.',
+              'Hill-Climbing (Gradient Descent if minimizing cost): Continually moves in the direction of increasing value until no neighbor is better ("climbing Everest in thick fog with amnesia").',
+              'Three Hill-Climbing Pitfalls: (1) Local Maxima (peaks lower than the global maximum), (2) Plateaux / "flat" local maxima & shoulders (evaluation is flat, causing random walk), and (3) Ridges (sloped sequence of local maxima causing oscillation from side to side).',
+              '8-Queens Hill-Climbing Example: h = number of attacking pairs of queens (slide shows h = 17 initially dropping to a local minimum with h = 1). Improvement: Random-Restart Hill-Climbing (run N random restarts and save the best state).',
+            ],
+          },
+          {
+            heading: 'Simulated Annealing & Local Beam Search',
+            points: [
+              'Simulated Annealing: Escapes local maxima by allowing some "bad" (downhill) moves with probability e^(ΔE / T), where ΔE = Value(next) − Value(current) < 0 and T is a temperature schedule that gradually decreases to 0.',
+              'Property: If T decreases slowly enough, simulated annealing finds a global optimum with probability approaching 1. Widely used in VLSI layout and airline scheduling.',
+              'Local Beam Search: Keeps track of k states (not just one), starting with k random states. At each step, generates all successors of all k states; if any is a goal, stops, otherwise selects the k best successors and repeats.',
+            ],
+          },
+          {
+            heading: 'Genetic Algorithms (GAs)',
+            points: [
+              'Invented by John Holland in the early 1970s based on Charles Darwin’s "survival of the fittest" and natural genetics.',
+              'Terminology: Population = collection of n candidate solutions; Chromosome = string/vector representing one individual (often binary {0,1}); Gene = individual variable/position; Fitness Score = objective quality of the chromosome.',
+              'Three Core Operators: (1) Selection — prefers higher-fitness individuals for reproduction (e.g., 8-queens fitness = non-attacking pairs, max = 8×7/2 = 28; probabilities 24/(24+23+20+11) = 31%, 23/78 = 29%, 20/78 = 26%, 11/78 = 14%), (2) Crossover — exchanges segments of two selected parent bit-strings at a random crossover site (e.g., S1=000000, S2=111111 with site 2 → S1′=110000, S2′=001111), and (3) Mutation — flips bits with low probability to maintain diversity and prevent premature convergence.',
+              'Mutation + Selection without crossover acts like a parallel, noise-tolerant hill-climber; Crossover is the primary distinguishing factor of GAs.',
+            ],
+          },
+        ],
+        codeSnippet: {
+          title: 'Hill-Climbing & Simulated Annealing Pseudocode',
+          code: `function HILL-CLIMBING(problem) returns a state that is a local maximum
+  current <- MAKE-NODE(INITIAL-STATE[problem])
+  loop do
+    neighbor <- a highest-valued successor of current
+    if VALUE[neighbor] <= VALUE[current] then return STATE[current]
+    current <- neighbor
+
+function SIMULATED-ANNEALING(problem, schedule) returns a solution state
+  current <- MAKE-NODE(INITIAL-STATE[problem])
+  for t <- 1 to infinity do
+    T <- schedule[t]
+    if T = 0 then return current
+    next <- a randomly selected successor of current
+    deltaE <- VALUE[next] - VALUE[current]
+    if deltaE > 0 then current <- next
+    else current <- next only with probability exp(deltaE / T)`,
+        },
+        keyTakeaways: [
+          'Hill-climbing gets stuck in Local Maxima, Plateaux, and Ridges; solved by Random-Restart or Simulated Annealing.',
+          'Simulated Annealing accepts worse moves with probability exp(ΔE / T) and converges as T cools slowly.',
+          'GA operators: Selection (fitness-based), Crossover (recombination), Mutation (diversity). 8-queens max fitness = 28.',
+        ],
+      },
+      {
+        id: 'game-playing-minimax-alpha-beta',
+        title: '3.6 Game Playing (Adversarial Search): Minimax & α-β Pruning',
+        summary:
+          'Two-player deterministic zero-sum games, the 5-step Minimax algorithm, and Alpha-Beta pruning rules, complexity, and worked tree trace.',
+        blocks: [
+          {
+            heading: 'Adversarial Search & Game Components',
+            points: [
+              'In two-player games (e.g., Tic-Tac-Toe, Chess), Player 1 (MAX) tries to maximize the objective/utility function while Player 2 (MIN, the opponent) tries to minimize it.',
+              'An opponent introduces uncertainty because MAX cannot control MIN’s move, and games typically have huge branching factors (Chess b ≈ 35; 5 moves each = 10 plies → 35¹⁰ nodes, taking years even at 100,000 nodes/sec).',
+              'Four Game Components: (1) Initial state (board + whose turn), (2) Operators (legal moves), (3) Terminal test (game-over check), and (4) Utility / Payoff function (e.g., −1, 0, +1).',
+            ],
+          },
+          {
+            heading: 'Minimax Algorithm (5 Steps)',
+            points: [
+              'Step 1: Generate the whole game tree down to terminal states.',
+              'Step 2: Apply the utility function to each terminal state.',
+              'Step 3: Determine upper node utilities from children (MIN chooses minimum; MAX chooses maximum).',
+              'Step 4: Propagate values upward until the root is reached.',
+              'Step 5: MAX chooses the action leading to the child with the highest Minimax value.',
+              'Properties of Minimax: Complete (if tree is finite); Optimal (against an optimal opponent); Time = O(b^m); Space = O(bm) via depth-first exploration.',
+            ],
+          },
+          {
+            heading: 'Alpha-Beta (α-β) Pruning',
+            points: [
+              'Alpha (α): Minimum score that player MAX is already guaranteed to attain along the path (best highest choice for MAX).',
+              'Beta (β): Maximum score that player MIN will allow—best (lowest) choice found so far for MIN along the path.',
+              'Case 1 (Pruning inside MIN-VALUE): If MIN finds a child with value v ≤ α (where α is guaranteed to an ancestor MAX), MIN stops exploring remaining children because MAX will never choose this branch.',
+              'Case 2 (Pruning inside MAX-VALUE): If MAX finds a child with value v ≥ β (where β is guaranteed to an ancestor MIN), MAX stops exploring remaining children because MIN will never allow play to reach this node.',
+              'Worked Slide Tree (Root MAX, 3 MIN children): Left MIN(3, 4) = 3 → Root α = 3. Middle MIN has 2 MAX children: first MAX(7, 6) = 7 → Middle MIN β = 7; second MAX sees 9 ≥ β(7) → prunes 25! Middle MIN = 7 → Root α = 7. Right MIN sees first leaf 4 → β = 4 ≤ α(7) → prunes remaining two subtrees (30, 12 and −10, 0)! Right MIN = 4. Final Root MAX = max(3, 7, 4) = 7.',
+              'Properties of α-β: Pruning NEVER changes the final Minimax value; good move ordering improves pruning—with perfect move ordering, time complexity drops from O(b^m) to O(b^(m/2)), doubling the searchable depth!',
+            ],
+          },
+        ],
+        codeSnippet: {
+          title: 'Minimax & Alpha-Beta Search Algorithms',
+          code: `function MINIMAX-DECISION(state) returns an action
+  v <- MAX-VALUE(state)
+  return the action in SUCCESSORS(state) with value v
+
+function ALPHA-BETA-SEARCH(state) returns an action
+  v <- MAX-VALUE(state, -infinity, +infinity)
+  return the action in SUCCESSORS(state) with value v
+
+function MAX-VALUE(state, alpha, beta) returns a utility value
+  if TERMINAL-TEST(state) then return UTILITY(state)
+  v <- -infinity
+  for a, s in SUCCESSORS(state) do
+    v <- MAX(v, MIN-VALUE(s, alpha, beta))
+    if v >= beta then return v
+    alpha <- MAX(alpha, v)
+  return v
+
+function MIN-VALUE(state, alpha, beta) returns a utility value
+  if TERMINAL-TEST(state) then return UTILITY(state)
+  v <- +infinity
+  for a, s in SUCCESSORS(state) do
+    v <- MIN(v, MAX-VALUE(s, alpha, beta))
+    if v <= alpha then return v
+    beta <- MIN(beta, v)
+  return v`,
+        },
+        keyTakeaways: [
+          'Minimax is Complete and Optimal (vs. optimal opponent) with Time O(b^m) and Space O(bm).',
+          'α = best value for MAX so far; β = best value for MIN so far. Prune when v ≤ α (in MIN) or v ≥ β (in MAX).',
+          'α-β pruning never changes the result, and with perfect ordering reduces time from O(b^m) to O(b^(m/2)).',
         ],
       },
     ],

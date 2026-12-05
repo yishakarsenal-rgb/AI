@@ -2,6 +2,8 @@
 
 import React, { useEffect, useMemo, useState } from 'react';
 import {
+  CalcQuestion,
+  ChapterId,
   FillBlankQuestion,
   isFillBlankCorrect,
   McqQuestion,
@@ -29,7 +31,7 @@ export interface ChapterQuizState {
 }
 
 interface QuizEngineProps {
-  chapterId: 1 | 2;
+  chapterId: ChapterId;
   chapterTitle: string;
   questions: QuizQuestion[];
   state: ChapterQuizState;
@@ -37,9 +39,13 @@ interface QuizEngineProps {
   onReset: () => void;
 }
 
+function isTextQuestion(q: QuizQuestion): q is FillBlankQuestion | CalcQuestion {
+  return q.type === 'fill' || q.type === 'calc';
+}
+
 function isQuestionAnswered(q: QuizQuestion, ans: string | number | boolean | undefined): boolean {
   if (ans === undefined) return false;
-  if (q.type === 'fill') return typeof ans === 'string' && ans.trim().length > 0;
+  if (isTextQuestion(q)) return typeof ans === 'string' && ans.trim().length > 0;
   return true;
 }
 
@@ -47,7 +53,7 @@ function isQuestionCorrect(q: QuizQuestion, ans: string | number | boolean | und
   if (!isQuestionAnswered(q, ans)) return false;
   if (q.type === 'tf') return ans === (q as TrueFalseQuestion).answer;
   if (q.type === 'mcq') return ans === (q as McqQuestion).correctIndex;
-  return isFillBlankCorrect(q as FillBlankQuestion, String(ans));
+  return isFillBlankCorrect(q as FillBlankQuestion | CalcQuestion, String(ans));
 }
 
 export function QuizEngine({
@@ -68,11 +74,11 @@ export function QuizEngine({
   const [confirmReset, setConfirmReset] = useState(false);
   const [elapsedSeconds, setElapsedSeconds] = useState(0);
 
-  // Sync fill drafts from saved state when chapter changes
+  // Sync fill/calc drafts from saved state when chapter changes
   useEffect(() => {
     const initial: Record<string, string> = {};
     for (const q of questions) {
-      if (q.type === 'fill' && typeof state.answers[q.id] === 'string') {
+      if (isTextQuestion(q) && typeof state.answers[q.id] === 'string') {
         initial[q.id] = state.answers[q.id] as string;
       }
     }
@@ -102,12 +108,13 @@ export function QuizEngine({
     return `${m}:${s}`;
   };
 
-  // Breakdown counts across all 80 questions
+  // Breakdown counts across all chapter questions
   const summary = useMemo(() => {
     const byType = {
       tf: { total: 0, answered: 0, correct: 0 },
       mcq: { total: 0, answered: 0, correct: 0 },
       fill: { total: 0, answered: 0, correct: 0 },
+      calc: { total: 0, answered: 0, correct: 0 },
     };
 
     for (const q of questions) {
@@ -117,7 +124,7 @@ export function QuizEngine({
       const revealed =
         state.mode === 'exam'
           ? state.examSubmitted
-          : q.type === 'fill'
+          : isTextQuestion(q)
           ? Boolean(state.checkedFillIds[q.id])
           : answered;
 
@@ -130,8 +137,10 @@ export function QuizEngine({
     }
 
     const totalQuestions = questions.length;
-    const totalAnswered = byType.tf.answered + byType.mcq.answered + byType.fill.answered;
-    const totalCorrect = byType.tf.correct + byType.mcq.correct + byType.fill.correct;
+    const totalAnswered =
+      byType.tf.answered + byType.mcq.answered + byType.fill.answered + byType.calc.answered;
+    const totalCorrect =
+      byType.tf.correct + byType.mcq.correct + byType.fill.correct + byType.calc.correct;
     return { byType, totalQuestions, totalAnswered, totalCorrect };
   }, [questions, state]);
 
@@ -144,7 +153,7 @@ export function QuizEngine({
       const isRevealed =
         state.mode === 'exam'
           ? state.examSubmitted
-          : q.type === 'fill'
+          : isTextQuestion(q)
           ? Boolean(state.checkedFillIds[q.id])
           : answered;
 
@@ -201,7 +210,7 @@ export function QuizEngine({
     }));
   };
 
-  const handleRevealFill = (q: FillBlankQuestion) => {
+  const handleRevealFill = (q: FillBlankQuestion | CalcQuestion) => {
     setFillDrafts((prev) => ({ ...prev, [q.id]: prev[q.id] ?? '' }));
     onUpdateState((prev) => ({
       ...prev,
@@ -250,7 +259,7 @@ export function QuizEngine({
     const isRevealed =
       state.mode === 'exam'
         ? state.examSubmitted
-        : q.type === 'fill'
+        : isTextQuestion(q)
         ? Boolean(state.checkedFillIds[q.id])
         : answered;
     const correct = isRevealed ? isQuestionCorrect(q, ans) : false;
@@ -260,14 +269,18 @@ export function QuizEngine({
         ? 'True / False'
         : q.type === 'mcq'
         ? 'Multiple Choice'
-        : 'Fill in the Blank';
+        : q.type === 'fill'
+        ? 'Fill in the Blank'
+        : 'Calculation & Order';
 
     const typeBadgeClass =
       q.type === 'tf'
         ? 'bg-sky-50 text-sky-700 border-sky-200 dark:bg-sky-950/50 dark:text-sky-300 dark:border-sky-800'
         : q.type === 'mcq'
         ? 'bg-violet-50 text-violet-700 border-violet-200 dark:bg-violet-950/50 dark:text-violet-300 dark:border-violet-800'
-        : 'bg-amber-50 text-amber-700 border-amber-200 dark:bg-amber-950/50 dark:text-amber-300 dark:border-amber-800';
+        : q.type === 'fill'
+        ? 'bg-amber-50 text-amber-700 border-amber-200 dark:bg-amber-950/50 dark:text-amber-300 dark:border-amber-800'
+        : 'bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950/50 dark:text-emerald-300 dark:border-emerald-800';
 
     return (
       <div
@@ -311,9 +324,15 @@ export function QuizEngine({
         </div>
 
         {/* Question Prompt */}
-        <h3 className="text-base sm:text-lg font-semibold text-slate-900 dark:text-white leading-snug mb-5">
+        <h3 className="text-base sm:text-lg font-semibold text-slate-900 dark:text-white leading-snug mb-4">
           {q.question}
         </h3>
+
+        {q.type === 'calc' && (q as CalcQuestion).context && (
+          <pre className="mb-5 p-3.5 rounded-xl bg-slate-950 text-slate-100 border border-slate-800 font-mono text-xs sm:text-sm overflow-x-auto leading-relaxed whitespace-pre-wrap">
+            {(q as CalcQuestion).context}
+          </pre>
+        )}
 
         {/* Answer Controls */}
         {q.type === 'tf' && (
@@ -420,7 +439,7 @@ export function QuizEngine({
           </div>
         )}
 
-        {q.type === 'fill' && (
+        {isTextQuestion(q) && (
           <div className="space-y-3">
             <div className="flex flex-col sm:flex-row gap-2">
               <input
@@ -433,7 +452,11 @@ export function QuizEngine({
                     handleCheckFill(q.id);
                   }
                 }}
-                placeholder="Type your answer here..."
+                placeholder={
+                  q.type === 'calc'
+                    ? 'Enter calculated value or node order (e.g., 830 or A, B, C)...'
+                    : 'Type your answer here...'
+                }
                 className={`flex-1 px-4 py-3 rounded-xl border-2 text-sm bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-primary-500 ${
                   isRevealed
                     ? correct
@@ -455,7 +478,7 @@ export function QuizEngine({
                   {!isRevealed && (
                     <button
                       type="button"
-                      onClick={() => handleRevealFill(q as FillBlankQuestion)}
+                      onClick={() => handleRevealFill(q)}
                       className="px-3 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
                     >
                       Reveal
@@ -471,7 +494,7 @@ export function QuizEngine({
                   Correct Answer:
                 </span>
                 <span className="font-mono font-bold text-emerald-700 dark:text-emerald-400">
-                  {(q as FillBlankQuestion).answer}
+                  {q.answer}
                 </span>
               </div>
             )}
@@ -501,6 +524,13 @@ export function QuizEngine({
               )}
             </div>
             <p className="opacity-90">{q.explanation}</p>
+            {q.type === 'calc' && (q as CalcQuestion).steps && (q as CalcQuestion).steps!.length > 0 && (
+              <ol className="mt-2.5 pt-2.5 border-t border-current/15 space-y-1 list-decimal list-inside font-mono text-xs opacity-95">
+                {(q as CalcQuestion).steps!.map((step, sIdx) => (
+                  <li key={sIdx}>{step}</li>
+                ))}
+              </ol>
+            )}
           </div>
         )}
       </div>
@@ -517,7 +547,7 @@ export function QuizEngine({
               Chapter {chapterId} Question Bank
             </span>
             <h1 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">
-              {chapterTitle} — 80 Questions
+              {chapterTitle} — {summary.totalQuestions} Questions
             </h1>
           </div>
 
@@ -610,7 +640,7 @@ export function QuizEngine({
           </div>
         </div>
 
-        {/* Question Type Filter Tabs (Exact 30 / 40 / 10 split) */}
+        {/* Question Type Filter Tabs */}
         <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-100 dark:border-slate-800">
           <div className="flex flex-wrap gap-2">
             {[
@@ -618,6 +648,9 @@ export function QuizEngine({
               { key: 'tf', label: `True / False (${summary.byType.tf.total})` },
               { key: 'mcq', label: `Multiple Choice (${summary.byType.mcq.total})` },
               { key: 'fill', label: `Fill in the Blank (${summary.byType.fill.total})` },
+              ...(summary.byType.calc.total > 0
+                ? [{ key: 'calc', label: `Calculation & Order (${summary.byType.calc.total})` }]
+                : []),
             ].map((tab) => (
               <button
                 key={tab.key}
@@ -689,7 +722,11 @@ export function QuizEngine({
             )}
           </div>
         ) : (
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs">
+          <div
+            className={`grid grid-cols-2 ${
+              summary.byType.calc.total > 0 ? 'sm:grid-cols-5' : 'sm:grid-cols-4'
+            } gap-2.5 text-xs`}
+          >
             <div className="rounded-xl bg-slate-50 dark:bg-slate-800/60 px-3 py-2 border border-slate-200/70 dark:border-slate-700/60">
               <div className="text-slate-500 dark:text-slate-400">Overall</div>
               <div className="font-bold text-slate-900 dark:text-white text-sm">
@@ -714,6 +751,14 @@ export function QuizEngine({
                 {summary.byType.fill.correct}/{summary.byType.fill.total}
               </div>
             </div>
+            {summary.byType.calc.total > 0 && (
+              <div className="rounded-xl bg-slate-50 dark:bg-slate-800/60 px-3 py-2 border border-slate-200/70 dark:border-slate-700/60">
+                <div className="text-slate-500 dark:text-slate-400">Calc &amp; Order</div>
+                <div className="font-bold text-slate-900 dark:text-white text-sm">
+                  {summary.byType.calc.correct}/{summary.byType.calc.total}
+                </div>
+              </div>
+            )}
           </div>
         )}
       </div>
@@ -734,7 +779,11 @@ export function QuizEngine({
               {Math.round((summary.totalCorrect / summary.totalQuestions) * 100)}%
             </div>
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs sm:text-sm">
+          <div
+            className={`grid grid-cols-1 ${
+              summary.byType.calc.total > 0 ? 'sm:grid-cols-4' : 'sm:grid-cols-3'
+            } gap-3 text-xs sm:text-sm`}
+          >
             <div className="rounded-xl bg-white/80 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 p-3">
               <div className="text-slate-500 dark:text-slate-400">True / False</div>
               <div className="font-bold text-slate-900 dark:text-white text-base">
@@ -753,6 +802,14 @@ export function QuizEngine({
                 {summary.byType.fill.correct} / {summary.byType.fill.total}
               </div>
             </div>
+            {summary.byType.calc.total > 0 && (
+              <div className="rounded-xl bg-white/80 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 p-3">
+                <div className="text-slate-500 dark:text-slate-400">Calc &amp; Order</div>
+                <div className="font-bold text-slate-900 dark:text-white text-base">
+                  {summary.byType.calc.correct} / {summary.byType.calc.total}
+                </div>
+              </div>
+            )}
           </div>
         </div>
       )}
@@ -771,7 +828,7 @@ export function QuizEngine({
             }}
             className="px-4 py-2 rounded-xl bg-primary-600 text-white text-xs font-semibold"
           >
-            Show All 80 Questions
+            Show All {summary.totalQuestions} Questions
           </button>
         </div>
       ) : viewMode === 'focus' ? (
@@ -828,7 +885,7 @@ export function QuizEngine({
                 const isRevealed =
                   state.mode === 'exam'
                     ? state.examSubmitted
-                    : q.type === 'fill'
+                    : isTextQuestion(q)
                     ? Boolean(state.checkedFillIds[q.id])
                     : answered;
                 const correct = isRevealed && isQuestionCorrect(q, ans);

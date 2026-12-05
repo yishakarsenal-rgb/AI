@@ -2,6 +2,7 @@
 
 import React from 'react';
 import { ChapterContent } from '@/data/chapters';
+import { ChapterId } from '@/data/questions';
 import { BookOpenIcon, CheckCircleIcon, ClipboardCheckIcon } from './Icons';
 
 export interface ChapterStats {
@@ -10,14 +11,15 @@ export interface ChapterStats {
   answeredCount: number;
   correctCount: number;
   totalQuestions: number;
+  breakdownLabel: string;
 }
 
 interface OverviewBannerProps {
   chapters: ChapterContent[];
-  activeChapter: 1 | 2;
+  activeChapter: ChapterId;
   activeView: 'notes' | 'quiz';
-  statsByChapter: Record<1 | 2, ChapterStats>;
-  onNavigate: (chapter: 1 | 2, view: 'notes' | 'quiz') => void;
+  statsByChapter: Record<ChapterId, ChapterStats>;
+  onNavigate: (chapter: ChapterId, view: 'notes' | 'quiz') => void;
 }
 
 export function OverviewBanner({
@@ -29,7 +31,7 @@ export function OverviewBanner({
 }: OverviewBannerProps) {
   return (
     <section className="no-print mb-6">
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         {chapters.map((chapter) => {
           const stats = statsByChapter[chapter.id];
           const isCurrent = activeChapter === chapter.id;
@@ -85,7 +87,7 @@ export function OverviewBanner({
                     <CheckCircleIcon className="w-3.5 h-3.5 text-emerald-500" />
                     {stats.reviewedSections}/{stats.totalSections} note sections reviewed
                   </span>
-                  <span>30 T/F • 40 MCQ • 10 Fill</span>
+                  <span>{stats.breakdownLabel}</span>
                 </div>
                 <div className="h-1.5 w-full rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
                   <div
@@ -118,7 +120,7 @@ export function OverviewBanner({
                   }`}
                 >
                   <ClipboardCheckIcon className="w-4 h-4" />
-                  <span>Practice 80 Qs</span>
+                  <span>Practice {stats.totalQuestions} Qs</span>
                 </button>
               </div>
             </div>

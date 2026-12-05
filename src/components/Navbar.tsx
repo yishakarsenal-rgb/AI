@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
+import { ChapterId } from '@/data/questions';
 import {
   BookOpenIcon,
   ClipboardCheckIcon,
@@ -11,12 +12,13 @@ import {
 } from './Icons';
 
 interface NavbarProps {
-  activeChapter: 1 | 2;
-  onSelectChapter: (chapter: 1 | 2) => void;
+  activeChapter: ChapterId;
+  onSelectChapter: (chapter: ChapterId) => void;
   activeView: 'notes' | 'quiz';
   onSelectView: (view: 'notes' | 'quiz') => void;
   isDark: boolean;
   onToggleTheme: () => void;
+  currentChapterQuestionsCount: number;
   totalAnswered: number;
   totalQuestions: number;
 }
@@ -28,6 +30,7 @@ export function Navbar({
   onSelectView,
   isDark,
   onToggleTheme,
+  currentChapterQuestionsCount,
   totalAnswered,
   totalQuestions,
 }: NavbarProps) {
@@ -58,11 +61,11 @@ export function Navbar({
                   AI Midterm Prep
                 </span>
                 <span className="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-primary-50 text-primary-700 dark:bg-primary-950 dark:text-primary-300 border border-primary-200/70 dark:border-primary-800/70">
-                  Ch. 1 & 2
+                  Ch. 1–3
                 </span>
               </div>
               <p className="text-xs text-slate-500 dark:text-slate-400 hidden sm:block">
-                Study Notes • 160 Exam Questions (30 T/F, 40 MCQ, 10 Fill per chapter)
+                Study Notes • {totalQuestions} Exam Questions (incl. 20 Ch. 3 Calc &amp; Order)
               </p>
             </div>
           </div>
@@ -96,6 +99,17 @@ export function Navbar({
               >
                 Ch. 2: Intelligent Agents
               </button>
+              <button
+                type="button"
+                onClick={() => onSelectChapter(3)}
+                className={`px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all ${
+                  activeChapter === 3
+                    ? 'bg-white dark:bg-slate-800 text-primary-700 dark:text-primary-300 shadow-sm'
+                    : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
+                }`}
+              >
+                Ch. 3: Search
+              </button>
             </div>
 
             <div
@@ -125,7 +139,7 @@ export function Navbar({
                 }`}
               >
                 <ClipboardCheckIcon className="w-4 h-4" />
-                <span>Quiz (80)</span>
+                <span>Quiz ({currentChapterQuestionsCount})</span>
               </button>
             </div>
           </div>
