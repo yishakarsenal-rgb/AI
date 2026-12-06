@@ -100,7 +100,6 @@ export function QuizEngine({
     setElapsedSeconds(0);
   }, [chapterId]);
 
-  // Exam timer
   useEffect(() => {
     if (state.mode !== "exam" || state.examSubmitted) return;
     const timer = setInterval(() => {
