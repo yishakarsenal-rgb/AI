@@ -558,7 +558,6 @@ export function QuizEngine({
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
-            {/* Practice vs Exam Mode */}
             <div className="inline-flex rounded-xl p-1 bg-slate-100 dark:bg-slate-800 border border-slate-200/70 dark:border-slate-700">
               <button
                 type="button"
