@@ -546,7 +546,6 @@ export function QuizEngine({
 
   return (
     <div className="space-y-5">
-      {/* Top Control Panel */}
       <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 sm:p-5 shadow-sm space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
