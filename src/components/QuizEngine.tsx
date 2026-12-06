@@ -644,7 +644,6 @@ export function QuizEngine({
           </div>
         </div>
 
-        {/* Question Type Filter Tabs */}
         <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-100 dark:border-slate-800">
           <div className="flex flex-wrap gap-2">
             {[
