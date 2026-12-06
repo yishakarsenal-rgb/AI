@@ -202,7 +202,6 @@ export function QuizEngine({
         answers: { ...prev.answers, [qId]: val },
       }));
     } else {
-      // In practice mode, editing resets the checked state until user clicks Check
       onUpdateState((prev) => ({
         ...prev,
         answers: { ...prev.answers, [qId]: val },
