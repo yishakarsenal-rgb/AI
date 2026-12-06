@@ -116,7 +116,6 @@ export function QuizEngine({
     return `${m}:${s}`;
   };
 
-  // Breakdown counts across all chapter questions
   const summary = useMemo(() => {
     const byType = {
       tf: { total: 0, answered: 0, correct: 0 },
