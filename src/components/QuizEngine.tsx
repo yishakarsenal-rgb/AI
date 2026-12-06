@@ -707,7 +707,6 @@ export function QuizEngine({
           </div>
         </div>
 
-        {/* Exam Mode Bar OR Practice Stats Bar */}
         {state.mode === "exam" ? (
           <div className="rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 p-3.5 flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-4 text-xs sm:text-sm">
