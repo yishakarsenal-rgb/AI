@@ -144,7 +144,6 @@ export function Navbar({
             </div>
           </div>
 
-          {/* Right Actions */}
           <div className="flex items-center gap-2">
             <div className="hidden md:flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200/70 dark:border-slate-800 text-xs font-medium text-slate-600 dark:text-slate-300">
               <span className="w-2 h-2 rounded-full bg-emerald-500" />
