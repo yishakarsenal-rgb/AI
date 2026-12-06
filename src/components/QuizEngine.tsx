@@ -254,7 +254,6 @@ export function QuizEngine({
   };
 
   const handleSubmitExam = () => {
-    // Ensure any typed fill drafts are committed
     onUpdateState((prev) => ({
       ...prev,
       answers: { ...prev.answers, ...fillDrafts },
