@@ -341,7 +341,6 @@ export function QuizEngine({
           </pre>
         )}
 
-        {/* Answer Controls */}
         {q.type === "tf" && (
           <div className="grid grid-cols-2 gap-3">
             {[true, false].map((val) => {
