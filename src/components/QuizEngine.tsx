@@ -331,7 +331,6 @@ export function QuizEngine({
           </button>
         </div>
 
-        {/* Question Prompt */}
         <h3 className="text-base sm:text-lg font-semibold text-slate-900 dark:text-white leading-snug mb-4">
           {q.question}
         </h3>
