@@ -197,7 +197,6 @@ export function QuizEngine({
     if (state.mode === "exam" && state.examSubmitted) return;
     setFillDrafts((prev) => ({ ...prev, [qId]: val }));
     if (state.mode === "exam") {
-      // Auto-save draft in exam mode
       onUpdateState((prev) => ({
         ...prev,
         answers: { ...prev.answers, [qId]: val },
