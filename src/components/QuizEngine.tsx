@@ -793,7 +793,6 @@ export function QuizEngine({
         )}
       </div>
 
-      {/* Exam Submitted Scorecard */}
       {state.mode === "exam" && state.examSubmitted && (
         <div className="rounded-2xl border border-emerald-300 dark:border-emerald-700 bg-gradient-to-br from-emerald-50 to-white dark:from-emerald-950/30 dark:to-slate-900 p-5 sm:p-6 shadow-sm">
           <div className="flex flex-wrap items-center justify-between gap-4 mb-4">
