@@ -1,7 +1,7 @@
-'use client';
+"use client";
 
-import React, { useState } from 'react';
-import { ChapterId } from '@/data/questions';
+import React, { useState } from "react";
+import { ChapterId } from "@/data/questions";
 import {
   BookOpenIcon,
   ClipboardCheckIcon,
@@ -9,13 +9,13 @@ import {
   MoonIcon,
   ShareIcon,
   SunIcon,
-} from './Icons';
+} from "./Icons";
 
 interface NavbarProps {
   activeChapter: ChapterId;
   onSelectChapter: (chapter: ChapterId) => void;
-  activeView: 'notes' | 'quiz';
-  onSelectView: (view: 'notes' | 'quiz') => void;
+  activeView: "notes" | "quiz";
+  onSelectView: (view: "notes" | "quiz") => void;
   isDark: boolean;
   onToggleTheme: () => void;
   currentChapterQuestionsCount: number;
@@ -65,12 +65,12 @@ export function Navbar({
                 </span>
               </div>
               <p className="text-xs text-slate-500 dark:text-slate-400 hidden sm:block">
-                Study Notes • {totalQuestions} Exam Questions (incl. 20 Ch. 3 Calc &amp; Order)
+                Study Notes • {totalQuestions} Exam Questions (incl. 20 Ch. 3
+                Calc &amp; Order)
               </p>
             </div>
           </div>
 
-          {/* Chapter Switcher + Mode Switcher */}
           <div className="flex flex-wrap items-center gap-2">
             <div
               className="inline-flex rounded-xl p-1 bg-slate-100 dark:bg-slate-900 border border-slate-200/70 dark:border-slate-800"
@@ -82,8 +82,8 @@ export function Navbar({
                 onClick={() => onSelectChapter(1)}
                 className={`px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all ${
                   activeChapter === 1
-                    ? 'bg-white dark:bg-slate-800 text-primary-700 dark:text-primary-300 shadow-sm'
-                    : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
+                    ? "bg-white dark:bg-slate-800 text-primary-700 dark:text-primary-300 shadow-sm"
+                    : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200"
                 }`}
               >
                 Ch. 1: Intro to AI
@@ -93,8 +93,8 @@ export function Navbar({
                 onClick={() => onSelectChapter(2)}
                 className={`px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all ${
                   activeChapter === 2
-                    ? 'bg-white dark:bg-slate-800 text-primary-700 dark:text-primary-300 shadow-sm'
-                    : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
+                    ? "bg-white dark:bg-slate-800 text-primary-700 dark:text-primary-300 shadow-sm"
+                    : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200"
                 }`}
               >
                 Ch. 2: Intelligent Agents
@@ -104,8 +104,8 @@ export function Navbar({
                 onClick={() => onSelectChapter(3)}
                 className={`px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all ${
                   activeChapter === 3
-                    ? 'bg-white dark:bg-slate-800 text-primary-700 dark:text-primary-300 shadow-sm'
-                    : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
+                    ? "bg-white dark:bg-slate-800 text-primary-700 dark:text-primary-300 shadow-sm"
+                    : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200"
                 }`}
               >
                 Ch. 3: Search
@@ -119,11 +119,11 @@ export function Navbar({
             >
               <button
                 type="button"
-                onClick={() => onSelectView('notes')}
+                onClick={() => onSelectView("notes")}
                 className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all ${
-                  activeView === 'notes'
-                    ? 'bg-primary-600 text-white shadow-sm'
-                    : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
+                  activeView === "notes"
+                    ? "bg-primary-600 text-white shadow-sm"
+                    : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200"
                 }`}
               >
                 <BookOpenIcon className="w-4 h-4" />
@@ -131,11 +131,11 @@ export function Navbar({
               </button>
               <button
                 type="button"
-                onClick={() => onSelectView('quiz')}
+                onClick={() => onSelectView("quiz")}
                 className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all ${
-                  activeView === 'quiz'
-                    ? 'bg-primary-600 text-white shadow-sm'
-                    : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
+                  activeView === "quiz"
+                    ? "bg-primary-600 text-white shadow-sm"
+                    : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200"
                 }`}
               >
                 <ClipboardCheckIcon className="w-4 h-4" />
@@ -160,7 +160,9 @@ export function Navbar({
               className="inline-flex items-center gap-1.5 px-2.5 py-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 text-xs font-medium transition-colors"
             >
               <ShareIcon className="w-4 h-4" />
-              <span className="hidden sm:inline">{copied ? 'Copied!' : 'Share'}</span>
+              <span className="hidden sm:inline">
+                {copied ? "Copied!" : "Share"}
+              </span>
             </button>
 
             <button
@@ -169,7 +171,11 @@ export function Navbar({
               aria-label="Toggle dark mode"
               className="p-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
             >
-              {isDark ? <SunIcon className="w-4 h-4 text-amber-400" /> : <MoonIcon className="w-4 h-4" />}
+              {isDark ? (
+                <SunIcon className="w-4 h-4 text-amber-400" />
+              ) : (
+                <MoonIcon className="w-4 h-4" />
+              )}
             </button>
           </div>
         </div>
