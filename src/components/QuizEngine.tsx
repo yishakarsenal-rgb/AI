@@ -507,7 +507,6 @@ export function QuizEngine({
           </div>
         )}
 
-        {/* Explanation Box */}
         {isRevealed && (
           <div
             className={`mt-4 p-4 rounded-xl border text-xs sm:text-sm leading-relaxed ${
