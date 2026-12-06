@@ -875,7 +875,6 @@ export function QuizEngine({
         </div>
       ) : viewMode === "focus" ? (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
-          {/* Active Question */}
           <div className="lg:col-span-8 space-y-4">
             {renderQuestionCard(filteredQuestions[focusIndex], focusIndex)}
 
