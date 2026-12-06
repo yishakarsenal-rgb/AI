@@ -878,7 +878,6 @@ export function QuizEngine({
           <div className="lg:col-span-8 space-y-4">
             {renderQuestionCard(filteredQuestions[focusIndex], focusIndex)}
 
-            {/* Next / Prev Navigation */}
             <div className="flex items-center justify-between gap-3">
               <button
                 type="button"
