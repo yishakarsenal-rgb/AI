@@ -909,7 +909,6 @@ export function QuizEngine({
             </div>
           </div>
 
-          {/* Question Palette / Navigator */}
           <aside className="lg:col-span-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 shadow-sm lg:sticky lg:top-20">
             <div className="flex items-center justify-between mb-3">
               <h3 className="text-sm font-bold text-slate-900 dark:text-white">
