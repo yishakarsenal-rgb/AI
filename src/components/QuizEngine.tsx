@@ -98,7 +98,6 @@ export function QuizEngine({
     setStatusFilter("all");
     setConfirmReset(false);
     setElapsedSeconds(0);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [chapterId]);
 
   // Exam timer
