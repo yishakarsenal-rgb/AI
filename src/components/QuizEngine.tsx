@@ -179,7 +179,6 @@ export function QuizEngine({
     });
   }, [questions, typeFilter, statusFilter, state]);
 
-  // Keep focusIndex in bounds when filters change
   useEffect(() => {
     if (focusIndex >= filteredQuestions.length) {
       setFocusIndex(Math.max(0, filteredQuestions.length - 1));
