@@ -1,15 +1,15 @@
-import type { Metadata } from 'next';
-import './globals.css';
+import type { Metadata } from "next";
+import "./globals.css";
 
 export const metadata: Metadata = {
-  title: 'AI Exam Prep — Chapters 1–4 Notes & 390 Practice Questions',
+  title: "AI Exam Prep ",
   description:
-    'Artificial Intelligence study hub covering Chapters 1, 2, 3, and 4 with structured lecture notes, comparison tables, and 390 interactive practice & workout questions.',
+    "Artificial Intelligence study hub covering Chapters 1, 2, 3, and 4 with structured lecture notes, comparison tables, and 390 interactive practice & workout questions.",
   openGraph: {
-    title: 'AI Exam Prep — Chapters 1–4 Notes & 390 Questions',
+    title: "AI Exam Prep — Chapters 1–4 Notes & 390 Questions",
     description:
-      'Study Intro to AI, Intelligent Agents, Problem Solving by Searching, and Propositional Logic with 30 T/F, 30 MCQ, 20 Fill-in-the-Blank, plus Calculation & Workout problems.',
-    type: 'website',
+      "Study Intro to AI, Intelligent Agents, Problem Solving by Searching, and Propositional Logic with 30 T/F, 30 MCQ, 20 Fill-in-the-Blank, plus Calculation & Workout problems.",
+    type: "website",
   },
 };
 
