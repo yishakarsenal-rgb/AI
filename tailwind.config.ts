@@ -11,17 +11,17 @@ const config: Config = {
     extend: {
       colors: {
         primary: {
-          50: '#eef6ff',
-          100: '#d9ebff',
-          200: '#bcddff',
-          300: '#8ec8ff',
-          400: '#59a9ff',
-          500: '#3385ff',
-          600: '#1b64f5',
-          700: '#144ee1',
-          800: '#1740b6',
-          900: '#19398f',
-          950: '#142457',
+          50: '#eef4ff',
+          100: '#dce8ff',
+          200: '#bfd4ff',
+          300: '#94b6ff',
+          400: '#618dff',
+          500: '#3b64fb',
+          600: '#2544f0',
+          700: '#1d32dd',
+          800: '#1e2ab3',
+          900: '#1e2a8d',
+          950: '#161b56',
         },
         accent: {
           50: '#f5f3ff',
@@ -39,6 +39,10 @@ const config: Config = {
       fontFamily: {
         sans: ['Inter', 'ui-sans-serif', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'sans-serif'],
         mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'monospace'],
+      },
+      boxShadow: {
+        soft: '0 2px 16px -4px rgba(15, 23, 42, 0.08), 0 1px 4px -1px rgba(15, 23, 42, 0.04)',
+        glow: '0 8px 30px -6px rgba(37, 68, 240, 0.25)',
       },
     },
   },
