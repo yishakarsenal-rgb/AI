@@ -28,7 +28,6 @@
   scrollbar-width: none;
 }
 
-/* Subtle scrollbar for palettes and code blocks */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
