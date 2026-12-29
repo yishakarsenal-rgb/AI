@@ -85,31 +85,64 @@ export function StudyNotes({
 
   return (
     <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-      {/* Sticky Sidebar TOC */}
-      <aside className="no-print lg:col-span-4 xl:col-span-3 lg:sticky lg:top-20 space-y-4">
-        <div className="rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 shadow-soft">
+      {/* Mobile Quick Section Strip + Search */}
+      <div className="no-print lg:hidden space-y-3">
+        <div className="relative">
+          <SearchIcon className="w-4 h-4 text-neutral-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+          <input
+            type="text"
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+            placeholder={`Search ${chapter.numberLabel.toLowerCase()} notes...`}
+            className="w-full pl-9 pr-3 py-2.5 text-sm rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-950 text-neutral-950 dark:text-white placeholder:text-neutral-400 focus:outline-none focus:ring-2 focus:ring-neutral-900 dark:focus:ring-white"
+          />
+        </div>
+        <div className="flex gap-1.5 overflow-x-auto no-scrollbar pb-1">
+          {chapter.sections.map((sec) => {
+            const isActive = activeSectionId === sec.id;
+            return (
+              <button
+                key={sec.id}
+                type="button"
+                onClick={() => scrollToSection(sec.id)}
+                className={`px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap border transition-colors ${
+                  isActive
+                    ? 'bg-neutral-950 dark:bg-white text-white dark:text-black border-neutral-950 dark:border-white'
+                    : 'bg-white dark:bg-neutral-950 text-neutral-600 dark:text-neutral-400 border-neutral-200 dark:border-neutral-800'
+                }`}
+              >
+                {sec.title}
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
+      {/* Desktop Sticky Sidebar TOC */}
+      <aside className="no-print hidden lg:block lg:col-span-4 xl:col-span-3 lg:sticky lg:top-28 space-y-4">
+        <div className="rounded-2xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-950 p-4">
           <div className="flex items-center justify-between mb-3">
             <div>
-              <span className="text-[11px] font-bold uppercase tracking-wider text-primary-600 dark:text-primary-400">
+              <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-neutral-500 dark:text-neutral-400">
                 {chapter.numberLabel}
               </span>
-              <h3 className="text-sm font-bold text-slate-900 dark:text-white">
-                Contents ({chapter.sections.length} sections)
+              <h3 className="text-sm font-bold text-neutral-950 dark:text-white">
+                Contents ({chapter.sections.length})
               </h3>
             </div>
-            <span className="text-xs font-medium text-slate-500 dark:text-slate-400">
+            <span className="text-xs font-medium text-neutral-500 dark:text-neutral-400">
               ~{chapter.estimatedReadMinutes} min
             </span>
           </div>
 
           <div className="relative mb-3">
-            <SearchIcon className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <SearchIcon className="w-4 h-4 text-neutral-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder={`Search ${chapter.numberLabel.toLowerCase()}...`}
-              className="w-full pl-9 pr-3 py-2 text-xs sm:text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/70 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-primary-500"
+              className="w-full pl-9 pr-3 py-2 text-xs rounded-xl border border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-black text-neutral-950 dark:text-white placeholder:text-neutral-400 focus:outline-none focus:ring-2 focus:ring-neutral-900 dark:focus:ring-white"
             />
           </div>
 
@@ -122,36 +155,40 @@ export function StudyNotes({
                   key={sec.id}
                   type="button"
                   onClick={() => scrollToSection(sec.id)}
-                  className={`w-full flex items-center justify-between gap-2 text-left px-3 py-2 rounded-xl text-xs sm:text-sm transition-all ${
+                  className={`w-full flex items-center justify-between gap-2 text-left px-3 py-2 rounded-xl text-xs transition-colors ${
                     isActive
-                      ? 'bg-primary-50 dark:bg-primary-950/60 text-primary-700 dark:text-primary-300 font-semibold'
-                      : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
+                      ? 'bg-neutral-950 dark:bg-white text-white dark:text-black font-semibold'
+                      : 'text-neutral-600 dark:text-neutral-400 hover:bg-neutral-100 dark:hover:bg-neutral-900 hover:text-neutral-950 dark:hover:text-white'
                   }`}
                 >
                   <span className="truncate">{sec.title}</span>
                   {isReviewed && (
-                    <CheckCircleIcon className="w-4 h-4 text-emerald-500 shrink-0" />
+                    <CheckCircleIcon
+                      className={`w-3.5 h-3.5 shrink-0 ${
+                        isActive ? 'text-emerald-400 dark:text-emerald-600' : 'text-emerald-500'
+                      }`}
+                    />
                   )}
                 </button>
               );
             })}
           </nav>
 
-          <div className="mt-4 pt-4 border-t border-slate-100 dark:border-slate-800 space-y-2">
+          <div className="mt-4 pt-4 border-t border-neutral-200 dark:border-neutral-800 space-y-2">
             <button
               type="button"
               onClick={onStartQuiz}
-              className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-primary-600 hover:bg-primary-700 text-white text-sm font-semibold shadow-sm transition-all hover:-translate-y-0.5"
+              className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-neutral-950 dark:bg-white text-white dark:text-black hover:bg-neutral-800 dark:hover:bg-neutral-200 text-xs font-bold transition-colors"
             >
               <ClipboardCheckIcon className="w-4 h-4" />
-              <span>Test Yourself ({questionCount} Qs)</span>
+              <span>Practice Quiz ({questionCount} Qs)</span>
             </button>
             <button
               type="button"
               onClick={() => window.print()}
-              className="w-full px-4 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors"
+              className="w-full px-4 py-2 rounded-xl border border-neutral-200 dark:border-neutral-800 text-xs font-semibold text-neutral-700 dark:text-neutral-300 hover:bg-neutral-100 dark:hover:bg-neutral-900 transition-colors"
             >
-              Print / Save PDF Notes
+              Print / Save PDF
             </button>
           </div>
         </div>
@@ -159,32 +196,32 @@ export function StudyNotes({
 
       {/* Main Notes Content */}
       <div className="lg:col-span-8 xl:col-span-9 space-y-6">
-        <div className="rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-gradient-to-br from-white via-white to-primary-50/50 dark:from-slate-900 dark:via-slate-900 dark:to-primary-950/25 p-6 sm:p-8 shadow-soft animate-card-enter">
+        <div className="rounded-2xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-950 p-6 sm:p-8 animate-card-enter">
           <div className="flex flex-wrap items-center justify-between gap-3 mb-2">
-            <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-primary-100 text-primary-700 dark:bg-primary-900/50 dark:text-primary-300">
-              {chapter.numberLabel} Study Guide
+            <span className="inline-flex items-center px-2.5 py-0.5 rounded-md bg-neutral-100 dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 font-mono text-xs font-bold text-neutral-900 dark:text-neutral-100">
+              {chapter.numberLabel}
             </span>
-            <span className="text-xs text-slate-500 dark:text-slate-400">
+            <span className="text-xs text-neutral-500 dark:text-neutral-400">
               {chapter.instructorNote}
             </span>
           </div>
-          <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight mb-2">
+          <h1 className="text-2xl sm:text-3xl font-extrabold text-neutral-950 dark:text-white tracking-tight mb-2">
             {chapter.title}
           </h1>
-          <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
+          <p className="text-sm sm:text-base text-neutral-600 dark:text-neutral-400 leading-relaxed">
             {chapter.subtitle}
           </p>
         </div>
 
         {filteredSections.length === 0 ? (
-          <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-10 text-center">
-            <p className="text-slate-600 dark:text-slate-400 text-sm mb-3">
+          <div className="rounded-2xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-950 p-10 text-center">
+            <p className="text-neutral-600 dark:text-neutral-400 text-sm mb-3">
               No notes matched &ldquo;{searchQuery}&rdquo;.
             </p>
             <button
               type="button"
               onClick={() => setSearchQuery('')}
-              className="px-4 py-2 rounded-xl bg-primary-600 text-white text-xs font-semibold"
+              className="px-4 py-2 rounded-xl bg-neutral-950 dark:bg-white text-white dark:text-black text-xs font-semibold"
             >
               Clear Search
             </button>
@@ -196,24 +233,24 @@ export function StudyNotes({
               <article
                 key={section.id}
                 id={`section-${section.id}`}
-                className="scroll-mt-24 rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-8 shadow-soft space-y-6 animate-card-enter"
+                className="scroll-mt-28 rounded-2xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-950 p-6 sm:p-8 space-y-6 animate-card-enter"
               >
-                <div className="flex flex-wrap items-start justify-between gap-4 border-b border-slate-100 dark:border-slate-800 pb-4">
+                <div className="flex flex-wrap items-start justify-between gap-4 border-b border-neutral-200 dark:border-neutral-800 pb-4">
                   <div>
-                    <h2 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">
+                    <h2 className="text-xl sm:text-2xl font-bold text-neutral-950 dark:text-white tracking-tight">
                       {section.title}
                     </h2>
-                    <p className="text-sm text-slate-600 dark:text-slate-400 mt-1">
+                    <p className="text-sm text-neutral-600 dark:text-neutral-400 mt-1">
                       {section.summary}
                     </p>
                   </div>
                   <button
                     type="button"
                     onClick={() => onToggleReviewed(section.id)}
-                    className={`no-print inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border transition-all shrink-0 ${
+                    className={`no-print inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border transition-colors shrink-0 ${
                       isReviewed
-                        ? 'bg-emerald-50 dark:bg-emerald-950/50 border-emerald-300 dark:border-emerald-700 text-emerald-700 dark:text-emerald-300'
-                        : 'bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700'
+                        ? 'bg-emerald-50 dark:bg-emerald-950/40 border-emerald-300 dark:border-emerald-800 text-emerald-700 dark:text-emerald-300'
+                        : 'bg-neutral-50 dark:bg-neutral-900 border-neutral-200 dark:border-neutral-800 text-neutral-600 dark:text-neutral-300 hover:bg-neutral-100 dark:hover:bg-neutral-800'
                     }`}
                   >
                     <CheckCircleIcon className="w-4 h-4" />
@@ -221,32 +258,32 @@ export function StudyNotes({
                   </button>
                 </div>
 
-                {/* Chapter 2 Visual Loop Diagram */}
+                {/* Chapter 2 Agent-Environment Loop */}
                 {chapter.id === 2 && section.id === 'turing-and-agent-basics' && (
-                  <div className="rounded-xl border border-primary-200/70 dark:border-primary-800/60 bg-primary-50/50 dark:bg-primary-950/20 p-4 sm:p-5">
-                    <p className="text-xs font-bold uppercase tracking-wider text-primary-700 dark:text-primary-300 mb-3">
+                  <div className="rounded-xl border border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-black p-4 sm:p-5">
+                    <p className="text-[11px] font-mono font-bold uppercase tracking-wider text-neutral-500 dark:text-neutral-400 mb-3">
                       Agent–Environment Interaction Loop
                     </p>
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 items-center text-center text-xs sm:text-sm">
-                      <div className="rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 p-3 shadow-sm">
-                        <div className="font-bold text-slate-900 dark:text-white">Environment</div>
-                        <div className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                      <div className="rounded-xl bg-white dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 p-3">
+                        <div className="font-bold text-neutral-950 dark:text-white">Environment</div>
+                        <div className="text-xs text-neutral-500 dark:text-neutral-400 mt-0.5">
                           World state &amp; dynamics
                         </div>
                       </div>
                       <div className="flex flex-col gap-2">
-                        <div className="rounded-lg bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800 px-3 py-1.5 text-xs font-semibold text-emerald-800 dark:text-emerald-200">
+                        <div className="rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/70 px-3 py-1.5 text-xs font-semibold text-emerald-800 dark:text-emerald-300">
                           Sensors → Percepts →
                         </div>
-                        <div className="rounded-lg bg-indigo-50 dark:bg-indigo-950/50 border border-indigo-200 dark:border-indigo-800 px-3 py-1.5 text-xs font-semibold text-indigo-800 dark:text-indigo-200">
+                        <div className="rounded-lg bg-neutral-100 dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 px-3 py-1.5 text-xs font-semibold text-neutral-800 dark:text-neutral-200">
                           ← Effectors ← Actions
                         </div>
                       </div>
-                      <div className="rounded-xl bg-white dark:bg-slate-900 border border-primary-300 dark:border-primary-700 p-3 shadow-sm">
-                        <div className="font-bold text-primary-700 dark:text-primary-300">
+                      <div className="rounded-xl bg-white dark:bg-neutral-950 border border-neutral-900 dark:border-white p-3">
+                        <div className="font-bold text-neutral-950 dark:text-white">
                           Intelligent Agent
                         </div>
-                        <div className="text-xs text-slate-500 dark:text-slate-400 mt-0.5 font-mono">
+                        <div className="text-xs text-neutral-500 dark:text-neutral-400 mt-0.5 font-mono">
                           f : P* → A
                         </div>
                       </div>
@@ -254,32 +291,32 @@ export function StudyNotes({
                   </div>
                 )}
 
-                {/* Chapter 4 Tell/Ask & Entailment Visual */}
+                {/* Chapter 4 KB Tell/Ask Architecture */}
                 {chapter.id === 4 && section.id === 'kb-agents-and-representation' && (
-                  <div className="rounded-xl border border-accent-200/70 dark:border-accent-800/60 bg-accent-50/50 dark:bg-accent-950/20 p-4 sm:p-5">
-                    <p className="text-xs font-bold uppercase tracking-wider text-accent-700 dark:text-accent-300 mb-3">
+                  <div className="rounded-xl border border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-black p-4 sm:p-5">
+                    <p className="text-[11px] font-mono font-bold uppercase tracking-wider text-neutral-500 dark:text-neutral-400 mb-3">
                       Knowledge-Based Agent Architecture
                     </p>
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 items-center text-center text-xs sm:text-sm">
-                      <div className="rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 p-3 shadow-sm">
-                        <div className="font-bold text-slate-900 dark:text-white">Knowledge Base (KB)</div>
-                        <div className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                      <div className="rounded-xl bg-white dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 p-3">
+                        <div className="font-bold text-neutral-950 dark:text-white">Knowledge Base (KB)</div>
+                        <div className="text-xs text-neutral-500 dark:text-neutral-400 mt-0.5">
                           Facts &amp; Rules (Sentences)
                         </div>
                       </div>
                       <div className="flex flex-col gap-2">
-                        <div className="rounded-lg bg-sky-50 dark:bg-sky-950/50 border border-sky-200 dark:border-sky-800 px-3 py-1.5 text-xs font-semibold text-sky-800 dark:text-sky-200">
+                        <div className="rounded-lg bg-neutral-100 dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 px-3 py-1.5 text-xs font-semibold text-neutral-800 dark:text-neutral-200">
                           TELL (New Percepts) →
                         </div>
-                        <div className="rounded-lg bg-violet-50 dark:bg-violet-950/50 border border-violet-200 dark:border-violet-800 px-3 py-1.5 text-xs font-semibold text-violet-800 dark:text-violet-200">
+                        <div className="rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/70 px-3 py-1.5 text-xs font-semibold text-emerald-800 dark:text-emerald-300">
                           ← ASK (Inferred Answers)
                         </div>
                       </div>
-                      <div className="rounded-xl bg-white dark:bg-slate-900 border border-accent-300 dark:border-accent-700 p-3 shadow-sm">
-                        <div className="font-bold text-accent-700 dark:text-accent-300">
+                      <div className="rounded-xl bg-white dark:bg-neutral-950 border border-neutral-900 dark:border-white p-3">
+                        <div className="font-bold text-neutral-950 dark:text-white">
                           Inference Engine
                         </div>
-                        <div className="text-xs text-slate-500 dark:text-slate-400 mt-0.5 font-mono">
+                        <div className="text-xs text-neutral-500 dark:text-neutral-400 mt-0.5 font-mono">
                           KB ⊢ α (Proof)
                         </div>
                       </div>
@@ -291,7 +328,7 @@ export function StudyNotes({
                   {section.blocks.map((block, idx) => (
                     <div key={idx} className="space-y-2.5">
                       {block.heading && (
-                        <h3 className="text-base sm:text-lg font-bold text-slate-800 dark:text-slate-100">
+                        <h3 className="text-base sm:text-lg font-bold text-neutral-900 dark:text-neutral-100">
                           {block.heading}
                         </h3>
                       )}
@@ -299,9 +336,9 @@ export function StudyNotes({
                         {block.points.map((pt, pIdx) => (
                           <li
                             key={pIdx}
-                            className="flex items-start gap-2.5 text-sm sm:text-[15px] text-slate-700 dark:text-slate-300 leading-relaxed"
+                            className="flex items-start gap-2.5 text-sm sm:text-[15px] text-neutral-700 dark:text-neutral-300 leading-relaxed"
                           >
-                            <span className="mt-2 w-1.5 h-1.5 rounded-full bg-primary-500 shrink-0" />
+                            <span className="mt-2 w-1.5 h-1.5 rounded-full bg-neutral-400 dark:bg-neutral-600 shrink-0" />
                             <span>{pt}</span>
                           </li>
                         ))}
@@ -312,22 +349,22 @@ export function StudyNotes({
 
                 {section.timeline && section.timeline.length > 0 && (
                   <div className="pt-2">
-                    <h3 className="text-base font-bold text-slate-900 dark:text-white mb-4">
+                    <h3 className="text-base font-bold text-neutral-950 dark:text-white mb-4">
                       Historical Milestones Timeline
                     </h3>
-                    <div className="relative pl-6 border-l-2 border-primary-200 dark:border-primary-800 space-y-4">
+                    <div className="relative pl-6 border-l border-neutral-300 dark:border-neutral-800 space-y-4">
                       {section.timeline.map((item, idx) => (
                         <div key={idx} className="relative">
-                          <span className="absolute -left-[31px] top-1 w-3 h-3 rounded-full bg-primary-600 ring-4 ring-white dark:ring-slate-900" />
+                          <span className="absolute -left-[29px] top-1.5 w-2.5 h-2.5 rounded-full bg-neutral-950 dark:bg-white ring-4 ring-white dark:ring-neutral-950" />
                           <div className="flex flex-wrap items-baseline gap-2">
-                            <span className="inline-block px-2 py-0.5 rounded-md bg-primary-50 dark:bg-primary-950/60 text-primary-700 dark:text-primary-300 font-mono text-xs font-bold">
+                            <span className="inline-block px-2 py-0.5 rounded bg-neutral-100 dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 text-neutral-950 dark:text-white font-mono text-xs font-bold">
                               {item.period}
                             </span>
-                            <span className="font-bold text-sm text-slate-900 dark:text-white">
+                            <span className="font-bold text-sm text-neutral-950 dark:text-white">
                               {item.title}
                             </span>
                           </div>
-                          <p className="text-sm text-slate-600 dark:text-slate-400 mt-0.5">
+                          <p className="text-sm text-neutral-600 dark:text-neutral-400 mt-0.5">
                             {item.detail}
                           </p>
                         </div>
@@ -337,11 +374,11 @@ export function StudyNotes({
                 )}
 
                 {section.codeSnippet && (
-                  <div className="rounded-xl overflow-hidden border border-slate-200 dark:border-slate-700">
-                    <div className="px-4 py-2 bg-slate-100 dark:bg-slate-800 border-b border-slate-200 dark:border-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-300">
+                  <div className="rounded-xl overflow-hidden border border-neutral-200 dark:border-neutral-800">
+                    <div className="px-4 py-2 bg-neutral-100 dark:bg-neutral-900 border-b border-neutral-200 dark:border-neutral-800 text-xs font-semibold text-neutral-800 dark:text-neutral-200">
                       {section.codeSnippet.title}
                     </div>
-                    <pre className="p-4 bg-slate-950 text-slate-100 font-mono text-xs sm:text-sm overflow-x-auto leading-relaxed">
+                    <pre className="p-4 bg-neutral-950 dark:bg-black text-neutral-100 font-mono text-xs sm:text-sm overflow-x-auto leading-relaxed">
                       <code>{section.codeSnippet.code}</code>
                     </pre>
                   </div>
@@ -351,37 +388,37 @@ export function StudyNotes({
                   section.tables.map((tbl, tIdx) => (
                     <div key={tIdx} className="space-y-2">
                       {tbl.caption && (
-                        <h4 className="text-sm font-bold text-slate-800 dark:text-slate-200">
+                        <h4 className="text-sm font-bold text-neutral-900 dark:text-neutral-100">
                           {tbl.caption}
                         </h4>
                       )}
-                      <div className="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-700">
+                      <div className="overflow-x-auto rounded-xl border border-neutral-200 dark:border-neutral-800">
                         <table className="w-full text-left border-collapse text-xs sm:text-sm">
                           <thead>
-                            <tr className="bg-slate-100 dark:bg-slate-800/90 text-slate-800 dark:text-slate-100">
+                            <tr className="bg-neutral-100 dark:bg-neutral-900 text-neutral-900 dark:text-neutral-100">
                               {tbl.headers.map((h, hIdx) => (
                                 <th
                                   key={hIdx}
-                                  className="px-4 py-2.5 font-bold border-b border-slate-200 dark:border-slate-700"
+                                  className="px-4 py-2.5 font-bold border-b border-neutral-200 dark:border-neutral-800"
                                 >
                                   {h}
                                 </th>
                               ))}
                             </tr>
                           </thead>
-                          <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+                          <tbody className="divide-y divide-neutral-200 dark:divide-neutral-800">
                             {tbl.rows.map((row, rIdx) => (
                               <tr
                                 key={rIdx}
-                                className="hover:bg-slate-50/80 dark:hover:bg-slate-800/40 transition-colors"
+                                className="hover:bg-neutral-50 dark:hover:bg-neutral-900/60 transition-colors"
                               >
                                 {row.map((cell, cIdx) => (
                                   <td
                                     key={cIdx}
                                     className={`px-4 py-2.5 align-top ${
                                       cIdx === 0
-                                        ? 'font-semibold text-slate-900 dark:text-white'
-                                        : 'text-slate-600 dark:text-slate-300'
+                                        ? 'font-semibold text-neutral-950 dark:text-white'
+                                        : 'text-neutral-600 dark:text-neutral-400'
                                     }`}
                                   >
                                     {cell}
@@ -395,8 +432,8 @@ export function StudyNotes({
                     </div>
                   ))}
 
-                <div className="rounded-xl bg-amber-50/80 dark:bg-amber-950/20 border border-amber-200/80 dark:border-amber-800/50 p-4">
-                  <div className="flex items-center gap-2 text-amber-800 dark:text-amber-300 font-bold text-xs uppercase tracking-wider mb-2">
+                <div className="rounded-xl bg-amber-50/70 dark:bg-amber-950/20 border border-amber-200 dark:border-amber-900/60 p-4">
+                  <div className="flex items-center gap-2 text-amber-900 dark:text-amber-300 font-bold text-xs uppercase tracking-wider mb-2">
                     <SparklesIcon className="w-4 h-4" />
                     <span>High-Yield Exam Takeaways</span>
                   </div>
@@ -417,21 +454,22 @@ export function StudyNotes({
           })
         )}
 
-        <div className="no-print rounded-2xl border border-primary-200 dark:border-primary-800/70 bg-gradient-to-r from-primary-600 to-accent-600 p-6 text-white flex flex-col sm:flex-row items-center justify-between gap-4 shadow-glow">
+        {/* Bottom CTA */}
+        <div className="no-print rounded-2xl border border-neutral-900 dark:border-neutral-700 bg-neutral-950 dark:bg-neutral-950 p-6 text-white flex flex-col sm:flex-row items-center justify-between gap-4">
           <div>
             <h3 className="text-lg font-bold">
               Ready to practice {chapter.numberLabel}?
             </h3>
-            <p className="text-sm text-primary-100 mt-0.5">
+            <p className="text-sm text-neutral-400 mt-0.5">
               {chapter.hasCalculations
-                ? '30 True/False, 30 Multiple Choice, 20 Fill-in-the-Blank, and 35 Calculation/Workout problems with step-by-step solutions.'
-                : '30 True/False, 30 Multiple Choice, and 20 Fill-in-the-Blank questions with instant explanations.'}
+                ? '30 True/False, 30 Multiple Choice, 20 Fill-in-the-Blank, and 35 Calculation/Workout problems.'
+                : '30 True/False, 30 Multiple Choice, and 20 Fill-in-the-Blank questions.'}
             </p>
           </div>
           <button
             type="button"
             onClick={onStartQuiz}
-            className="shrink-0 inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white text-primary-700 font-bold text-sm hover:bg-primary-50 transition-all hover:-translate-y-0.5 shadow-sm"
+            className="shrink-0 inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white text-black font-bold text-sm hover:bg-neutral-200 transition-colors"
           >
             <ClipboardCheckIcon className="w-4 h-4" />
             <span>Start Chapter {chapter.id} Quiz</span>

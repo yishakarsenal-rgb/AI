@@ -16,7 +16,7 @@ import {
   TrueFalseQuestion,
   WorkoutQuestion,
 } from '@/data/questions';
-import { Navbar } from './Navbar';
+import { AppView, Navbar } from './Navbar';
 import { ChapterStats, OverviewBanner } from './OverviewBanner';
 import { StudyNotes } from './StudyNotes';
 import { ChapterQuizState, QuizEngine } from './QuizEngine';
@@ -89,7 +89,7 @@ function computeStats(
 
 export function MainApp() {
   const [activeChapter, setActiveChapter] = useState<ChapterId>(1);
-  const [activeView, setActiveView] = useState<'notes' | 'quiz'>('notes');
+  const [activeView, setActiveView] = useState<AppView>('overview');
   const [isDark, setIsDark] = useState(false);
   const [hydrated, setHydrated] = useState(false);
 
@@ -237,6 +237,11 @@ export function MainApp() {
     statsByChapter[2].answeredCount +
     statsByChapter[3].answeredCount +
     statsByChapter[4].answeredCount;
+  const totalCorrect =
+    statsByChapter[1].correctCount +
+    statsByChapter[2].correctCount +
+    statsByChapter[3].correctCount +
+    statsByChapter[4].correctCount;
   const totalQuestions =
     statsByChapter[1].totalQuestions +
     statsByChapter[2].totalQuestions +
@@ -244,13 +249,16 @@ export function MainApp() {
     statsByChapter[4].totalQuestions;
 
   return (
-    <div className="min-h-screen flex flex-col">
+    <div className="min-h-screen flex flex-col bg-white dark:bg-black text-neutral-950 dark:text-white">
       <Navbar
         chapters={chapters}
         activeChapter={activeChapter}
         onSelectChapter={(ch) => setActiveChapter(ch)}
         activeView={activeView}
-        onSelectView={(v) => setActiveView(v)}
+        onSelectView={(v) => {
+          setActiveView(v);
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }}
         activeQuestionCount={currentQuestions.length}
         isDark={isDark}
         onToggleTheme={handleToggleTheme}
@@ -259,18 +267,22 @@ export function MainApp() {
       />
 
       <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
-        <OverviewBanner
-          chapters={chapters}
-          activeChapter={activeChapter}
-          activeView={activeView}
-          statsByChapter={statsByChapter}
-          onNavigate={(ch, view) => {
-            setActiveChapter(ch);
-            setActiveView(view);
-          }}
-        />
+        {activeView === 'overview' && (
+          <OverviewBanner
+            chapters={chapters}
+            statsByChapter={statsByChapter}
+            totalAnswered={totalAnswered}
+            totalCorrect={totalCorrect}
+            totalQuestions={totalQuestions}
+            onNavigate={(ch, view) => {
+              setActiveChapter(ch);
+              setActiveView(view);
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }}
+          />
+        )}
 
-        {activeView === 'notes' ? (
+        {activeView === 'notes' && (
           <StudyNotes
             chapter={currentChapter}
             questionCount={currentQuestions.length}
@@ -281,7 +293,9 @@ export function MainApp() {
               window.scrollTo({ top: 0, behavior: 'smooth' });
             }}
           />
-        ) : (
+        )}
+
+        {activeView === 'quiz' && (
           <QuizEngine
             chapterId={activeChapter}
             chapterTitle={currentChapter.title}
@@ -294,12 +308,12 @@ export function MainApp() {
         )}
       </main>
 
-      <footer className="no-print border-t border-slate-200 dark:border-slate-800 bg-white/70 dark:bg-slate-950/70 py-5 mt-12">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
+      <footer className="no-print border-t border-neutral-200 dark:border-neutral-800 bg-white dark:bg-black py-5 mt-12">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-neutral-500 dark:text-neutral-400">
           <p>
             AI Exam Prep • Chapters 1–4 Study Notes + {totalQuestions} Practice &amp; Workout Questions
           </p>
-          <p>Progress is saved locally in your browser • Good luck on your exam!</p>
+          <p>Progress is saved locally in your browser • Pure Light &amp; Pure Black modes</p>
         </div>
       </footer>
     </div>

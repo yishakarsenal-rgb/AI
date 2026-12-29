@@ -79,6 +79,7 @@ export function QuizEngine({
   const [textDrafts, setTextDrafts] = useState<Record<string, string>>({});
   const [openSteps, setOpenSteps] = useState<Record<string, boolean>>({});
   const [confirmReset, setConfirmReset] = useState(false);
+  const [showMobilePalette, setShowMobilePalette] = useState(false);
   const [elapsedSeconds, setElapsedSeconds] = useState(0);
 
   useEffect(() => {
@@ -94,6 +95,7 @@ export function QuizEngine({
     setTypeFilter('all');
     setStatusFilter('all');
     setConfirmReset(false);
+    setShowMobilePalette(false);
     setElapsedSeconds(0);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [chapterId]);
@@ -254,6 +256,56 @@ export function QuizEngine({
     }));
   };
 
+  const renderPaletteGrid = () => (
+    <div className="grid grid-cols-8 sm:grid-cols-10 lg:grid-cols-8 gap-1.5 max-h-72 overflow-y-auto pr-1">
+      {filteredQuestions.map((q, idx) => {
+        const ans = state.answers[q.id];
+        const answered = isQuestionAnswered(q, ans);
+        const isRevealed =
+          state.mode === 'exam'
+            ? state.examSubmitted
+            : isTextType(q.type)
+            ? Boolean(state.checkedTextIds[q.id])
+            : answered;
+        const correct = isRevealed && isQuestionCorrect(q, ans);
+        const isFlagged = state.flaggedIds.includes(q.id);
+        const isCurrent = idx === focusIndex;
+
+        let cellClass =
+          'bg-neutral-100 dark:bg-neutral-900 text-neutral-600 dark:text-neutral-400 border-transparent hover:border-neutral-300 dark:hover:border-neutral-700';
+        if (isRevealed) {
+          cellClass = correct
+            ? 'bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border-emerald-300 dark:border-emerald-800'
+            : 'bg-rose-50 dark:bg-rose-950/60 text-rose-700 dark:text-rose-300 border-rose-300 dark:border-rose-800';
+        } else if (answered) {
+          cellClass =
+            'bg-neutral-950 dark:bg-white text-white dark:text-black border-neutral-950 dark:border-white';
+        }
+
+        return (
+          <button
+            key={q.id}
+            type="button"
+            onClick={() => {
+              setFocusIndex(idx);
+              setShowMobilePalette(false);
+            }}
+            className={`relative h-8 rounded-lg text-xs font-mono font-bold border transition-all ${cellClass} ${
+              isCurrent
+                ? 'ring-2 ring-neutral-950 dark:ring-white ring-offset-1 ring-offset-white dark:ring-offset-black'
+                : ''
+            }`}
+          >
+            {idx + 1}
+            {isFlagged && (
+              <span className="absolute -top-0.5 -right-0.5 w-2 h-2 rounded-full bg-amber-500" />
+            )}
+          </button>
+        );
+      })}
+    </div>
+  );
+
   const renderQuestionCard = (q: QuizQuestion, displayIndex: number) => {
     const ans = state.answers[q.id];
     const answered = isQuestionAnswered(q, ans);
@@ -275,41 +327,30 @@ export function QuizEngine({
         ? 'Fill in the Blank'
         : 'Calculation / Workout';
 
-    const typeBadgeClass =
-      q.type === 'tf'
-        ? 'bg-sky-50 text-sky-700 border-sky-200 dark:bg-sky-950/50 dark:text-sky-300 dark:border-sky-800'
-        : q.type === 'mcq'
-        ? 'bg-violet-50 text-violet-700 border-violet-200 dark:bg-violet-950/50 dark:text-violet-300 dark:border-violet-800'
-        : q.type === 'fill'
-        ? 'bg-amber-50 text-amber-700 border-amber-200 dark:bg-amber-950/50 dark:text-amber-300 dark:border-amber-800'
-        : 'bg-teal-50 text-teal-700 border-teal-200 dark:bg-teal-950/50 dark:text-teal-300 dark:border-teal-800';
-
     const stepsExpanded = Boolean(openSteps[q.id]);
 
     return (
       <div
         key={q.id}
-        className={`rounded-2xl border p-5 sm:p-6 transition-all bg-white dark:bg-slate-900 shadow-soft animate-card-enter ${
+        className={`rounded-2xl border p-5 sm:p-6 transition-all bg-white dark:bg-neutral-950 animate-card-enter ${
           isRevealed
             ? correct
-              ? 'border-emerald-300 dark:border-emerald-700'
-              : 'border-rose-300 dark:border-rose-700'
-            : 'border-slate-200/90 dark:border-slate-800'
+              ? 'border-emerald-400 dark:border-emerald-700'
+              : 'border-rose-400 dark:border-rose-700'
+            : 'border-neutral-200 dark:border-neutral-800'
         }`}
       >
         {/* Top Metadata Row */}
         <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="inline-flex items-center justify-center px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 font-mono text-xs font-bold">
+            <span className="inline-flex items-center justify-center px-2.5 py-1 rounded-md bg-neutral-100 dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 text-neutral-950 dark:text-white font-mono text-xs font-bold">
               Q{displayIndex + 1}
             </span>
-            <span
-              className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold border ${typeBadgeClass}`}
-            >
+            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold border border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-neutral-900 text-neutral-700 dark:text-neutral-300">
               {q.type === 'workout' && <CalculatorIcon className="w-3 h-3" />}
               {typeLabel}
             </span>
-            <span className="text-xs font-medium text-slate-500 dark:text-slate-400">
+            <span className="text-xs font-medium text-neutral-500 dark:text-neutral-400">
               {q.topic}
             </span>
           </div>
@@ -319,8 +360,8 @@ export function QuizEngine({
             onClick={() => handleToggleFlag(q.id)}
             className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-medium border transition-colors ${
               isFlagged
-                ? 'bg-amber-50 dark:bg-amber-950/50 border-amber-300 dark:border-amber-700 text-amber-700 dark:text-amber-300'
-                : 'border-slate-200 dark:border-slate-700 text-slate-500 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800'
+                ? 'bg-amber-50 dark:bg-amber-950/40 border-amber-300 dark:border-amber-800 text-amber-700 dark:text-amber-300'
+                : 'border-neutral-200 dark:border-neutral-800 text-neutral-500 dark:text-neutral-400 hover:bg-neutral-100 dark:hover:bg-neutral-900'
             }`}
           >
             <FlagIcon className="w-3.5 h-3.5" filled={isFlagged} />
@@ -329,7 +370,7 @@ export function QuizEngine({
         </div>
 
         {/* Question Prompt */}
-        <h3 className="text-base sm:text-[17px] font-semibold text-slate-900 dark:text-white leading-relaxed mb-5">
+        <h3 className="text-base sm:text-[17px] font-semibold text-neutral-950 dark:text-white leading-relaxed mb-5">
           {q.question}
         </h3>
 
@@ -341,21 +382,21 @@ export function QuizEngine({
               const isActualAnswer = (q as TrueFalseQuestion).answer === val;
 
               let btnStyle =
-                'border-slate-200 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-800/50 hover:border-primary-400 dark:hover:border-primary-600 text-slate-800 dark:text-slate-200';
+                'border-neutral-200 dark:border-neutral-800 bg-white dark:bg-black hover:border-neutral-400 dark:hover:border-neutral-600 text-neutral-900 dark:text-neutral-100';
               if (isRevealed) {
                 if (isActualAnswer) {
                   btnStyle =
-                    'border-emerald-500 bg-emerald-50 dark:bg-emerald-950/50 text-emerald-900 dark:text-emerald-200 ring-1 ring-emerald-500/30';
+                    'border-emerald-500 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-900 dark:text-emerald-200';
                 } else if (isSelected && !isActualAnswer) {
                   btnStyle =
-                    'border-rose-500 bg-rose-50 dark:bg-rose-950/50 text-rose-900 dark:text-rose-200';
+                    'border-rose-500 bg-rose-50 dark:bg-rose-950/40 text-rose-900 dark:text-rose-200';
                 } else {
                   btnStyle =
-                    'border-slate-200 dark:border-slate-800 bg-slate-50/40 dark:bg-slate-900/40 text-slate-400 dark:text-slate-500';
+                    'border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-neutral-950 text-neutral-400 dark:text-neutral-600';
                 }
               } else if (isSelected) {
                 btnStyle =
-                  'border-primary-500 bg-primary-50 dark:bg-primary-950/60 text-primary-900 dark:text-primary-100 ring-1 ring-primary-500/30';
+                  'border-neutral-950 dark:border-white bg-neutral-950 dark:bg-white text-white dark:text-black';
               }
 
               return (
@@ -363,7 +404,7 @@ export function QuizEngine({
                   key={String(val)}
                   type="button"
                   onClick={() => handleSelectTfOrMcq(q, val)}
-                  className={`flex items-center justify-between px-4 py-3.5 rounded-xl border-2 text-sm sm:text-base font-semibold transition-all active:scale-[0.99] ${btnStyle}`}
+                  className={`flex items-center justify-between px-4 py-3.5 rounded-xl border text-sm sm:text-base font-semibold transition-all active:scale-[0.99] ${btnStyle}`}
                 >
                   <span>{val ? 'True' : 'False'}</span>
                   {isRevealed && isActualAnswer && (
@@ -387,21 +428,21 @@ export function QuizEngine({
               const isActualAnswer = (q as McqQuestion).correctIndex === idx;
 
               let optStyle =
-                'border-slate-200 dark:border-slate-700 bg-slate-50/60 dark:bg-slate-800/40 hover:border-primary-400 dark:hover:border-primary-600 text-slate-800 dark:text-slate-200';
+                'border-neutral-200 dark:border-neutral-800 bg-white dark:bg-black hover:border-neutral-400 dark:hover:border-neutral-600 text-neutral-900 dark:text-neutral-100';
               if (isRevealed) {
                 if (isActualAnswer) {
                   optStyle =
-                    'border-emerald-500 bg-emerald-50 dark:bg-emerald-950/50 text-emerald-950 dark:text-emerald-100 ring-1 ring-emerald-500/30';
+                    'border-emerald-500 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-950 dark:text-emerald-100';
                 } else if (isSelected && !isActualAnswer) {
                   optStyle =
-                    'border-rose-500 bg-rose-50 dark:bg-rose-950/50 text-rose-950 dark:text-rose-100';
+                    'border-rose-500 bg-rose-50 dark:bg-rose-950/40 text-rose-950 dark:text-rose-100';
                 } else {
                   optStyle =
-                    'border-slate-200 dark:border-slate-800 bg-slate-50/30 dark:bg-slate-900/30 text-slate-400 dark:text-slate-500';
+                    'border-neutral-200 dark:border-neutral-800 bg-neutral-50/50 dark:bg-neutral-950 text-neutral-400 dark:text-neutral-600';
                 }
               } else if (isSelected) {
                 optStyle =
-                  'border-primary-500 bg-primary-50 dark:bg-primary-950/60 text-primary-950 dark:text-primary-100 ring-1 ring-primary-500/30';
+                  'border-neutral-950 dark:border-white bg-neutral-950 dark:bg-white text-white dark:text-black';
               }
 
               return (
@@ -409,18 +450,18 @@ export function QuizEngine({
                   key={idx}
                   type="button"
                   onClick={() => handleSelectTfOrMcq(q, idx)}
-                  className={`w-full flex items-center justify-between gap-3 px-4 py-3 rounded-xl border-2 text-left text-sm transition-all active:scale-[0.995] ${optStyle}`}
+                  className={`w-full flex items-center justify-between gap-3 px-4 py-3 rounded-xl border text-left text-sm transition-all active:scale-[0.995] ${optStyle}`}
                 >
                   <div className="flex items-start gap-3">
                     <span
-                      className={`inline-flex items-center justify-center w-6 h-6 rounded-md text-xs font-bold shrink-0 mt-0.5 ${
+                      className={`inline-flex items-center justify-center w-6 h-6 rounded-md text-xs font-mono font-bold shrink-0 mt-0.5 ${
                         isRevealed && isActualAnswer
                           ? 'bg-emerald-600 text-white'
                           : isRevealed && isSelected && !isActualAnswer
                           ? 'bg-rose-600 text-white'
                           : isSelected
-                          ? 'bg-primary-600 text-white'
-                          : 'bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300'
+                          ? 'bg-white/20 dark:bg-black/15 text-current'
+                          : 'bg-neutral-100 dark:bg-neutral-900 text-neutral-700 dark:text-neutral-300 border border-neutral-200 dark:border-neutral-800'
                       }`}
                     >
                       {letter}
@@ -454,12 +495,12 @@ export function QuizEngine({
                   }
                 }}
                 placeholder="Type your answer here..."
-                className={`flex-1 px-4 py-3 rounded-xl border-2 text-sm bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-primary-500 ${
+                className={`flex-1 px-4 py-3 rounded-xl border text-sm bg-white dark:bg-black text-neutral-950 dark:text-white placeholder:text-neutral-400 focus:outline-none focus:ring-2 focus:ring-neutral-950 dark:focus:ring-white ${
                   isRevealed
                     ? correct
-                      ? 'border-emerald-500 bg-emerald-50/40 dark:bg-emerald-950/30'
-                      : 'border-rose-500 bg-rose-50/40 dark:bg-rose-950/30'
-                    : 'border-slate-200 dark:border-slate-700'
+                      ? 'border-emerald-500'
+                      : 'border-rose-500'
+                    : 'border-neutral-200 dark:border-neutral-800'
                 }`}
               />
               {state.mode === 'practice' && (
@@ -468,7 +509,7 @@ export function QuizEngine({
                     type="button"
                     onClick={() => handleCheckText(q.id)}
                     disabled={!(textDrafts[q.id] ?? '').trim()}
-                    className="px-4 py-2.5 rounded-xl bg-primary-600 hover:bg-primary-700 disabled:opacity-40 text-white text-sm font-semibold transition-colors"
+                    className="px-4 py-2.5 rounded-xl bg-neutral-950 dark:bg-white text-white dark:text-black hover:bg-neutral-800 dark:hover:bg-neutral-200 disabled:opacity-40 text-sm font-semibold transition-colors"
                   >
                     Check
                   </button>
@@ -476,7 +517,7 @@ export function QuizEngine({
                     <button
                       type="button"
                       onClick={() => handleRevealText(q.id)}
-                      className="px-3 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+                      className="px-3 py-2.5 rounded-xl border border-neutral-200 dark:border-neutral-800 text-xs font-semibold text-neutral-700 dark:text-neutral-300 hover:bg-neutral-100 dark:hover:bg-neutral-900 transition-colors"
                     >
                       Reveal
                     </button>
@@ -486,8 +527,8 @@ export function QuizEngine({
             </div>
 
             {isRevealed && (
-              <div className="text-xs sm:text-sm px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800/80 text-slate-800 dark:text-slate-200 flex flex-wrap items-center gap-2">
-                <span className="font-semibold text-slate-500 dark:text-slate-400">
+              <div className="text-xs sm:text-sm px-3.5 py-2.5 rounded-xl bg-neutral-100 dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 text-neutral-800 dark:text-neutral-200 flex flex-wrap items-center gap-2">
+                <span className="font-semibold text-neutral-500 dark:text-neutral-400">
                   Correct Answer:
                 </span>
                 <span className="font-mono font-bold text-emerald-700 dark:text-emerald-400">
@@ -501,12 +542,12 @@ export function QuizEngine({
         {/* Calculation / Workout Controls */}
         {q.type === 'workout' && (
           <div className="space-y-3">
-            <div className="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
-              <span className="font-semibold text-slate-700 dark:text-slate-300">
+            <div className="flex items-center justify-between text-xs text-neutral-500 dark:text-neutral-400">
+              <span className="font-semibold text-neutral-800 dark:text-neutral-200">
                 {(q as WorkoutQuestion).answerLabel}
               </span>
               {(q as WorkoutQuestion).promptHint && (
-                <span className="font-mono text-[11px] bg-slate-100 dark:bg-slate-800 px-2 py-0.5 rounded-md">
+                <span className="font-mono text-[11px] bg-neutral-100 dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 px-2 py-0.5 rounded">
                   {(q as WorkoutQuestion).promptHint}
                 </span>
               )}
@@ -524,12 +565,12 @@ export function QuizEngine({
                   }
                 }}
                 placeholder={(q as WorkoutQuestion).promptHint || 'Enter final computed result...'}
-                className={`flex-1 px-4 py-3 rounded-xl border-2 font-mono text-sm bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-primary-500 ${
+                className={`flex-1 px-4 py-3 rounded-xl border font-mono text-sm bg-white dark:bg-black text-neutral-950 dark:text-white placeholder:text-neutral-400 focus:outline-none focus:ring-2 focus:ring-neutral-950 dark:focus:ring-white ${
                   isRevealed
                     ? correct
-                      ? 'border-emerald-500 bg-emerald-50/40 dark:bg-emerald-950/30'
-                      : 'border-rose-500 bg-rose-50/40 dark:bg-rose-950/30'
-                    : 'border-slate-200 dark:border-slate-700'
+                      ? 'border-emerald-500'
+                      : 'border-rose-500'
+                    : 'border-neutral-200 dark:border-neutral-800'
                 }`}
               />
               {state.mode === 'practice' && (
@@ -538,7 +579,7 @@ export function QuizEngine({
                     type="button"
                     onClick={() => handleCheckText(q.id)}
                     disabled={!(textDrafts[q.id] ?? '').trim()}
-                    className="px-4 py-2.5 rounded-xl bg-primary-600 hover:bg-primary-700 disabled:opacity-40 text-white text-sm font-semibold transition-colors"
+                    className="px-4 py-2.5 rounded-xl bg-neutral-950 dark:bg-white text-white dark:text-black hover:bg-neutral-800 dark:hover:bg-neutral-200 disabled:opacity-40 text-sm font-semibold transition-colors"
                   >
                     Check
                   </button>
@@ -551,7 +592,7 @@ export function QuizEngine({
                         setOpenSteps((prev) => ({ ...prev, [q.id]: !prev[q.id] }));
                       }
                     }}
-                    className="inline-flex items-center gap-1 px-3 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+                    className="inline-flex items-center gap-1 px-3 py-2.5 rounded-xl border border-neutral-200 dark:border-neutral-800 text-xs font-semibold text-neutral-700 dark:text-neutral-200 hover:bg-neutral-100 dark:hover:bg-neutral-900 transition-colors"
                   >
                     <span>{isRevealed && stepsExpanded ? 'Hide Steps' : 'Step-by-Step'}</span>
                     <ChevronDownIcon
@@ -566,9 +607,9 @@ export function QuizEngine({
 
             {isRevealed && (
               <div className="space-y-2.5">
-                <div className="text-xs sm:text-sm px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800/80 text-slate-800 dark:text-slate-200 flex flex-wrap items-center justify-between gap-2">
+                <div className="text-xs sm:text-sm px-3.5 py-2.5 rounded-xl bg-neutral-100 dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 text-neutral-800 dark:text-neutral-200 flex flex-wrap items-center justify-between gap-2">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="font-semibold text-slate-500 dark:text-slate-400">
+                    <span className="font-semibold text-neutral-500 dark:text-neutral-400">
                       Final Answer:
                     </span>
                     <span className="font-mono font-bold text-emerald-700 dark:text-emerald-400">
@@ -578,7 +619,7 @@ export function QuizEngine({
                   <button
                     type="button"
                     onClick={() => setOpenSteps((prev) => ({ ...prev, [q.id]: !prev[q.id] }))}
-                    className="inline-flex items-center gap-1 text-xs font-semibold text-primary-600 dark:text-primary-400 hover:underline"
+                    className="inline-flex items-center gap-1 text-xs font-semibold text-neutral-950 dark:text-white underline underline-offset-4"
                   >
                     <span>{stepsExpanded ? 'Hide Derivation' : 'Show Step-by-Step Derivation'}</span>
                     <ChevronDownIcon
@@ -590,16 +631,16 @@ export function QuizEngine({
                 </div>
 
                 {stepsExpanded && (
-                  <div className="rounded-xl border border-teal-200/80 dark:border-teal-800/60 bg-teal-50/50 dark:bg-teal-950/25 p-4 space-y-1.5">
-                    <div className="text-[11px] font-bold uppercase tracking-wider text-teal-800 dark:text-teal-300 mb-1">
+                  <div className="rounded-xl border border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-black p-4 space-y-1.5">
+                    <div className="text-[11px] font-mono font-bold uppercase tracking-wider text-neutral-500 dark:text-neutral-400 mb-1">
                       Step-by-Step Solution
                     </div>
                     {(q as WorkoutQuestion).steps.map((st, sIdx) => (
                       <div
                         key={sIdx}
-                        className="flex items-start gap-2 text-xs sm:text-sm font-mono text-slate-800 dark:text-slate-200"
+                        className="flex items-start gap-2 text-xs sm:text-sm font-mono text-neutral-900 dark:text-neutral-100"
                       >
-                        <span className="text-teal-600 dark:text-teal-400 font-bold shrink-0">
+                        <span className="text-neutral-400 dark:text-neutral-500 font-bold shrink-0">
                           {sIdx + 1}.
                         </span>
                         <span>{st}</span>
@@ -617,15 +658,15 @@ export function QuizEngine({
           <div
             className={`mt-4 p-4 rounded-xl border text-xs sm:text-sm leading-relaxed ${
               correct
-                ? 'bg-emerald-50/70 dark:bg-emerald-950/30 border-emerald-200 dark:border-emerald-800/60 text-emerald-950 dark:text-emerald-100'
-                : 'bg-rose-50/70 dark:bg-rose-950/30 border-rose-200 dark:border-rose-800/60 text-rose-950 dark:text-rose-100'
+                ? 'bg-emerald-50/70 dark:bg-emerald-950/25 border-emerald-200 dark:border-emerald-900/70 text-emerald-950 dark:text-emerald-100'
+                : 'bg-rose-50/70 dark:bg-rose-950/25 border-rose-200 dark:border-rose-900/70 text-rose-950 dark:text-rose-100'
             }`}
           >
             <div className="font-bold mb-1 flex items-center gap-1.5">
               {correct ? (
                 <>
                   <CheckCircleIcon className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
-                  <span>Correct!</span>
+                  <span>Correct</span>
                 </>
               ) : (
                 <>
@@ -643,67 +684,70 @@ export function QuizEngine({
 
   const typeTabs: { key: 'all' | QuestionType; label: string }[] = [
     { key: 'all', label: `All (${summary.totalQuestions})` },
-    { key: 'tf', label: `True / False (${summary.byType.tf.total})` },
-    { key: 'mcq', label: `Multiple Choice (${summary.byType.mcq.total})` },
-    { key: 'fill', label: `Fill in Blank (${summary.byType.fill.total})` },
+    { key: 'tf', label: `T/F (${summary.byType.tf.total})` },
+    { key: 'mcq', label: `MCQ (${summary.byType.mcq.total})` },
+    { key: 'fill', label: `Fill (${summary.byType.fill.total})` },
   ];
   if (hasCalculations) {
     typeTabs.push({
       key: 'workout',
-      label: `Calculation / Workout (${summary.byType.workout.total})`,
+      label: `Workout (${summary.byType.workout.total})`,
     });
   }
 
+  const progressPct =
+    summary.totalQuestions > 0
+      ? Math.round((summary.totalAnswered / summary.totalQuestions) * 100)
+      : 0;
+
   return (
     <div className="space-y-5">
-      {/* Top Control Panel */}
-      <div className="rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 sm:p-5 shadow-soft space-y-4">
+      {/* Compact Workspace Toolbar */}
+      <div className="rounded-2xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-950 p-4 sm:p-5 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <span className="text-xs font-bold uppercase tracking-wider text-primary-600 dark:text-primary-400">
-              Chapter {chapterId} Question Bank
+            <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-neutral-500 dark:text-neutral-400">
+              Chapter 0{chapterId} • Question Bank
             </span>
-            <h1 className="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white tracking-tight">
-              {chapterTitle} — {summary.totalQuestions} Questions
+            <h1 className="text-lg sm:text-2xl font-extrabold text-neutral-950 dark:text-white tracking-tight">
+              {chapterTitle}
             </h1>
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
-            {/* Practice vs Exam Mode */}
-            <div className="inline-flex rounded-xl p-1 bg-slate-100 dark:bg-slate-800 border border-slate-200/70 dark:border-slate-700">
+            <div className="inline-flex rounded-lg p-0.5 bg-neutral-100 dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800">
               <button
                 type="button"
                 onClick={() => handleSwitchMode('practice')}
-                className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${
+                className={`px-2.5 sm:px-3 py-1.5 rounded-md text-xs font-semibold transition-all ${
                   state.mode === 'practice'
-                    ? 'bg-white dark:bg-slate-900 text-primary-700 dark:text-primary-300 shadow-sm'
-                    : 'text-slate-600 dark:text-slate-400'
+                    ? 'bg-white dark:bg-black text-neutral-950 dark:text-white shadow-sm'
+                    : 'text-neutral-600 dark:text-neutral-400'
                 }`}
               >
-                Practice (Instant)
+                Practice
               </button>
               <button
                 type="button"
                 onClick={() => handleSwitchMode('exam')}
-                className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${
+                className={`px-2.5 sm:px-3 py-1.5 rounded-md text-xs font-semibold transition-all ${
                   state.mode === 'exam'
-                    ? 'bg-white dark:bg-slate-900 text-primary-700 dark:text-primary-300 shadow-sm'
-                    : 'text-slate-600 dark:text-slate-400'
+                    ? 'bg-white dark:bg-black text-neutral-950 dark:text-white shadow-sm'
+                    : 'text-neutral-600 dark:text-neutral-400'
                 }`}
               >
-                Exam Simulator
+                Exam
               </button>
             </div>
 
-            {/* Focus vs List View */}
-            <div className="inline-flex rounded-xl p-1 bg-slate-100 dark:bg-slate-800 border border-slate-200/70 dark:border-slate-700">
+            <div className="inline-flex rounded-lg p-0.5 bg-neutral-100 dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800">
               <button
                 type="button"
                 onClick={() => setViewMode('focus')}
-                className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${
+                className={`px-2.5 py-1.5 rounded-md text-xs font-semibold transition-all ${
                   viewMode === 'focus'
-                    ? 'bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-sm'
-                    : 'text-slate-600 dark:text-slate-400'
+                    ? 'bg-white dark:bg-black text-neutral-950 dark:text-white shadow-sm'
+                    : 'text-neutral-600 dark:text-neutral-400'
                 }`}
               >
                 1-by-1
@@ -711,18 +755,18 @@ export function QuizEngine({
               <button
                 type="button"
                 onClick={() => setViewMode('list')}
-                className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${
+                className={`px-2.5 py-1.5 rounded-md text-xs font-semibold transition-all ${
                   viewMode === 'list'
-                    ? 'bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-sm'
-                    : 'text-slate-600 dark:text-slate-400'
+                    ? 'bg-white dark:bg-black text-neutral-950 dark:text-white shadow-sm'
+                    : 'text-neutral-600 dark:text-neutral-400'
                 }`}
               >
-                All List
+                List
               </button>
             </div>
 
             {confirmReset ? (
-              <div className="inline-flex items-center gap-1.5 bg-rose-50 dark:bg-rose-950/50 border border-rose-200 dark:border-rose-800 rounded-xl px-2.5 py-1">
+              <div className="inline-flex items-center gap-1.5 bg-rose-50 dark:bg-rose-950/50 border border-rose-200 dark:border-rose-800 rounded-lg px-2.5 py-1.5">
                 <button
                   type="button"
                   onClick={() => {
@@ -734,13 +778,13 @@ export function QuizEngine({
                   }}
                   className="text-xs font-bold text-rose-700 dark:text-rose-300 hover:underline"
                 >
-                  Confirm Reset
+                  Confirm
                 </button>
-                <span className="text-slate-400">|</span>
+                <span className="text-neutral-400">|</span>
                 <button
                   type="button"
                   onClick={() => setConfirmReset(false)}
-                  className="text-xs text-slate-600 dark:text-slate-400"
+                  className="text-xs text-neutral-600 dark:text-neutral-400"
                 >
                   Cancel
                 </button>
@@ -749,18 +793,18 @@ export function QuizEngine({
               <button
                 type="button"
                 onClick={() => setConfirmReset(true)}
-                className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors"
+                className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-neutral-200 dark:border-neutral-800 text-xs font-semibold text-neutral-600 dark:text-neutral-300 hover:bg-neutral-100 dark:hover:bg-neutral-900 transition-colors"
               >
                 <RotateCcwIcon className="w-3.5 h-3.5" />
-                <span>Reset</span>
+                <span className="hidden sm:inline">Reset</span>
               </button>
             )}
           </div>
         </div>
 
-        {/* Question Type Filter Tabs */}
-        <div className="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-slate-100 dark:border-slate-800">
-          <div className="flex flex-wrap gap-2">
+        {/* Question Type Pills + Status Filters */}
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-3 border-t border-neutral-200 dark:border-neutral-800">
+          <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
             {typeTabs.map((tab) => (
               <button
                 key={tab.key}
@@ -769,10 +813,10 @@ export function QuizEngine({
                   setTypeFilter(tab.key);
                   setFocusIndex(0);
                 }}
-                className={`px-3.5 py-1.5 rounded-xl text-xs font-semibold border transition-all ${
+                className={`px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap border transition-all ${
                   typeFilter === tab.key
-                    ? 'bg-primary-600 border-primary-600 text-white shadow-sm'
-                    : 'bg-slate-50 dark:bg-slate-800/70 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
+                    ? 'bg-neutral-950 dark:bg-white border-neutral-950 dark:border-white text-white dark:text-black'
+                    : 'bg-neutral-50 dark:bg-black border-neutral-200 dark:border-neutral-800 text-neutral-600 dark:text-neutral-400 hover:text-neutral-950 dark:hover:text-white'
                 }`}
               >
                 {tab.label}
@@ -780,7 +824,7 @@ export function QuizEngine({
             ))}
           </div>
 
-          <div className="flex flex-wrap items-center gap-1.5">
+          <div className="flex items-center gap-1 overflow-x-auto no-scrollbar">
             {(['all', 'unanswered', 'incorrect', 'flagged'] as const).map((st) => (
               <button
                 key={st}
@@ -789,10 +833,10 @@ export function QuizEngine({
                   setStatusFilter(st);
                   setFocusIndex(0);
                 }}
-                className={`px-2.5 py-1 rounded-lg text-xs font-semibold capitalize transition-colors ${
+                className={`px-2.5 py-1 rounded-md text-xs font-medium capitalize whitespace-nowrap transition-colors ${
                   statusFilter === st
-                    ? 'bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900'
-                    : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800'
+                    ? 'bg-neutral-200 dark:bg-neutral-800 text-neutral-950 dark:text-white font-semibold'
+                    : 'text-neutral-500 dark:text-neutral-400 hover:text-neutral-950 dark:hover:text-white'
                 }`}
               >
                 {st}
@@ -801,122 +845,113 @@ export function QuizEngine({
           </div>
         </div>
 
-        {/* Exam Mode Bar OR Practice Stats Bar */}
+        {/* Clean Progress Bar + Score Row */}
         {state.mode === 'exam' ? (
-          <div className="rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 p-3.5 flex flex-wrap items-center justify-between gap-3">
+          <div className="rounded-xl bg-neutral-50 dark:bg-black border border-neutral-200 dark:border-neutral-800 p-3.5 flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-4 text-xs sm:text-sm">
-              <span className="inline-flex items-center gap-1.5 font-mono font-semibold text-slate-700 dark:text-slate-200">
-                <ClockIcon className="w-4 h-4 text-primary-600 dark:text-primary-400" />
+              <span className="inline-flex items-center gap-1.5 font-mono font-semibold text-neutral-900 dark:text-white">
+                <ClockIcon className="w-4 h-4" />
                 {formatTime(elapsedSeconds)}
               </span>
-              <span className="text-slate-600 dark:text-slate-300">
-                Answered: <strong>{summary.totalAnswered}</strong> / {summary.totalQuestions}
+              <span className="text-neutral-600 dark:text-neutral-400 tabular-nums">
+                Answered <strong className="text-neutral-950 dark:text-white">{summary.totalAnswered}</strong> / {summary.totalQuestions}
               </span>
             </div>
             {!state.examSubmitted ? (
               <button
                 type="button"
                 onClick={handleSubmitExam}
-                className="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold shadow-sm transition-colors"
+                className="px-4 py-2 rounded-xl bg-neutral-950 dark:bg-white text-white dark:text-black hover:bg-neutral-800 dark:hover:bg-neutral-200 text-xs sm:text-sm font-bold transition-colors"
               >
                 Submit &amp; Grade Exam
               </button>
             ) : (
-              <div className="flex items-center gap-2 text-xs sm:text-sm font-bold text-emerald-700 dark:text-emerald-300">
+              <div className="flex items-center gap-2 text-xs sm:text-sm font-bold text-emerald-700 dark:text-emerald-400">
                 <AwardIcon className="w-5 h-5" />
                 <span>
-                  Final Score: {summary.totalCorrect} / {summary.totalQuestions} (
+                  Score: {summary.totalCorrect}/{summary.totalQuestions} (
                   {Math.round((summary.totalCorrect / summary.totalQuestions) * 100)}%)
                 </span>
               </div>
             )}
           </div>
         ) : (
-          <div
-            className={`grid grid-cols-2 ${
-              hasCalculations ? 'sm:grid-cols-5' : 'sm:grid-cols-4'
-            } gap-2.5 text-xs`}
-          >
-            <div className="rounded-xl bg-slate-50 dark:bg-slate-800/60 px-3 py-2 border border-slate-200/70 dark:border-slate-700/60">
-              <div className="text-slate-500 dark:text-slate-400">Overall</div>
-              <div className="font-bold text-slate-900 dark:text-white text-sm">
-                {summary.totalCorrect}/{summary.totalAnswered} correct
+          <div className="space-y-2.5">
+            <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-neutral-600 dark:text-neutral-400 tabular-nums">
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
+                <span>
+                  Score:{' '}
+                  <strong className="text-neutral-950 dark:text-white">
+                    {summary.totalCorrect}/{summary.totalAnswered}
+                  </strong>
+                </span>
+                <span>T/F {summary.byType.tf.correct}/{summary.byType.tf.total}</span>
+                <span>MCQ {summary.byType.mcq.correct}/{summary.byType.mcq.total}</span>
+                <span>Fill {summary.byType.fill.correct}/{summary.byType.fill.total}</span>
+                {hasCalculations && (
+                  <span>
+                    Workout {summary.byType.workout.correct}/{summary.byType.workout.total}
+                  </span>
+                )}
               </div>
+              <span className="font-mono font-semibold text-neutral-900 dark:text-white">
+                {progressPct}% complete
+              </span>
             </div>
-            <div className="rounded-xl bg-slate-50 dark:bg-slate-800/60 px-3 py-2 border border-slate-200/70 dark:border-slate-700/60">
-              <div className="text-slate-500 dark:text-slate-400">True / False</div>
-              <div className="font-bold text-slate-900 dark:text-white text-sm">
-                {summary.byType.tf.correct}/{summary.byType.tf.total}
-              </div>
+            <div className="h-1.5 w-full rounded-full bg-neutral-100 dark:bg-neutral-900 overflow-hidden">
+              <div
+                className="h-full rounded-full bg-neutral-950 dark:bg-white transition-all duration-300"
+                style={{ width: `${progressPct}%` }}
+              />
             </div>
-            <div className="rounded-xl bg-slate-50 dark:bg-slate-800/60 px-3 py-2 border border-slate-200/70 dark:border-slate-700/60">
-              <div className="text-slate-500 dark:text-slate-400">Multiple Choice</div>
-              <div className="font-bold text-slate-900 dark:text-white text-sm">
-                {summary.byType.mcq.correct}/{summary.byType.mcq.total}
-              </div>
-            </div>
-            <div className="rounded-xl bg-slate-50 dark:bg-slate-800/60 px-3 py-2 border border-slate-200/70 dark:border-slate-700/60">
-              <div className="text-slate-500 dark:text-slate-400">Fill in Blank</div>
-              <div className="font-bold text-slate-900 dark:text-white text-sm">
-                {summary.byType.fill.correct}/{summary.byType.fill.total}
-              </div>
-            </div>
-            {hasCalculations && (
-              <div className="rounded-xl bg-teal-50/70 dark:bg-teal-950/30 px-3 py-2 border border-teal-200/70 dark:border-teal-800/60 col-span-2 sm:col-span-1">
-                <div className="text-teal-700 dark:text-teal-300">Workouts</div>
-                <div className="font-bold text-teal-950 dark:text-teal-100 text-sm">
-                  {summary.byType.workout.correct}/{summary.byType.workout.total}
-                </div>
-              </div>
-            )}
           </div>
         )}
       </div>
 
       {/* Exam Submitted Scorecard */}
       {state.mode === 'exam' && state.examSubmitted && (
-        <div className="rounded-2xl border border-emerald-300 dark:border-emerald-700 bg-gradient-to-br from-emerald-50 to-white dark:from-emerald-950/30 dark:to-slate-900 p-5 sm:p-6 shadow-soft">
+        <div className="rounded-2xl border border-emerald-300 dark:border-emerald-800 bg-emerald-50/50 dark:bg-emerald-950/20 p-5 sm:p-6">
           <div className="flex flex-wrap items-center justify-between gap-4 mb-4">
             <div>
-              <h2 className="text-lg font-extrabold text-slate-900 dark:text-white">
+              <h2 className="text-lg font-extrabold text-neutral-950 dark:text-white">
                 Exam Results — Chapter {chapterId}
               </h2>
-              <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300">
-                Completed in {formatTime(elapsedSeconds)}. Filter by &ldquo;Incorrect&rdquo; above to review missed questions.
+              <p className="text-xs sm:text-sm text-neutral-600 dark:text-neutral-400">
+                Completed in {formatTime(elapsedSeconds)}. Filter by &ldquo;Incorrect&rdquo; above to review mistakes.
               </p>
             </div>
-            <div className="text-2xl sm:text-3xl font-extrabold text-emerald-700 dark:text-emerald-300">
+            <div className="text-2xl sm:text-3xl font-mono font-extrabold text-emerald-700 dark:text-emerald-400">
               {Math.round((summary.totalCorrect / summary.totalQuestions) * 100)}%
             </div>
           </div>
           <div
-            className={`grid grid-cols-1 ${
+            className={`grid grid-cols-2 ${
               hasCalculations ? 'sm:grid-cols-4' : 'sm:grid-cols-3'
             } gap-3 text-xs sm:text-sm`}
           >
-            <div className="rounded-xl bg-white/80 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 p-3">
-              <div className="text-slate-500 dark:text-slate-400">True / False</div>
-              <div className="font-bold text-slate-900 dark:text-white text-base">
-                {summary.byType.tf.correct} / {summary.byType.tf.total}
+            <div className="rounded-xl bg-white dark:bg-black border border-neutral-200 dark:border-neutral-800 p-3">
+              <div className="text-neutral-500 dark:text-neutral-400">True / False</div>
+              <div className="font-mono font-bold text-neutral-950 dark:text-white text-base">
+                {summary.byType.tf.correct}/{summary.byType.tf.total}
               </div>
             </div>
-            <div className="rounded-xl bg-white/80 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 p-3">
-              <div className="text-slate-500 dark:text-slate-400">Multiple Choice</div>
-              <div className="font-bold text-slate-900 dark:text-white text-base">
-                {summary.byType.mcq.correct} / {summary.byType.mcq.total}
+            <div className="rounded-xl bg-white dark:bg-black border border-neutral-200 dark:border-neutral-800 p-3">
+              <div className="text-neutral-500 dark:text-neutral-400">Multiple Choice</div>
+              <div className="font-mono font-bold text-neutral-950 dark:text-white text-base">
+                {summary.byType.mcq.correct}/{summary.byType.mcq.total}
               </div>
             </div>
-            <div className="rounded-xl bg-white/80 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 p-3">
-              <div className="text-slate-500 dark:text-slate-400">Fill in the Blank</div>
-              <div className="font-bold text-slate-900 dark:text-white text-base">
-                {summary.byType.fill.correct} / {summary.byType.fill.total}
+            <div className="rounded-xl bg-white dark:bg-black border border-neutral-200 dark:border-neutral-800 p-3">
+              <div className="text-neutral-500 dark:text-neutral-400">Fill in Blank</div>
+              <div className="font-mono font-bold text-neutral-950 dark:text-white text-base">
+                {summary.byType.fill.correct}/{summary.byType.fill.total}
               </div>
             </div>
             {hasCalculations && (
-              <div className="rounded-xl bg-white/80 dark:bg-slate-900/80 border border-teal-200 dark:border-teal-800 p-3">
-                <div className="text-teal-700 dark:text-teal-300">Workouts</div>
-                <div className="font-bold text-slate-900 dark:text-white text-base">
-                  {summary.byType.workout.correct} / {summary.byType.workout.total}
+              <div className="rounded-xl bg-white dark:bg-black border border-neutral-200 dark:border-neutral-800 p-3">
+                <div className="text-neutral-500 dark:text-neutral-400">Workouts</div>
+                <div className="font-mono font-bold text-neutral-950 dark:text-white text-base">
+                  {summary.byType.workout.correct}/{summary.byType.workout.total}
                 </div>
               </div>
             )}
@@ -924,10 +959,10 @@ export function QuizEngine({
         </div>
       )}
 
-      {/* Main Question Area + Navigator */}
+      {/* Main Question Area */}
       {filteredQuestions.length === 0 ? (
-        <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-10 text-center">
-          <p className="text-sm text-slate-600 dark:text-slate-400 mb-3">
+        <div className="rounded-2xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-950 p-10 text-center">
+          <p className="text-sm text-neutral-600 dark:text-neutral-400 mb-3">
             No questions match the current filter.
           </p>
           <button
@@ -936,7 +971,7 @@ export function QuizEngine({
               setTypeFilter('all');
               setStatusFilter('all');
             }}
-            className="px-4 py-2 rounded-xl bg-primary-600 text-white text-xs font-semibold"
+            className="px-4 py-2 rounded-xl bg-neutral-950 dark:bg-white text-white dark:text-black text-xs font-semibold"
           >
             Show All {summary.totalQuestions} Questions
           </button>
@@ -944,6 +979,32 @@ export function QuizEngine({
       ) : viewMode === 'focus' ? (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
           <div className="lg:col-span-8 space-y-4">
+            {/* Mobile compact jump bar */}
+            <div className="lg:hidden">
+              <button
+                type="button"
+                onClick={() => setShowMobilePalette((v) => !v)}
+                className="w-full flex items-center justify-between px-4 py-2.5 rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-950 text-xs font-semibold text-neutral-700 dark:text-neutral-200"
+              >
+                <span>
+                  Question {focusIndex + 1} of {filteredQuestions.length}
+                </span>
+                <span className="inline-flex items-center gap-1">
+                  Jump
+                  <ChevronDownIcon
+                    className={`w-3.5 h-3.5 transition-transform ${
+                      showMobilePalette ? 'rotate-180' : ''
+                    }`}
+                  />
+                </span>
+              </button>
+              {showMobilePalette && (
+                <div className="mt-2 rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-950 p-3">
+                  {renderPaletteGrid()}
+                </div>
+              )}
+            </div>
+
             {renderQuestionCard(filteredQuestions[focusIndex], focusIndex)}
 
             <div className="flex items-center justify-between gap-3">
@@ -951,13 +1012,13 @@ export function QuizEngine({
                 type="button"
                 disabled={focusIndex === 0}
                 onClick={() => setFocusIndex((i) => Math.max(0, i - 1))}
-                className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 disabled:opacity-40 transition-colors"
+                className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-950 text-sm font-semibold text-neutral-800 dark:text-neutral-200 hover:bg-neutral-100 dark:hover:bg-neutral-900 disabled:opacity-40 transition-colors"
               >
                 <ChevronLeftIcon className="w-4 h-4" />
                 <span>Previous</span>
               </button>
 
-              <span className="text-xs font-mono text-slate-500 dark:text-slate-400">
+              <span className="text-xs font-mono text-neutral-500 dark:text-neutral-400">
                 {focusIndex + 1} / {filteredQuestions.length}
               </span>
 
@@ -967,7 +1028,7 @@ export function QuizEngine({
                 onClick={() =>
                   setFocusIndex((i) => Math.min(filteredQuestions.length - 1, i + 1))
                 }
-                className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-primary-600 hover:bg-primary-700 disabled:opacity-40 text-white text-sm font-semibold transition-colors"
+                className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-neutral-950 dark:bg-white text-white dark:text-black hover:bg-neutral-800 dark:hover:bg-neutral-200 disabled:opacity-40 text-sm font-semibold transition-colors"
               >
                 <span>Next</span>
                 <ChevronRightIcon className="w-4 h-4" />
@@ -975,69 +1036,28 @@ export function QuizEngine({
             </div>
           </div>
 
-          {/* Question Navigator */}
-          <aside className="lg:col-span-4 rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 shadow-soft lg:sticky lg:top-20">
+          {/* Desktop Question Palette */}
+          <aside className="hidden lg:block lg:col-span-4 rounded-2xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-950 p-4 lg:sticky lg:top-28">
             <div className="flex items-center justify-between mb-3">
-              <h3 className="text-sm font-bold text-slate-900 dark:text-white">
+              <h3 className="text-sm font-bold text-neutral-950 dark:text-white">
                 Question Navigator
               </h3>
-              <span className="text-xs text-slate-500 dark:text-slate-400">
+              <span className="text-xs font-mono text-neutral-500 dark:text-neutral-400">
                 {filteredQuestions.length} shown
               </span>
             </div>
 
-            <div className="grid grid-cols-8 sm:grid-cols-10 lg:grid-cols-8 gap-1.5 max-h-80 overflow-y-auto pr-1">
-              {filteredQuestions.map((q, idx) => {
-                const ans = state.answers[q.id];
-                const answered = isQuestionAnswered(q, ans);
-                const isRevealed =
-                  state.mode === 'exam'
-                    ? state.examSubmitted
-                    : isTextType(q.type)
-                    ? Boolean(state.checkedTextIds[q.id])
-                    : answered;
-                const correct = isRevealed && isQuestionCorrect(q, ans);
-                const isFlagged = state.flaggedIds.includes(q.id);
-                const isCurrent = idx === focusIndex;
+            {renderPaletteGrid()}
 
-                let cellClass =
-                  'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-transparent';
-                if (isRevealed) {
-                  cellClass = correct
-                    ? 'bg-emerald-100 dark:bg-emerald-900/50 text-emerald-800 dark:text-emerald-200 border-emerald-300 dark:border-emerald-700'
-                    : 'bg-rose-100 dark:bg-rose-900/50 text-rose-800 dark:text-rose-200 border-rose-300 dark:border-rose-700';
-                } else if (answered) {
-                  cellClass =
-                    'bg-primary-100 dark:bg-primary-900/50 text-primary-800 dark:text-primary-200 border-primary-300 dark:border-primary-700';
-                }
-
-                return (
-                  <button
-                    key={q.id}
-                    type="button"
-                    onClick={() => setFocusIndex(idx)}
-                    className={`relative h-8 rounded-lg text-xs font-mono font-bold border transition-all ${cellClass} ${
-                      isCurrent ? 'ring-2 ring-primary-500 ring-offset-1 dark:ring-offset-slate-900' : ''
-                    }`}
-                  >
-                    {idx + 1}
-                    {isFlagged && (
-                      <span className="absolute -top-0.5 -right-0.5 w-2 h-2 rounded-full bg-amber-500" />
-                    )}
-                  </button>
-                );
-              })}
-            </div>
-
-            <div className="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 flex flex-wrap gap-3 text-[11px] text-slate-500 dark:text-slate-400">
+            <div className="mt-4 pt-3 border-t border-neutral-200 dark:border-neutral-800 flex flex-wrap gap-3 text-[11px] text-neutral-500 dark:text-neutral-400">
               <span className="inline-flex items-center gap-1">
-                <span className="w-2.5 h-2.5 rounded bg-emerald-400" /> Correct
+                <span className="w-2.5 h-2.5 rounded bg-emerald-500" /> Correct
               </span>
               <span className="inline-flex items-center gap-1">
-                <span className="w-2.5 h-2.5 rounded bg-rose-400" /> Incorrect
+                <span className="w-2.5 h-2.5 rounded bg-rose-500" /> Incorrect
               </span>
               <span className="inline-flex items-center gap-1">
-                <span className="w-2.5 h-2.5 rounded bg-primary-400" /> Answered
+                <span className="w-2.5 h-2.5 rounded bg-neutral-950 dark:bg-white" /> Answered
               </span>
               <span className="inline-flex items-center gap-1">
                 <span className="w-2 h-2 rounded-full bg-amber-500" /> Flagged

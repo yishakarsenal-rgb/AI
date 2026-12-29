@@ -12,12 +12,14 @@ import {
   SunIcon,
 } from './Icons';
 
+export type AppView = 'overview' | 'notes' | 'quiz';
+
 interface NavbarProps {
   chapters: ChapterContent[];
   activeChapter: ChapterId;
   onSelectChapter: (chapter: ChapterId) => void;
-  activeView: 'notes' | 'quiz';
-  onSelectView: (view: 'notes' | 'quiz') => void;
+  activeView: AppView;
+  onSelectView: (view: AppView) => void;
   activeQuestionCount: number;
   isDark: boolean;
   onToggleTheme: () => void;
@@ -50,100 +52,78 @@ export function Navbar({
   };
 
   return (
-    <header className="no-print sticky top-0 z-40 border-b border-slate-200/80 dark:border-slate-800/80 bg-white/85 dark:bg-slate-950/85 backdrop-blur-xl">
+    <header className="no-print sticky top-0 z-40 border-b border-neutral-200 dark:border-neutral-800 bg-white/90 dark:bg-black/90 backdrop-blur-md">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-wrap items-center justify-between gap-3 py-3">
-          {/* Brand */}
-          <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-primary-600 via-primary-500 to-accent-600 text-white flex items-center justify-center shadow-glow transition-transform hover:scale-105">
-              <GraduationCapIcon className="w-5 h-5" />
+        {/* Top Row: Brand, Primary Mode Tabs, Actions */}
+        <div className="flex items-center justify-between gap-3 h-14">
+          <button
+            type="button"
+            onClick={() => onSelectView('overview')}
+            className="flex items-center gap-2.5 text-left group focus:outline-none"
+          >
+            <div className="w-8 h-8 rounded-lg bg-neutral-950 dark:bg-white text-white dark:text-black flex items-center justify-center transition-transform group-hover:scale-105">
+              <GraduationCapIcon className="w-4 h-4" />
             </div>
-            <div>
-              <div className="flex items-center gap-2">
-                <span className="font-extrabold text-slate-900 dark:text-white tracking-tight text-base sm:text-lg">
-                  AI Exam Prep
-                </span>
-                <span className="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold bg-primary-50 text-primary-700 dark:bg-primary-950/80 dark:text-primary-300 border border-primary-200/80 dark:border-primary-800/70">
-                  Ch. 1–4
-                </span>
-              </div>
-              <p className="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 hidden sm:block">
-                Study Notes • {totalQuestions} Practice &amp; Workout Questions
-              </p>
+            <div className="leading-tight">
+              <span className="font-bold text-sm sm:text-base tracking-tight text-neutral-950 dark:text-white block">
+                AI Exam Prep
+              </span>
+              <span className="text-[11px] text-neutral-500 dark:text-neutral-400 hidden sm:block">
+                Chapters 1–4 • {totalQuestions} Questions
+              </span>
             </div>
-          </div>
+          </button>
 
-          {/* Chapter Switcher + Mode Switcher */}
-          <div className="flex flex-wrap items-center gap-2 order-3 lg:order-2 w-full lg:w-auto justify-between lg:justify-center">
-            <div
-              className="inline-flex items-center rounded-xl p-1 bg-slate-100/90 dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 overflow-x-auto max-w-full"
-              role="tablist"
-              aria-label="Select Chapter"
+          {/* Primary Navigation: Overview / Notes / Quiz */}
+          <nav
+            aria-label="Primary Navigation"
+            className="inline-flex items-center rounded-lg p-0.5 bg-neutral-100 dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800"
+          >
+            <button
+              type="button"
+              onClick={() => onSelectView('overview')}
+              className={`px-2.5 sm:px-3 py-1.5 rounded-md text-xs font-semibold transition-all ${
+                activeView === 'overview'
+                  ? 'bg-white dark:bg-black text-neutral-950 dark:text-white shadow-sm'
+                  : 'text-neutral-600 dark:text-neutral-400 hover:text-neutral-950 dark:hover:text-white'
+              }`}
             >
-              {chapters.map((ch) => {
-                const isSelected = activeChapter === ch.id;
-                return (
-                  <button
-                    key={ch.id}
-                    type="button"
-                    role="tab"
-                    aria-selected={isSelected}
-                    onClick={() => onSelectChapter(ch.id)}
-                    className={`px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition-all duration-150 ${
-                      isSelected
-                        ? 'bg-white dark:bg-slate-800 text-primary-700 dark:text-primary-300 shadow-sm ring-1 ring-slate-200/70 dark:ring-slate-700'
-                        : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
-                    }`}
-                  >
-                    <span className="sm:hidden">Ch. {ch.id}</span>
-                    <span className="hidden sm:inline">{ch.shortTitle}</span>
-                  </button>
-                );
-              })}
-            </div>
-
-            <div
-              className="inline-flex rounded-xl p-1 bg-slate-100/90 dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800"
-              role="tablist"
-              aria-label="Select Study Mode"
+              Home
+            </button>
+            <button
+              type="button"
+              onClick={() => onSelectView('notes')}
+              className={`inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-md text-xs font-semibold transition-all ${
+                activeView === 'notes'
+                  ? 'bg-white dark:bg-black text-neutral-950 dark:text-white shadow-sm'
+                  : 'text-neutral-600 dark:text-neutral-400 hover:text-neutral-950 dark:hover:text-white'
+              }`}
             >
-              <button
-                type="button"
-                role="tab"
-                aria-selected={activeView === 'notes'}
-                onClick={() => onSelectView('notes')}
-                className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all duration-150 ${
-                  activeView === 'notes'
-                    ? 'bg-primary-600 text-white shadow-sm'
-                    : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
-                }`}
-              >
-                <BookOpenIcon className="w-4 h-4" />
-                <span>Notes</span>
-              </button>
-              <button
-                type="button"
-                role="tab"
-                aria-selected={activeView === 'quiz'}
-                onClick={() => onSelectView('quiz')}
-                className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all duration-150 ${
-                  activeView === 'quiz'
-                    ? 'bg-primary-600 text-white shadow-sm'
-                    : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
-                }`}
-              >
-                <ClipboardCheckIcon className="w-4 h-4" />
-                <span>Quiz ({activeQuestionCount})</span>
-              </button>
-            </div>
-          </div>
-
-          {/* Right Actions */}
-          <div className="flex items-center gap-2 order-2 lg:order-3">
-            <div className="hidden xl:flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200/70 dark:border-slate-800 text-xs font-semibold text-slate-700 dark:text-slate-200">
-              <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+              <BookOpenIcon className="w-3.5 h-3.5" />
+              <span>Notes</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => onSelectView('quiz')}
+              className={`inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-md text-xs font-semibold transition-all ${
+                activeView === 'quiz'
+                  ? 'bg-white dark:bg-black text-neutral-950 dark:text-white shadow-sm'
+                  : 'text-neutral-600 dark:text-neutral-400 hover:text-neutral-950 dark:hover:text-white'
+              }`}
+            >
+              <ClipboardCheckIcon className="w-3.5 h-3.5" />
               <span>
-                {totalAnswered}/{totalQuestions} done
+                Quiz{activeView !== 'overview' ? ` (${activeQuestionCount})` : ''}
+              </span>
+            </button>
+          </nav>
+
+          {/* Right Utilities */}
+          <div className="flex items-center gap-2">
+            <div className="hidden md:flex items-center gap-2 px-2.5 py-1 rounded-lg bg-neutral-100 dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 text-xs font-medium text-neutral-700 dark:text-neutral-300 tabular-nums">
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+              <span>
+                {totalAnswered}/{totalQuestions}
               </span>
             </div>
 
@@ -151,26 +131,52 @@ export function Navbar({
               type="button"
               onClick={handleShare}
               title="Copy link to share with classmates"
-              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 text-xs font-semibold transition-colors"
+              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-black text-neutral-700 dark:text-neutral-200 hover:bg-neutral-100 dark:hover:bg-neutral-900 text-xs font-medium transition-colors"
             >
-              <ShareIcon className="w-4 h-4" />
-              <span className="hidden sm:inline">{copied ? 'Copied!' : 'Share'}</span>
+              <ShareIcon className="w-3.5 h-3.5" />
+              <span className="hidden sm:inline">{copied ? 'Copied' : 'Share'}</span>
             </button>
 
             <button
               type="button"
               onClick={onToggleTheme}
-              aria-label="Toggle dark mode"
-              className="p-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+              aria-label={isDark ? 'Switch to pure light mode' : 'Switch to pure black dark mode'}
+              className="p-1.5 rounded-lg border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-black text-neutral-800 dark:text-neutral-200 hover:bg-neutral-100 dark:hover:bg-neutral-900 transition-colors"
             >
               {isDark ? (
                 <SunIcon className="w-4 h-4 text-amber-400" />
               ) : (
-                <MoonIcon className="w-4 h-4 text-slate-700" />
+                <MoonIcon className="w-4 h-4" />
               )}
             </button>
           </div>
         </div>
+
+        {/* Sub-bar Chapter Switcher when reading Notes or taking Quiz */}
+        {activeView !== 'overview' && (
+          <div className="flex items-center gap-2 py-2 border-t border-neutral-200/70 dark:border-neutral-800/80 overflow-x-auto no-scrollbar">
+            <span className="text-[11px] font-semibold uppercase tracking-wider text-neutral-400 dark:text-neutral-500 shrink-0 mr-1">
+              Chapters
+            </span>
+            {chapters.map((ch) => {
+              const isSelected = activeChapter === ch.id;
+              return (
+                <button
+                  key={ch.id}
+                  type="button"
+                  onClick={() => onSelectChapter(ch.id)}
+                  className={`px-3 py-1 rounded-full text-xs font-semibold whitespace-nowrap transition-all border ${
+                    isSelected
+                      ? 'bg-neutral-950 dark:bg-white text-white dark:text-black border-neutral-950 dark:border-white'
+                      : 'bg-white dark:bg-black text-neutral-600 dark:text-neutral-400 border-neutral-200 dark:border-neutral-800 hover:border-neutral-400 dark:hover:border-neutral-600 hover:text-neutral-950 dark:hover:text-white'
+                  }`}
+                >
+                  {ch.shortTitle}
+                </button>
+              );
+            })}
+          </div>
+        )}
       </div>
     </header>
   );
