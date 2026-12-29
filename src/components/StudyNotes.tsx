@@ -12,7 +12,6 @@ import {
 interface StudyNotesProps {
   chapter: ChapterContent;
   questionCount: number;
-  questionBreakdown: string;
   reviewedSections: string[];
   onToggleReviewed: (sectionId: string) => void;
   onStartQuiz: () => void;
@@ -21,7 +20,6 @@ interface StudyNotesProps {
 export function StudyNotes({
   chapter,
   questionCount,
-  questionBreakdown,
   reviewedSections,
   onToggleReviewed,
   onStartQuiz,
@@ -32,8 +30,8 @@ export function StudyNotes({
   );
 
   useEffect(() => {
-    setActiveSectionId(chapter.sections[0]?.id ?? '');
     setSearchQuery('');
+    setActiveSectionId(chapter.sections[0]?.id ?? '');
   }, [chapter.id, chapter.sections]);
 
   const filteredSections = useMemo(() => {
@@ -72,6 +70,7 @@ export function StudyNotes({
       ) {
         return true;
       }
+      if (sec.codeSnippet?.code.toLowerCase().includes(q)) return true;
       return false;
     });
   }, [chapter.sections, searchQuery]);
@@ -86,9 +85,9 @@ export function StudyNotes({
 
   return (
     <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-      {/* Sticky Sidebar TOC (Desktop) */}
+      {/* Sticky Sidebar TOC */}
       <aside className="no-print lg:col-span-4 xl:col-span-3 lg:sticky lg:top-20 space-y-4">
-        <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 shadow-sm">
+        <div className="rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 shadow-soft">
           <div className="flex items-center justify-between mb-3">
             <div>
               <span className="text-[11px] font-bold uppercase tracking-wider text-primary-600 dark:text-primary-400">
@@ -103,14 +102,13 @@ export function StudyNotes({
             </span>
           </div>
 
-          {/* Search box */}
           <div className="relative mb-3">
             <SearchIcon className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search notes (e.g., PEAS, Turing)..."
+              placeholder={`Search ${chapter.numberLabel.toLowerCase()}...`}
               className="w-full pl-9 pr-3 py-2 text-xs sm:text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/70 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-primary-500"
             />
           </div>
@@ -124,7 +122,7 @@ export function StudyNotes({
                   key={sec.id}
                   type="button"
                   onClick={() => scrollToSection(sec.id)}
-                  className={`w-full flex items-center justify-between gap-2 text-left px-3 py-2 rounded-xl text-xs sm:text-sm transition-colors ${
+                  className={`w-full flex items-center justify-between gap-2 text-left px-3 py-2 rounded-xl text-xs sm:text-sm transition-all ${
                     isActive
                       ? 'bg-primary-50 dark:bg-primary-950/60 text-primary-700 dark:text-primary-300 font-semibold'
                       : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
@@ -143,7 +141,7 @@ export function StudyNotes({
             <button
               type="button"
               onClick={onStartQuiz}
-              className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-primary-600 hover:bg-primary-700 text-white text-sm font-semibold shadow-sm transition-colors"
+              className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-primary-600 hover:bg-primary-700 text-white text-sm font-semibold shadow-sm transition-all hover:-translate-y-0.5"
             >
               <ClipboardCheckIcon className="w-4 h-4" />
               <span>Test Yourself ({questionCount} Qs)</span>
@@ -151,7 +149,7 @@ export function StudyNotes({
             <button
               type="button"
               onClick={() => window.print()}
-              className="w-full px-4 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors"
+              className="w-full px-4 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors"
             >
               Print / Save PDF Notes
             </button>
@@ -161,8 +159,7 @@ export function StudyNotes({
 
       {/* Main Notes Content */}
       <div className="lg:col-span-8 xl:col-span-9 space-y-6">
-        {/* Chapter Header Card */}
-        <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-gradient-to-br from-white via-white to-primary-50/40 dark:from-slate-900 dark:via-slate-900 dark:to-primary-950/20 p-6 sm:p-8 shadow-sm">
+        <div className="rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-gradient-to-br from-white via-white to-primary-50/50 dark:from-slate-900 dark:via-slate-900 dark:to-primary-950/25 p-6 sm:p-8 shadow-soft animate-card-enter">
           <div className="flex flex-wrap items-center justify-between gap-3 mb-2">
             <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-primary-100 text-primary-700 dark:bg-primary-900/50 dark:text-primary-300">
               {chapter.numberLabel} Study Guide
@@ -199,9 +196,8 @@ export function StudyNotes({
               <article
                 key={section.id}
                 id={`section-${section.id}`}
-                className="scroll-mt-24 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-8 shadow-sm space-y-6"
+                className="scroll-mt-24 rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-8 shadow-soft space-y-6 animate-card-enter"
               >
-                {/* Section Header */}
                 <div className="flex flex-wrap items-start justify-between gap-4 border-b border-slate-100 dark:border-slate-800 pb-4">
                   <div>
                     <h2 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">
@@ -225,7 +221,7 @@ export function StudyNotes({
                   </button>
                 </div>
 
-                {/* Visual Agent-Environment Diagram for Chapter 2 Section 2.1 */}
+                {/* Chapter 2 Visual Loop Diagram */}
                 {chapter.id === 2 && section.id === 'turing-and-agent-basics' && (
                   <div className="rounded-xl border border-primary-200/70 dark:border-primary-800/60 bg-primary-50/50 dark:bg-primary-950/20 p-4 sm:p-5">
                     <p className="text-xs font-bold uppercase tracking-wider text-primary-700 dark:text-primary-300 mb-3">
@@ -258,7 +254,39 @@ export function StudyNotes({
                   </div>
                 )}
 
-                {/* Content Blocks */}
+                {/* Chapter 4 Tell/Ask & Entailment Visual */}
+                {chapter.id === 4 && section.id === 'kb-agents-and-representation' && (
+                  <div className="rounded-xl border border-accent-200/70 dark:border-accent-800/60 bg-accent-50/50 dark:bg-accent-950/20 p-4 sm:p-5">
+                    <p className="text-xs font-bold uppercase tracking-wider text-accent-700 dark:text-accent-300 mb-3">
+                      Knowledge-Based Agent Architecture
+                    </p>
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 items-center text-center text-xs sm:text-sm">
+                      <div className="rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 p-3 shadow-sm">
+                        <div className="font-bold text-slate-900 dark:text-white">Knowledge Base (KB)</div>
+                        <div className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                          Facts &amp; Rules (Sentences)
+                        </div>
+                      </div>
+                      <div className="flex flex-col gap-2">
+                        <div className="rounded-lg bg-sky-50 dark:bg-sky-950/50 border border-sky-200 dark:border-sky-800 px-3 py-1.5 text-xs font-semibold text-sky-800 dark:text-sky-200">
+                          TELL (New Percepts) →
+                        </div>
+                        <div className="rounded-lg bg-violet-50 dark:bg-violet-950/50 border border-violet-200 dark:border-violet-800 px-3 py-1.5 text-xs font-semibold text-violet-800 dark:text-violet-200">
+                          ← ASK (Inferred Answers)
+                        </div>
+                      </div>
+                      <div className="rounded-xl bg-white dark:bg-slate-900 border border-accent-300 dark:border-accent-700 p-3 shadow-sm">
+                        <div className="font-bold text-accent-700 dark:text-accent-300">
+                          Inference Engine
+                        </div>
+                        <div className="text-xs text-slate-500 dark:text-slate-400 mt-0.5 font-mono">
+                          KB ⊢ α (Proof)
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                )}
+
                 <div className="space-y-5">
                   {section.blocks.map((block, idx) => (
                     <div key={idx} className="space-y-2.5">
@@ -282,7 +310,6 @@ export function StudyNotes({
                   ))}
                 </div>
 
-                {/* Timeline if present */}
                 {section.timeline && section.timeline.length > 0 && (
                   <div className="pt-2">
                     <h3 className="text-base font-bold text-slate-900 dark:text-white mb-4">
@@ -309,7 +336,6 @@ export function StudyNotes({
                   </div>
                 )}
 
-                {/* Code Snippet if present */}
                 {section.codeSnippet && (
                   <div className="rounded-xl overflow-hidden border border-slate-200 dark:border-slate-700">
                     <div className="px-4 py-2 bg-slate-100 dark:bg-slate-800 border-b border-slate-200 dark:border-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-300">
@@ -321,7 +347,6 @@ export function StudyNotes({
                   </div>
                 )}
 
-                {/* Tables if present */}
                 {section.tables &&
                   section.tables.map((tbl, tIdx) => (
                     <div key={tIdx} className="space-y-2">
@@ -370,7 +395,6 @@ export function StudyNotes({
                     </div>
                   ))}
 
-                {/* High-Yield Exam Takeaways */}
                 <div className="rounded-xl bg-amber-50/80 dark:bg-amber-950/20 border border-amber-200/80 dark:border-amber-800/50 p-4">
                   <div className="flex items-center gap-2 text-amber-800 dark:text-amber-300 font-bold text-xs uppercase tracking-wider mb-2">
                     <SparklesIcon className="w-4 h-4" />
@@ -393,20 +417,21 @@ export function StudyNotes({
           })
         )}
 
-        {/* Bottom Quiz CTA */}
-        <div className="no-print rounded-2xl border border-primary-200 dark:border-primary-800/70 bg-gradient-to-r from-primary-600 to-accent-600 p-6 text-white flex flex-col sm:flex-row items-center justify-between gap-4 shadow-md">
+        <div className="no-print rounded-2xl border border-primary-200 dark:border-primary-800/70 bg-gradient-to-r from-primary-600 to-accent-600 p-6 text-white flex flex-col sm:flex-row items-center justify-between gap-4 shadow-glow">
           <div>
             <h3 className="text-lg font-bold">
-              Ready to test your {chapter.numberLabel} knowledge?
+              Ready to practice {chapter.numberLabel}?
             </h3>
             <p className="text-sm text-primary-100 mt-0.5">
-              Practice {questionBreakdown} with instant explanations.
+              {chapter.hasCalculations
+                ? '30 True/False, 30 Multiple Choice, 20 Fill-in-the-Blank, and 35 Calculation/Workout problems with step-by-step solutions.'
+                : '30 True/False, 30 Multiple Choice, and 20 Fill-in-the-Blank questions with instant explanations.'}
             </p>
           </div>
           <button
             type="button"
             onClick={onStartQuiz}
-            className="shrink-0 inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white text-primary-700 font-bold text-sm hover:bg-primary-50 transition-colors shadow-sm"
+            className="shrink-0 inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white text-primary-700 font-bold text-sm hover:bg-primary-50 transition-all hover:-translate-y-0.5 shadow-sm"
           >
             <ClipboardCheckIcon className="w-4 h-4" />
             <span>Start Chapter {chapter.id} Quiz</span>

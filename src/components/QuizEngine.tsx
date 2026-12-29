@@ -1,107 +1,105 @@
-"use client";
+'use client';
 
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from 'react';
 import {
-  CalcQuestion,
   ChapterId,
   FillBlankQuestion,
   isFillBlankCorrect,
+  isWorkoutCorrect,
   McqQuestion,
   QuestionType,
   QuizQuestion,
   TrueFalseQuestion,
-} from "@/data/questions";
+  WorkoutQuestion,
+} from '@/data/questions';
 import {
   AwardIcon,
+  CalculatorIcon,
   CheckCircleIcon,
+  ChevronDownIcon,
   ChevronLeftIcon,
   ChevronRightIcon,
   ClockIcon,
   FlagIcon,
   RotateCcwIcon,
   XCircleIcon,
-} from "./Icons";
+} from './Icons';
 
 export interface ChapterQuizState {
   answers: Record<string, string | number | boolean>;
-  checkedFillIds: Record<string, boolean>;
+  checkedTextIds: Record<string, boolean>;
   flaggedIds: string[];
-  mode: "practice" | "exam";
+  mode: 'practice' | 'exam';
   examSubmitted: boolean;
 }
 
 interface QuizEngineProps {
   chapterId: ChapterId;
   chapterTitle: string;
+  hasCalculations: boolean;
   questions: QuizQuestion[];
   state: ChapterQuizState;
-  onUpdateState: (
-    updater: (prev: ChapterQuizState) => ChapterQuizState,
-  ) => void;
+  onUpdateState: (updater: (prev: ChapterQuizState) => ChapterQuizState) => void;
   onReset: () => void;
 }
 
-function isTextQuestion(
-  q: QuizQuestion,
-): q is FillBlankQuestion | CalcQuestion {
-  return q.type === "fill" || q.type === "calc";
+function isTextType(t: QuestionType): boolean {
+  return t === 'fill' || t === 'workout';
 }
 
-function isQuestionAnswered(
-  q: QuizQuestion,
-  ans: string | number | boolean | undefined,
-): boolean {
+function isQuestionAnswered(q: QuizQuestion, ans: string | number | boolean | undefined): boolean {
   if (ans === undefined) return false;
-  if (isTextQuestion(q))
-    return typeof ans === "string" && ans.trim().length > 0;
+  if (isTextType(q.type)) return typeof ans === 'string' && ans.trim().length > 0;
   return true;
 }
 
-function isQuestionCorrect(
-  q: QuizQuestion,
-  ans: string | number | boolean | undefined,
-): boolean {
+function isQuestionCorrect(q: QuizQuestion, ans: string | number | boolean | undefined): boolean {
   if (!isQuestionAnswered(q, ans)) return false;
-  if (q.type === "tf") return ans === (q as TrueFalseQuestion).answer;
-  if (q.type === "mcq") return ans === (q as McqQuestion).correctIndex;
-  return isFillBlankCorrect(q as FillBlankQuestion | CalcQuestion, String(ans));
+  if (q.type === 'tf') return ans === (q as TrueFalseQuestion).answer;
+  if (q.type === 'mcq') return ans === (q as McqQuestion).correctIndex;
+  if (q.type === 'fill') return isFillBlankCorrect(q as FillBlankQuestion, String(ans));
+  return isWorkoutCorrect(q as WorkoutQuestion, String(ans));
 }
 
 export function QuizEngine({
   chapterId,
   chapterTitle,
+  hasCalculations,
   questions,
   state,
   onUpdateState,
   onReset,
 }: QuizEngineProps) {
-  const [typeFilter, setTypeFilter] = useState<"all" | QuestionType>("all");
-  const [statusFilter, setStatusFilter] = useState<
-    "all" | "unanswered" | "incorrect" | "flagged"
-  >("all");
-  const [viewMode, setViewMode] = useState<"focus" | "list">("focus");
+  const [typeFilter, setTypeFilter] = useState<'all' | QuestionType>('all');
+  const [statusFilter, setStatusFilter] = useState<'all' | 'unanswered' | 'incorrect' | 'flagged'>(
+    'all'
+  );
+  const [viewMode, setViewMode] = useState<'focus' | 'list'>('focus');
   const [focusIndex, setFocusIndex] = useState(0);
-  const [fillDrafts, setFillDrafts] = useState<Record<string, string>>({});
+  const [textDrafts, setTextDrafts] = useState<Record<string, string>>({});
+  const [openSteps, setOpenSteps] = useState<Record<string, boolean>>({});
   const [confirmReset, setConfirmReset] = useState(false);
   const [elapsedSeconds, setElapsedSeconds] = useState(0);
 
   useEffect(() => {
     const initial: Record<string, string> = {};
     for (const q of questions) {
-      if (isTextQuestion(q) && typeof state.answers[q.id] === "string") {
+      if (isTextType(q.type) && typeof state.answers[q.id] === 'string') {
         initial[q.id] = state.answers[q.id] as string;
       }
     }
-    setFillDrafts(initial);
+    setTextDrafts(initial);
+    setOpenSteps({});
     setFocusIndex(0);
-    setTypeFilter("all");
-    setStatusFilter("all");
+    setTypeFilter('all');
+    setStatusFilter('all');
     setConfirmReset(false);
     setElapsedSeconds(0);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [chapterId]);
 
   useEffect(() => {
-    if (state.mode !== "exam" || state.examSubmitted) return;
+    if (state.mode !== 'exam' || state.examSubmitted) return;
     const timer = setInterval(() => {
       setElapsedSeconds((prev) => prev + 1);
     }, 1000);
@@ -111,8 +109,8 @@ export function QuizEngine({
   const formatTime = (secs: number) => {
     const m = Math.floor(secs / 60)
       .toString()
-      .padStart(2, "0");
-    const s = (secs % 60).toString().padStart(2, "0");
+      .padStart(2, '0');
+    const s = (secs % 60).toString().padStart(2, '0');
     return `${m}:${s}`;
   };
 
@@ -121,7 +119,7 @@ export function QuizEngine({
       tf: { total: 0, answered: 0, correct: 0 },
       mcq: { total: 0, answered: 0, correct: 0 },
       fill: { total: 0, answered: 0, correct: 0 },
-      calc: { total: 0, answered: 0, correct: 0 },
+      workout: { total: 0, answered: 0, correct: 0 },
     };
 
     for (const q of questions) {
@@ -129,11 +127,11 @@ export function QuizEngine({
       const ans = state.answers[q.id];
       const answered = isQuestionAnswered(q, ans);
       const revealed =
-        state.mode === "exam"
+        state.mode === 'exam'
           ? state.examSubmitted
-          : isTextQuestion(q)
-            ? Boolean(state.checkedFillIds[q.id])
-            : answered;
+          : isTextType(q.type)
+          ? Boolean(state.checkedTextIds[q.id])
+          : answered;
 
       if (answered) {
         byType[q.type].answered += 1;
@@ -145,34 +143,28 @@ export function QuizEngine({
 
     const totalQuestions = questions.length;
     const totalAnswered =
-      byType.tf.answered +
-      byType.mcq.answered +
-      byType.fill.answered +
-      byType.calc.answered;
+      byType.tf.answered + byType.mcq.answered + byType.fill.answered + byType.workout.answered;
     const totalCorrect =
-      byType.tf.correct +
-      byType.mcq.correct +
-      byType.fill.correct +
-      byType.calc.correct;
+      byType.tf.correct + byType.mcq.correct + byType.fill.correct + byType.workout.correct;
     return { byType, totalQuestions, totalAnswered, totalCorrect };
   }, [questions, state]);
 
   const filteredQuestions = useMemo(() => {
     return questions.filter((q) => {
-      if (typeFilter !== "all" && q.type !== typeFilter) return false;
+      if (typeFilter !== 'all' && q.type !== typeFilter) return false;
 
       const ans = state.answers[q.id];
       const answered = isQuestionAnswered(q, ans);
       const isRevealed =
-        state.mode === "exam"
+        state.mode === 'exam'
           ? state.examSubmitted
-          : isTextQuestion(q)
-            ? Boolean(state.checkedFillIds[q.id])
-            : answered;
+          : isTextType(q.type)
+          ? Boolean(state.checkedTextIds[q.id])
+          : answered;
 
-      if (statusFilter === "unanswered") return !answered;
-      if (statusFilter === "flagged") return state.flaggedIds.includes(q.id);
-      if (statusFilter === "incorrect") {
+      if (statusFilter === 'unanswered') return !answered;
+      if (statusFilter === 'flagged') return state.flaggedIds.includes(q.id);
+      if (statusFilter === 'incorrect') {
         return isRevealed && answered && !isQuestionCorrect(q, ans);
       }
       return true;
@@ -186,17 +178,17 @@ export function QuizEngine({
   }, [filteredQuestions.length, focusIndex]);
 
   const handleSelectTfOrMcq = (q: QuizQuestion, value: boolean | number) => {
-    if (state.mode === "exam" && state.examSubmitted) return;
+    if (state.mode === 'exam' && state.examSubmitted) return;
     onUpdateState((prev) => ({
       ...prev,
       answers: { ...prev.answers, [q.id]: value },
     }));
   };
 
-  const handleFillDraftChange = (qId: string, val: string) => {
-    if (state.mode === "exam" && state.examSubmitted) return;
-    setFillDrafts((prev) => ({ ...prev, [qId]: val }));
-    if (state.mode === "exam") {
+  const handleTextDraftChange = (qId: string, val: string) => {
+    if (state.mode === 'exam' && state.examSubmitted) return;
+    setTextDrafts((prev) => ({ ...prev, [qId]: val }));
+    if (state.mode === 'exam') {
       onUpdateState((prev) => ({
         ...prev,
         answers: { ...prev.answers, [qId]: val },
@@ -205,27 +197,28 @@ export function QuizEngine({
       onUpdateState((prev) => ({
         ...prev,
         answers: { ...prev.answers, [qId]: val },
-        checkedFillIds: { ...prev.checkedFillIds, [qId]: false },
+        checkedTextIds: { ...prev.checkedTextIds, [qId]: false },
       }));
     }
   };
 
-  const handleCheckFill = (qId: string) => {
-    const val = fillDrafts[qId] ?? "";
+  const handleCheckText = (qId: string) => {
+    const val = textDrafts[qId] ?? '';
     if (!val.trim()) return;
     onUpdateState((prev) => ({
       ...prev,
       answers: { ...prev.answers, [qId]: val },
-      checkedFillIds: { ...prev.checkedFillIds, [qId]: true },
+      checkedTextIds: { ...prev.checkedTextIds, [qId]: true },
     }));
   };
 
-  const handleRevealFill = (q: FillBlankQuestion | CalcQuestion) => {
-    setFillDrafts((prev) => ({ ...prev, [q.id]: prev[q.id] ?? "" }));
+  const handleRevealText = (qId: string) => {
+    setTextDrafts((prev) => ({ ...prev, [qId]: prev[qId] ?? '' }));
+    setOpenSteps((prev) => ({ ...prev, [qId]: true }));
     onUpdateState((prev) => ({
       ...prev,
-      answers: { ...prev.answers, [q.id]: prev.answers[q.id] ?? "" },
-      checkedFillIds: { ...prev.checkedFillIds, [q.id]: true },
+      answers: { ...prev.answers, [qId]: prev.answers[qId] ?? '' },
+      checkedTextIds: { ...prev.checkedTextIds, [qId]: true },
     }));
   };
 
@@ -241,9 +234,9 @@ export function QuizEngine({
     });
   };
 
-  const handleSwitchMode = (newMode: "practice" | "exam") => {
+  const handleSwitchMode = (newMode: 'practice' | 'exam') => {
     if (newMode === state.mode) return;
-    if (newMode === "exam") {
+    if (newMode === 'exam') {
       setElapsedSeconds(0);
     }
     onUpdateState((prev) => ({
@@ -256,7 +249,7 @@ export function QuizEngine({
   const handleSubmitExam = () => {
     onUpdateState((prev) => ({
       ...prev,
-      answers: { ...prev.answers, ...fillDrafts },
+      answers: { ...prev.answers, ...textDrafts },
       examSubmitted: true,
     }));
   };
@@ -266,50 +259,54 @@ export function QuizEngine({
     const answered = isQuestionAnswered(q, ans);
     const isFlagged = state.flaggedIds.includes(q.id);
     const isRevealed =
-      state.mode === "exam"
+      state.mode === 'exam'
         ? state.examSubmitted
-        : isTextQuestion(q)
-          ? Boolean(state.checkedFillIds[q.id])
-          : answered;
+        : isTextType(q.type)
+        ? Boolean(state.checkedTextIds[q.id])
+        : answered;
     const correct = isRevealed ? isQuestionCorrect(q, ans) : false;
 
     const typeLabel =
-      q.type === "tf"
-        ? "True / False"
-        : q.type === "mcq"
-          ? "Multiple Choice"
-          : q.type === "fill"
-            ? "Fill in the Blank"
-            : "Calculation & Order";
+      q.type === 'tf'
+        ? 'True / False'
+        : q.type === 'mcq'
+        ? 'Multiple Choice'
+        : q.type === 'fill'
+        ? 'Fill in the Blank'
+        : 'Calculation / Workout';
 
     const typeBadgeClass =
-      q.type === "tf"
-        ? "bg-sky-50 text-sky-700 border-sky-200 dark:bg-sky-950/50 dark:text-sky-300 dark:border-sky-800"
-        : q.type === "mcq"
-          ? "bg-violet-50 text-violet-700 border-violet-200 dark:bg-violet-950/50 dark:text-violet-300 dark:border-violet-800"
-          : q.type === "fill"
-            ? "bg-amber-50 text-amber-700 border-amber-200 dark:bg-amber-950/50 dark:text-amber-300 dark:border-amber-800"
-            : "bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950/50 dark:text-emerald-300 dark:border-emerald-800";
+      q.type === 'tf'
+        ? 'bg-sky-50 text-sky-700 border-sky-200 dark:bg-sky-950/50 dark:text-sky-300 dark:border-sky-800'
+        : q.type === 'mcq'
+        ? 'bg-violet-50 text-violet-700 border-violet-200 dark:bg-violet-950/50 dark:text-violet-300 dark:border-violet-800'
+        : q.type === 'fill'
+        ? 'bg-amber-50 text-amber-700 border-amber-200 dark:bg-amber-950/50 dark:text-amber-300 dark:border-amber-800'
+        : 'bg-teal-50 text-teal-700 border-teal-200 dark:bg-teal-950/50 dark:text-teal-300 dark:border-teal-800';
+
+    const stepsExpanded = Boolean(openSteps[q.id]);
 
     return (
       <div
         key={q.id}
-        className={`rounded-2xl border p-5 sm:p-6 transition-all bg-white dark:bg-slate-900 shadow-sm ${
+        className={`rounded-2xl border p-5 sm:p-6 transition-all bg-white dark:bg-slate-900 shadow-soft animate-card-enter ${
           isRevealed
             ? correct
-              ? "border-emerald-300 dark:border-emerald-700"
-              : "border-rose-300 dark:border-rose-700"
-            : "border-slate-200 dark:border-slate-800"
+              ? 'border-emerald-300 dark:border-emerald-700'
+              : 'border-rose-300 dark:border-rose-700'
+            : 'border-slate-200/90 dark:border-slate-800'
         }`}
       >
+        {/* Top Metadata Row */}
         <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
           <div className="flex flex-wrap items-center gap-2">
             <span className="inline-flex items-center justify-center px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 font-mono text-xs font-bold">
               Q{displayIndex + 1}
             </span>
             <span
-              className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold border ${typeBadgeClass}`}
+              className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold border ${typeBadgeClass}`}
             >
+              {q.type === 'workout' && <CalculatorIcon className="w-3 h-3" />}
               {typeLabel}
             </span>
             <span className="text-xs font-medium text-slate-500 dark:text-slate-400">
@@ -322,47 +319,43 @@ export function QuizEngine({
             onClick={() => handleToggleFlag(q.id)}
             className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-medium border transition-colors ${
               isFlagged
-                ? "bg-amber-50 dark:bg-amber-950/50 border-amber-300 dark:border-amber-700 text-amber-700 dark:text-amber-300"
-                : "border-slate-200 dark:border-slate-700 text-slate-500 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800"
+                ? 'bg-amber-50 dark:bg-amber-950/50 border-amber-300 dark:border-amber-700 text-amber-700 dark:text-amber-300'
+                : 'border-slate-200 dark:border-slate-700 text-slate-500 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800'
             }`}
           >
             <FlagIcon className="w-3.5 h-3.5" filled={isFlagged} />
-            <span>{isFlagged ? "Flagged" : "Flag"}</span>
+            <span>{isFlagged ? 'Flagged' : 'Flag'}</span>
           </button>
         </div>
 
-        <h3 className="text-base sm:text-lg font-semibold text-slate-900 dark:text-white leading-snug mb-4">
+        {/* Question Prompt */}
+        <h3 className="text-base sm:text-[17px] font-semibold text-slate-900 dark:text-white leading-relaxed mb-5">
           {q.question}
         </h3>
 
-        {q.type === "calc" && (q as CalcQuestion).context && (
-          <pre className="mb-5 p-3.5 rounded-xl bg-slate-950 text-slate-100 border border-slate-800 font-mono text-xs sm:text-sm overflow-x-auto leading-relaxed whitespace-pre-wrap">
-            {(q as CalcQuestion).context}
-          </pre>
-        )}
-
-        {q.type === "tf" && (
+        {/* T/F Controls */}
+        {q.type === 'tf' && (
           <div className="grid grid-cols-2 gap-3">
             {[true, false].map((val) => {
               const isSelected = ans === val;
               const isActualAnswer = (q as TrueFalseQuestion).answer === val;
 
               let btnStyle =
-                "border-slate-200 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-800/50 hover:border-primary-400 dark:hover:border-primary-600 text-slate-800 dark:text-slate-200";
+                'border-slate-200 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-800/50 hover:border-primary-400 dark:hover:border-primary-600 text-slate-800 dark:text-slate-200';
               if (isRevealed) {
                 if (isActualAnswer) {
                   btnStyle =
-                    "border-emerald-500 bg-emerald-50 dark:bg-emerald-950/50 text-emerald-900 dark:text-emerald-200 ring-1 ring-emerald-500/30";
+                    'border-emerald-500 bg-emerald-50 dark:bg-emerald-950/50 text-emerald-900 dark:text-emerald-200 ring-1 ring-emerald-500/30';
                 } else if (isSelected && !isActualAnswer) {
                   btnStyle =
-                    "border-rose-500 bg-rose-50 dark:bg-rose-950/50 text-rose-900 dark:text-rose-200";
+                    'border-rose-500 bg-rose-50 dark:bg-rose-950/50 text-rose-900 dark:text-rose-200';
                 } else {
                   btnStyle =
-                    "border-slate-200 dark:border-slate-800 bg-slate-50/40 dark:bg-slate-900/40 text-slate-400 dark:text-slate-500";
+                    'border-slate-200 dark:border-slate-800 bg-slate-50/40 dark:bg-slate-900/40 text-slate-400 dark:text-slate-500';
                 }
               } else if (isSelected) {
                 btnStyle =
-                  "border-primary-500 bg-primary-50 dark:bg-primary-950/60 text-primary-900 dark:text-primary-100 ring-1 ring-primary-500/30";
+                  'border-primary-500 bg-primary-50 dark:bg-primary-950/60 text-primary-900 dark:text-primary-100 ring-1 ring-primary-500/30';
               }
 
               return (
@@ -370,9 +363,9 @@ export function QuizEngine({
                   key={String(val)}
                   type="button"
                   onClick={() => handleSelectTfOrMcq(q, val)}
-                  className={`flex items-center justify-between px-4 py-3.5 rounded-xl border-2 text-sm sm:text-base font-semibold transition-all ${btnStyle}`}
+                  className={`flex items-center justify-between px-4 py-3.5 rounded-xl border-2 text-sm sm:text-base font-semibold transition-all active:scale-[0.99] ${btnStyle}`}
                 >
-                  <span>{val ? "True" : "False"}</span>
+                  <span>{val ? 'True' : 'False'}</span>
                   {isRevealed && isActualAnswer && (
                     <CheckCircleIcon className="w-5 h-5 text-emerald-600 dark:text-emerald-400 shrink-0" />
                   )}
@@ -385,7 +378,8 @@ export function QuizEngine({
           </div>
         )}
 
-        {q.type === "mcq" && (
+        {/* MCQ Controls */}
+        {q.type === 'mcq' && (
           <div className="space-y-2.5">
             {(q as McqQuestion).options.map((opt, idx) => {
               const letter = String.fromCharCode(65 + idx);
@@ -393,21 +387,21 @@ export function QuizEngine({
               const isActualAnswer = (q as McqQuestion).correctIndex === idx;
 
               let optStyle =
-                "border-slate-200 dark:border-slate-700 bg-slate-50/60 dark:bg-slate-800/40 hover:border-primary-400 dark:hover:border-primary-600 text-slate-800 dark:text-slate-200";
+                'border-slate-200 dark:border-slate-700 bg-slate-50/60 dark:bg-slate-800/40 hover:border-primary-400 dark:hover:border-primary-600 text-slate-800 dark:text-slate-200';
               if (isRevealed) {
                 if (isActualAnswer) {
                   optStyle =
-                    "border-emerald-500 bg-emerald-50 dark:bg-emerald-950/50 text-emerald-950 dark:text-emerald-100 ring-1 ring-emerald-500/30";
+                    'border-emerald-500 bg-emerald-50 dark:bg-emerald-950/50 text-emerald-950 dark:text-emerald-100 ring-1 ring-emerald-500/30';
                 } else if (isSelected && !isActualAnswer) {
                   optStyle =
-                    "border-rose-500 bg-rose-50 dark:bg-rose-950/50 text-rose-950 dark:text-rose-100";
+                    'border-rose-500 bg-rose-50 dark:bg-rose-950/50 text-rose-950 dark:text-rose-100';
                 } else {
                   optStyle =
-                    "border-slate-200 dark:border-slate-800 bg-slate-50/30 dark:bg-slate-900/30 text-slate-400 dark:text-slate-500";
+                    'border-slate-200 dark:border-slate-800 bg-slate-50/30 dark:bg-slate-900/30 text-slate-400 dark:text-slate-500';
                 }
               } else if (isSelected) {
                 optStyle =
-                  "border-primary-500 bg-primary-50 dark:bg-primary-950/60 text-primary-950 dark:text-primary-100 ring-1 ring-primary-500/30";
+                  'border-primary-500 bg-primary-50 dark:bg-primary-950/60 text-primary-950 dark:text-primary-100 ring-1 ring-primary-500/30';
               }
 
               return (
@@ -415,18 +409,18 @@ export function QuizEngine({
                   key={idx}
                   type="button"
                   onClick={() => handleSelectTfOrMcq(q, idx)}
-                  className={`w-full flex items-center justify-between gap-3 px-4 py-3 rounded-xl border-2 text-left text-sm transition-all ${optStyle}`}
+                  className={`w-full flex items-center justify-between gap-3 px-4 py-3 rounded-xl border-2 text-left text-sm transition-all active:scale-[0.995] ${optStyle}`}
                 >
                   <div className="flex items-start gap-3">
                     <span
                       className={`inline-flex items-center justify-center w-6 h-6 rounded-md text-xs font-bold shrink-0 mt-0.5 ${
                         isRevealed && isActualAnswer
-                          ? "bg-emerald-600 text-white"
+                          ? 'bg-emerald-600 text-white'
                           : isRevealed && isSelected && !isActualAnswer
-                            ? "bg-rose-600 text-white"
-                            : isSelected
-                              ? "bg-primary-600 text-white"
-                              : "bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300"
+                          ? 'bg-rose-600 text-white'
+                          : isSelected
+                          ? 'bg-primary-600 text-white'
+                          : 'bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300'
                       }`}
                     >
                       {letter}
@@ -445,38 +439,35 @@ export function QuizEngine({
           </div>
         )}
 
-        {isTextQuestion(q) && (
+        {/* Fill-in-the-Blank Controls */}
+        {q.type === 'fill' && (
           <div className="space-y-3">
             <div className="flex flex-col sm:flex-row gap-2">
               <input
                 type="text"
-                value={fillDrafts[q.id] ?? ""}
-                disabled={state.mode === "exam" && state.examSubmitted}
-                onChange={(e) => handleFillDraftChange(q.id, e.target.value)}
+                value={textDrafts[q.id] ?? ''}
+                disabled={state.mode === 'exam' && state.examSubmitted}
+                onChange={(e) => handleTextDraftChange(q.id, e.target.value)}
                 onKeyDown={(e) => {
-                  if (e.key === "Enter" && state.mode === "practice") {
-                    handleCheckFill(q.id);
+                  if (e.key === 'Enter' && state.mode === 'practice') {
+                    handleCheckText(q.id);
                   }
                 }}
-                placeholder={
-                  q.type === "calc"
-                    ? "Enter calculated value or node order (e.g., 830 or A, B, C)..."
-                    : "Type your answer here..."
-                }
+                placeholder="Type your answer here..."
                 className={`flex-1 px-4 py-3 rounded-xl border-2 text-sm bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-primary-500 ${
                   isRevealed
                     ? correct
-                      ? "border-emerald-500 bg-emerald-50/40 dark:bg-emerald-950/30"
-                      : "border-rose-500 bg-rose-50/40 dark:bg-rose-950/30"
-                    : "border-slate-200 dark:border-slate-700"
+                      ? 'border-emerald-500 bg-emerald-50/40 dark:bg-emerald-950/30'
+                      : 'border-rose-500 bg-rose-50/40 dark:bg-rose-950/30'
+                    : 'border-slate-200 dark:border-slate-700'
                 }`}
               />
-              {state.mode === "practice" && (
+              {state.mode === 'practice' && (
                 <div className="flex gap-2">
                   <button
                     type="button"
-                    onClick={() => handleCheckFill(q.id)}
-                    disabled={!(fillDrafts[q.id] ?? "").trim()}
+                    onClick={() => handleCheckText(q.id)}
+                    disabled={!(textDrafts[q.id] ?? '').trim()}
                     className="px-4 py-2.5 rounded-xl bg-primary-600 hover:bg-primary-700 disabled:opacity-40 text-white text-sm font-semibold transition-colors"
                   >
                     Check
@@ -484,7 +475,7 @@ export function QuizEngine({
                   {!isRevealed && (
                     <button
                       type="button"
-                      onClick={() => handleRevealFill(q)}
+                      onClick={() => handleRevealText(q.id)}
                       className="px-3 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
                     >
                       Reveal
@@ -500,19 +491,134 @@ export function QuizEngine({
                   Correct Answer:
                 </span>
                 <span className="font-mono font-bold text-emerald-700 dark:text-emerald-400">
-                  {q.answer}
+                  {(q as FillBlankQuestion).answer}
                 </span>
               </div>
             )}
           </div>
         )}
 
+        {/* Calculation / Workout Controls */}
+        {q.type === 'workout' && (
+          <div className="space-y-3">
+            <div className="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
+              <span className="font-semibold text-slate-700 dark:text-slate-300">
+                {(q as WorkoutQuestion).answerLabel}
+              </span>
+              {(q as WorkoutQuestion).promptHint && (
+                <span className="font-mono text-[11px] bg-slate-100 dark:bg-slate-800 px-2 py-0.5 rounded-md">
+                  {(q as WorkoutQuestion).promptHint}
+                </span>
+              )}
+            </div>
+
+            <div className="flex flex-col sm:flex-row gap-2">
+              <input
+                type="text"
+                value={textDrafts[q.id] ?? ''}
+                disabled={state.mode === 'exam' && state.examSubmitted}
+                onChange={(e) => handleTextDraftChange(q.id, e.target.value)}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' && state.mode === 'practice') {
+                    handleCheckText(q.id);
+                  }
+                }}
+                placeholder={(q as WorkoutQuestion).promptHint || 'Enter final computed result...'}
+                className={`flex-1 px-4 py-3 rounded-xl border-2 font-mono text-sm bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-primary-500 ${
+                  isRevealed
+                    ? correct
+                      ? 'border-emerald-500 bg-emerald-50/40 dark:bg-emerald-950/30'
+                      : 'border-rose-500 bg-rose-50/40 dark:bg-rose-950/30'
+                    : 'border-slate-200 dark:border-slate-700'
+                }`}
+              />
+              {state.mode === 'practice' && (
+                <div className="flex gap-2">
+                  <button
+                    type="button"
+                    onClick={() => handleCheckText(q.id)}
+                    disabled={!(textDrafts[q.id] ?? '').trim()}
+                    className="px-4 py-2.5 rounded-xl bg-primary-600 hover:bg-primary-700 disabled:opacity-40 text-white text-sm font-semibold transition-colors"
+                  >
+                    Check
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      if (!isRevealed) {
+                        handleRevealText(q.id);
+                      } else {
+                        setOpenSteps((prev) => ({ ...prev, [q.id]: !prev[q.id] }));
+                      }
+                    }}
+                    className="inline-flex items-center gap-1 px-3 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+                  >
+                    <span>{isRevealed && stepsExpanded ? 'Hide Steps' : 'Step-by-Step'}</span>
+                    <ChevronDownIcon
+                      className={`w-3.5 h-3.5 transition-transform ${
+                        stepsExpanded ? 'rotate-180' : ''
+                      }`}
+                    />
+                  </button>
+                </div>
+              )}
+            </div>
+
+            {isRevealed && (
+              <div className="space-y-2.5">
+                <div className="text-xs sm:text-sm px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800/80 text-slate-800 dark:text-slate-200 flex flex-wrap items-center justify-between gap-2">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="font-semibold text-slate-500 dark:text-slate-400">
+                      Final Answer:
+                    </span>
+                    <span className="font-mono font-bold text-emerald-700 dark:text-emerald-400">
+                      {(q as WorkoutQuestion).answer}
+                    </span>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setOpenSteps((prev) => ({ ...prev, [q.id]: !prev[q.id] }))}
+                    className="inline-flex items-center gap-1 text-xs font-semibold text-primary-600 dark:text-primary-400 hover:underline"
+                  >
+                    <span>{stepsExpanded ? 'Hide Derivation' : 'Show Step-by-Step Derivation'}</span>
+                    <ChevronDownIcon
+                      className={`w-3.5 h-3.5 transition-transform ${
+                        stepsExpanded ? 'rotate-180' : ''
+                      }`}
+                    />
+                  </button>
+                </div>
+
+                {stepsExpanded && (
+                  <div className="rounded-xl border border-teal-200/80 dark:border-teal-800/60 bg-teal-50/50 dark:bg-teal-950/25 p-4 space-y-1.5">
+                    <div className="text-[11px] font-bold uppercase tracking-wider text-teal-800 dark:text-teal-300 mb-1">
+                      Step-by-Step Solution
+                    </div>
+                    {(q as WorkoutQuestion).steps.map((st, sIdx) => (
+                      <div
+                        key={sIdx}
+                        className="flex items-start gap-2 text-xs sm:text-sm font-mono text-slate-800 dark:text-slate-200"
+                      >
+                        <span className="text-teal-600 dark:text-teal-400 font-bold shrink-0">
+                          {sIdx + 1}.
+                        </span>
+                        <span>{st}</span>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
+            )}
+          </div>
+        )}
+
+        {/* Explanation Box */}
         {isRevealed && (
           <div
             className={`mt-4 p-4 rounded-xl border text-xs sm:text-sm leading-relaxed ${
               correct
-                ? "bg-emerald-50/70 dark:bg-emerald-950/30 border-emerald-200 dark:border-emerald-800/60 text-emerald-950 dark:text-emerald-100"
-                : "bg-rose-50/70 dark:bg-rose-950/30 border-rose-200 dark:border-rose-800/60 text-rose-950 dark:text-rose-100"
+                ? 'bg-emerald-50/70 dark:bg-emerald-950/30 border-emerald-200 dark:border-emerald-800/60 text-emerald-950 dark:text-emerald-100'
+                : 'bg-rose-50/70 dark:bg-rose-950/30 border-rose-200 dark:border-rose-800/60 text-rose-950 dark:text-rose-100'
             }`}
           >
             <div className="font-bold mb-1 flex items-center gap-1.5">
@@ -524,84 +630,91 @@ export function QuizEngine({
               ) : (
                 <>
                   <XCircleIcon className="w-4 h-4 text-rose-600 dark:text-rose-400" />
-                  <span>{answered ? "Incorrect" : "Not Answered"}</span>
+                  <span>{answered ? 'Incorrect' : 'Not Answered'}</span>
                 </>
               )}
             </div>
             <p className="opacity-90">{q.explanation}</p>
-            {q.type === "calc" &&
-              (q as CalcQuestion).steps &&
-              (q as CalcQuestion).steps!.length > 0 && (
-                <ol className="mt-2.5 pt-2.5 border-t border-current/15 space-y-1 list-decimal list-inside font-mono text-xs opacity-95">
-                  {(q as CalcQuestion).steps!.map((step, sIdx) => (
-                    <li key={sIdx}>{step}</li>
-                  ))}
-                </ol>
-              )}
           </div>
         )}
       </div>
     );
   };
 
+  const typeTabs: { key: 'all' | QuestionType; label: string }[] = [
+    { key: 'all', label: `All (${summary.totalQuestions})` },
+    { key: 'tf', label: `True / False (${summary.byType.tf.total})` },
+    { key: 'mcq', label: `Multiple Choice (${summary.byType.mcq.total})` },
+    { key: 'fill', label: `Fill in Blank (${summary.byType.fill.total})` },
+  ];
+  if (hasCalculations) {
+    typeTabs.push({
+      key: 'workout',
+      label: `Calculation / Workout (${summary.byType.workout.total})`,
+    });
+  }
+
   return (
     <div className="space-y-5">
-      <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 sm:p-5 shadow-sm space-y-4">
+      {/* Top Control Panel */}
+      <div className="rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 sm:p-5 shadow-soft space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <span className="text-xs font-bold uppercase tracking-wider text-primary-600 dark:text-primary-400">
               Chapter {chapterId} Question Bank
             </span>
-            <h1 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">
+            <h1 className="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white tracking-tight">
               {chapterTitle} — {summary.totalQuestions} Questions
             </h1>
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
+            {/* Practice vs Exam Mode */}
             <div className="inline-flex rounded-xl p-1 bg-slate-100 dark:bg-slate-800 border border-slate-200/70 dark:border-slate-700">
               <button
                 type="button"
-                onClick={() => handleSwitchMode("practice")}
+                onClick={() => handleSwitchMode('practice')}
                 className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${
-                  state.mode === "practice"
-                    ? "bg-white dark:bg-slate-900 text-primary-700 dark:text-primary-300 shadow-sm"
-                    : "text-slate-600 dark:text-slate-400"
+                  state.mode === 'practice'
+                    ? 'bg-white dark:bg-slate-900 text-primary-700 dark:text-primary-300 shadow-sm'
+                    : 'text-slate-600 dark:text-slate-400'
                 }`}
               >
                 Practice (Instant)
               </button>
               <button
                 type="button"
-                onClick={() => handleSwitchMode("exam")}
+                onClick={() => handleSwitchMode('exam')}
                 className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${
-                  state.mode === "exam"
-                    ? "bg-white dark:bg-slate-900 text-primary-700 dark:text-primary-300 shadow-sm"
-                    : "text-slate-600 dark:text-slate-400"
+                  state.mode === 'exam'
+                    ? 'bg-white dark:bg-slate-900 text-primary-700 dark:text-primary-300 shadow-sm'
+                    : 'text-slate-600 dark:text-slate-400'
                 }`}
               >
                 Exam Simulator
               </button>
             </div>
 
+            {/* Focus vs List View */}
             <div className="inline-flex rounded-xl p-1 bg-slate-100 dark:bg-slate-800 border border-slate-200/70 dark:border-slate-700">
               <button
                 type="button"
-                onClick={() => setViewMode("focus")}
+                onClick={() => setViewMode('focus')}
                 className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${
-                  viewMode === "focus"
-                    ? "bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-sm"
-                    : "text-slate-600 dark:text-slate-400"
+                  viewMode === 'focus'
+                    ? 'bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-sm'
+                    : 'text-slate-600 dark:text-slate-400'
                 }`}
               >
                 1-by-1
               </button>
               <button
                 type="button"
-                onClick={() => setViewMode("list")}
+                onClick={() => setViewMode('list')}
                 className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${
-                  viewMode === "list"
-                    ? "bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-sm"
-                    : "text-slate-600 dark:text-slate-400"
+                  viewMode === 'list'
+                    ? 'bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-sm'
+                    : 'text-slate-600 dark:text-slate-400'
                 }`}
               >
                 All List
@@ -614,7 +727,8 @@ export function QuizEngine({
                   type="button"
                   onClick={() => {
                     onReset();
-                    setFillDrafts({});
+                    setTextDrafts({});
+                    setOpenSteps({});
                     setConfirmReset(false);
                     setElapsedSeconds(0);
                   }}
@@ -635,7 +749,7 @@ export function QuizEngine({
               <button
                 type="button"
                 onClick={() => setConfirmReset(true)}
-                className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors"
+                className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors"
               >
                 <RotateCcwIcon className="w-3.5 h-3.5" />
                 <span>Reset</span>
@@ -644,39 +758,21 @@ export function QuizEngine({
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-100 dark:border-slate-800">
+        {/* Question Type Filter Tabs */}
+        <div className="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-slate-100 dark:border-slate-800">
           <div className="flex flex-wrap gap-2">
-            {[
-              { key: "all", label: `All (${summary.totalQuestions})` },
-              { key: "tf", label: `True / False (${summary.byType.tf.total})` },
-              {
-                key: "mcq",
-                label: `Multiple Choice (${summary.byType.mcq.total})`,
-              },
-              {
-                key: "fill",
-                label: `Fill in the Blank (${summary.byType.fill.total})`,
-              },
-              ...(summary.byType.calc.total > 0
-                ? [
-                    {
-                      key: "calc",
-                      label: `Calculation & Order (${summary.byType.calc.total})`,
-                    },
-                  ]
-                : []),
-            ].map((tab) => (
+            {typeTabs.map((tab) => (
               <button
                 key={tab.key}
                 type="button"
                 onClick={() => {
-                  setTypeFilter(tab.key as "all" | QuestionType);
+                  setTypeFilter(tab.key);
                   setFocusIndex(0);
                 }}
-                className={`px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold border transition-all ${
+                className={`px-3.5 py-1.5 rounded-xl text-xs font-semibold border transition-all ${
                   typeFilter === tab.key
-                    ? "bg-primary-600 border-primary-600 text-white shadow-sm"
-                    : "bg-slate-50 dark:bg-slate-800/70 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800"
+                    ? 'bg-primary-600 border-primary-600 text-white shadow-sm'
+                    : 'bg-slate-50 dark:bg-slate-800/70 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
                 }`}
               >
                 {tab.label}
@@ -685,29 +781,28 @@ export function QuizEngine({
           </div>
 
           <div className="flex flex-wrap items-center gap-1.5">
-            {(["all", "unanswered", "incorrect", "flagged"] as const).map(
-              (st) => (
-                <button
-                  key={st}
-                  type="button"
-                  onClick={() => {
-                    setStatusFilter(st);
-                    setFocusIndex(0);
-                  }}
-                  className={`px-2.5 py-1 rounded-lg text-xs font-medium capitalize transition-colors ${
-                    statusFilter === st
-                      ? "bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900"
-                      : "text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800"
-                  }`}
-                >
-                  {st}
-                </button>
-              ),
-            )}
+            {(['all', 'unanswered', 'incorrect', 'flagged'] as const).map((st) => (
+              <button
+                key={st}
+                type="button"
+                onClick={() => {
+                  setStatusFilter(st);
+                  setFocusIndex(0);
+                }}
+                className={`px-2.5 py-1 rounded-lg text-xs font-semibold capitalize transition-colors ${
+                  statusFilter === st
+                    ? 'bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900'
+                    : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800'
+                }`}
+              >
+                {st}
+              </button>
+            ))}
           </div>
         </div>
 
-        {state.mode === "exam" ? (
+        {/* Exam Mode Bar OR Practice Stats Bar */}
+        {state.mode === 'exam' ? (
           <div className="rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 p-3.5 flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-4 text-xs sm:text-sm">
               <span className="inline-flex items-center gap-1.5 font-mono font-semibold text-slate-700 dark:text-slate-200">
@@ -715,8 +810,7 @@ export function QuizEngine({
                 {formatTime(elapsedSeconds)}
               </span>
               <span className="text-slate-600 dark:text-slate-300">
-                Answered: <strong>{summary.totalAnswered}</strong> /{" "}
-                {summary.totalQuestions}
+                Answered: <strong>{summary.totalAnswered}</strong> / {summary.totalQuestions}
               </span>
             </div>
             {!state.examSubmitted ? (
@@ -731,12 +825,8 @@ export function QuizEngine({
               <div className="flex items-center gap-2 text-xs sm:text-sm font-bold text-emerald-700 dark:text-emerald-300">
                 <AwardIcon className="w-5 h-5" />
                 <span>
-                  Final Score: {summary.totalCorrect} / {summary.totalQuestions}{" "}
-                  (
-                  {Math.round(
-                    (summary.totalCorrect / summary.totalQuestions) * 100,
-                  )}
-                  %)
+                  Final Score: {summary.totalCorrect} / {summary.totalQuestions} (
+                  {Math.round((summary.totalCorrect / summary.totalQuestions) * 100)}%)
                 </span>
               </div>
             )}
@@ -744,9 +834,7 @@ export function QuizEngine({
         ) : (
           <div
             className={`grid grid-cols-2 ${
-              summary.byType.calc.total > 0
-                ? "sm:grid-cols-5"
-                : "sm:grid-cols-4"
+              hasCalculations ? 'sm:grid-cols-5' : 'sm:grid-cols-4'
             } gap-2.5 text-xs`}
           >
             <div className="rounded-xl bg-slate-50 dark:bg-slate-800/60 px-3 py-2 border border-slate-200/70 dark:border-slate-700/60">
@@ -756,36 +844,28 @@ export function QuizEngine({
               </div>
             </div>
             <div className="rounded-xl bg-slate-50 dark:bg-slate-800/60 px-3 py-2 border border-slate-200/70 dark:border-slate-700/60">
-              <div className="text-slate-500 dark:text-slate-400">
-                True / False
-              </div>
+              <div className="text-slate-500 dark:text-slate-400">True / False</div>
               <div className="font-bold text-slate-900 dark:text-white text-sm">
                 {summary.byType.tf.correct}/{summary.byType.tf.total}
               </div>
             </div>
             <div className="rounded-xl bg-slate-50 dark:bg-slate-800/60 px-3 py-2 border border-slate-200/70 dark:border-slate-700/60">
-              <div className="text-slate-500 dark:text-slate-400">
-                Multiple Choice
-              </div>
+              <div className="text-slate-500 dark:text-slate-400">Multiple Choice</div>
               <div className="font-bold text-slate-900 dark:text-white text-sm">
                 {summary.byType.mcq.correct}/{summary.byType.mcq.total}
               </div>
             </div>
             <div className="rounded-xl bg-slate-50 dark:bg-slate-800/60 px-3 py-2 border border-slate-200/70 dark:border-slate-700/60">
-              <div className="text-slate-500 dark:text-slate-400">
-                Fill in Blank
-              </div>
+              <div className="text-slate-500 dark:text-slate-400">Fill in Blank</div>
               <div className="font-bold text-slate-900 dark:text-white text-sm">
                 {summary.byType.fill.correct}/{summary.byType.fill.total}
               </div>
             </div>
-            {summary.byType.calc.total > 0 && (
-              <div className="rounded-xl bg-slate-50 dark:bg-slate-800/60 px-3 py-2 border border-slate-200/70 dark:border-slate-700/60">
-                <div className="text-slate-500 dark:text-slate-400">
-                  Calc &amp; Order
-                </div>
-                <div className="font-bold text-slate-900 dark:text-white text-sm">
-                  {summary.byType.calc.correct}/{summary.byType.calc.total}
+            {hasCalculations && (
+              <div className="rounded-xl bg-teal-50/70 dark:bg-teal-950/30 px-3 py-2 border border-teal-200/70 dark:border-teal-800/60 col-span-2 sm:col-span-1">
+                <div className="text-teal-700 dark:text-teal-300">Workouts</div>
+                <div className="font-bold text-teal-950 dark:text-teal-100 text-sm">
+                  {summary.byType.workout.correct}/{summary.byType.workout.total}
                 </div>
               </div>
             )}
@@ -793,63 +873,50 @@ export function QuizEngine({
         )}
       </div>
 
-      {state.mode === "exam" && state.examSubmitted && (
-        <div className="rounded-2xl border border-emerald-300 dark:border-emerald-700 bg-gradient-to-br from-emerald-50 to-white dark:from-emerald-950/30 dark:to-slate-900 p-5 sm:p-6 shadow-sm">
+      {/* Exam Submitted Scorecard */}
+      {state.mode === 'exam' && state.examSubmitted && (
+        <div className="rounded-2xl border border-emerald-300 dark:border-emerald-700 bg-gradient-to-br from-emerald-50 to-white dark:from-emerald-950/30 dark:to-slate-900 p-5 sm:p-6 shadow-soft">
           <div className="flex flex-wrap items-center justify-between gap-4 mb-4">
             <div>
               <h2 className="text-lg font-extrabold text-slate-900 dark:text-white">
                 Exam Results — Chapter {chapterId}
               </h2>
               <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300">
-                Completed in {formatTime(elapsedSeconds)}. Use the
-                &ldquo;Incorrect&rdquo; filter above to review mistakes.
+                Completed in {formatTime(elapsedSeconds)}. Filter by &ldquo;Incorrect&rdquo; above to review missed questions.
               </p>
             </div>
             <div className="text-2xl sm:text-3xl font-extrabold text-emerald-700 dark:text-emerald-300">
-              {Math.round(
-                (summary.totalCorrect / summary.totalQuestions) * 100,
-              )}
-              %
+              {Math.round((summary.totalCorrect / summary.totalQuestions) * 100)}%
             </div>
           </div>
           <div
             className={`grid grid-cols-1 ${
-              summary.byType.calc.total > 0
-                ? "sm:grid-cols-4"
-                : "sm:grid-cols-3"
+              hasCalculations ? 'sm:grid-cols-4' : 'sm:grid-cols-3'
             } gap-3 text-xs sm:text-sm`}
           >
             <div className="rounded-xl bg-white/80 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 p-3">
-              <div className="text-slate-500 dark:text-slate-400">
-                True / False
-              </div>
+              <div className="text-slate-500 dark:text-slate-400">True / False</div>
               <div className="font-bold text-slate-900 dark:text-white text-base">
                 {summary.byType.tf.correct} / {summary.byType.tf.total}
               </div>
             </div>
             <div className="rounded-xl bg-white/80 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 p-3">
-              <div className="text-slate-500 dark:text-slate-400">
-                Multiple Choice
-              </div>
+              <div className="text-slate-500 dark:text-slate-400">Multiple Choice</div>
               <div className="font-bold text-slate-900 dark:text-white text-base">
                 {summary.byType.mcq.correct} / {summary.byType.mcq.total}
               </div>
             </div>
             <div className="rounded-xl bg-white/80 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 p-3">
-              <div className="text-slate-500 dark:text-slate-400">
-                Fill in the Blank
-              </div>
+              <div className="text-slate-500 dark:text-slate-400">Fill in the Blank</div>
               <div className="font-bold text-slate-900 dark:text-white text-base">
                 {summary.byType.fill.correct} / {summary.byType.fill.total}
               </div>
             </div>
-            {summary.byType.calc.total > 0 && (
-              <div className="rounded-xl bg-white/80 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 p-3">
-                <div className="text-slate-500 dark:text-slate-400">
-                  Calc &amp; Order
-                </div>
+            {hasCalculations && (
+              <div className="rounded-xl bg-white/80 dark:bg-slate-900/80 border border-teal-200 dark:border-teal-800 p-3">
+                <div className="text-teal-700 dark:text-teal-300">Workouts</div>
                 <div className="font-bold text-slate-900 dark:text-white text-base">
-                  {summary.byType.calc.correct} / {summary.byType.calc.total}
+                  {summary.byType.workout.correct} / {summary.byType.workout.total}
                 </div>
               </div>
             )}
@@ -857,6 +924,7 @@ export function QuizEngine({
         </div>
       )}
 
+      {/* Main Question Area + Navigator */}
       {filteredQuestions.length === 0 ? (
         <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-10 text-center">
           <p className="text-sm text-slate-600 dark:text-slate-400 mb-3">
@@ -865,15 +933,15 @@ export function QuizEngine({
           <button
             type="button"
             onClick={() => {
-              setTypeFilter("all");
-              setStatusFilter("all");
+              setTypeFilter('all');
+              setStatusFilter('all');
             }}
             className="px-4 py-2 rounded-xl bg-primary-600 text-white text-xs font-semibold"
           >
             Show All {summary.totalQuestions} Questions
           </button>
         </div>
-      ) : viewMode === "focus" ? (
+      ) : viewMode === 'focus' ? (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
           <div className="lg:col-span-8 space-y-4">
             {renderQuestionCard(filteredQuestions[focusIndex], focusIndex)}
@@ -897,9 +965,7 @@ export function QuizEngine({
                 type="button"
                 disabled={focusIndex >= filteredQuestions.length - 1}
                 onClick={() =>
-                  setFocusIndex((i) =>
-                    Math.min(filteredQuestions.length - 1, i + 1),
-                  )
+                  setFocusIndex((i) => Math.min(filteredQuestions.length - 1, i + 1))
                 }
                 className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-primary-600 hover:bg-primary-700 disabled:opacity-40 text-white text-sm font-semibold transition-colors"
               >
@@ -909,7 +975,8 @@ export function QuizEngine({
             </div>
           </div>
 
-          <aside className="lg:col-span-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 shadow-sm lg:sticky lg:top-20">
+          {/* Question Navigator */}
+          <aside className="lg:col-span-4 rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 shadow-soft lg:sticky lg:top-20">
             <div className="flex items-center justify-between mb-3">
               <h3 className="text-sm font-bold text-slate-900 dark:text-white">
                 Question Navigator
@@ -924,24 +991,24 @@ export function QuizEngine({
                 const ans = state.answers[q.id];
                 const answered = isQuestionAnswered(q, ans);
                 const isRevealed =
-                  state.mode === "exam"
+                  state.mode === 'exam'
                     ? state.examSubmitted
-                    : isTextQuestion(q)
-                      ? Boolean(state.checkedFillIds[q.id])
-                      : answered;
+                    : isTextType(q.type)
+                    ? Boolean(state.checkedTextIds[q.id])
+                    : answered;
                 const correct = isRevealed && isQuestionCorrect(q, ans);
                 const isFlagged = state.flaggedIds.includes(q.id);
                 const isCurrent = idx === focusIndex;
 
                 let cellClass =
-                  "bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-transparent";
+                  'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-transparent';
                 if (isRevealed) {
                   cellClass = correct
-                    ? "bg-emerald-100 dark:bg-emerald-900/50 text-emerald-800 dark:text-emerald-200 border-emerald-300 dark:border-emerald-700"
-                    : "bg-rose-100 dark:bg-rose-900/50 text-rose-800 dark:text-rose-200 border-rose-300 dark:border-rose-700";
+                    ? 'bg-emerald-100 dark:bg-emerald-900/50 text-emerald-800 dark:text-emerald-200 border-emerald-300 dark:border-emerald-700'
+                    : 'bg-rose-100 dark:bg-rose-900/50 text-rose-800 dark:text-rose-200 border-rose-300 dark:border-rose-700';
                 } else if (answered) {
                   cellClass =
-                    "bg-primary-100 dark:bg-primary-900/50 text-primary-800 dark:text-primary-200 border-primary-300 dark:border-primary-700";
+                    'bg-primary-100 dark:bg-primary-900/50 text-primary-800 dark:text-primary-200 border-primary-300 dark:border-primary-700';
                 }
 
                 return (
@@ -950,9 +1017,7 @@ export function QuizEngine({
                     type="button"
                     onClick={() => setFocusIndex(idx)}
                     className={`relative h-8 rounded-lg text-xs font-mono font-bold border transition-all ${cellClass} ${
-                      isCurrent
-                        ? "ring-2 ring-primary-500 ring-offset-1 dark:ring-offset-slate-900"
-                        : ""
+                      isCurrent ? 'ring-2 ring-primary-500 ring-offset-1 dark:ring-offset-slate-900' : ''
                     }`}
                   >
                     {idx + 1}
