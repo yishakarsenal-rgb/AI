@@ -1,8 +1,8 @@
-'use client';
+"use client";
 
-import React, { useState } from 'react';
-import { ChapterContent } from '@/data/chapters';
-import { ChapterId } from '@/data/questions';
+import React, { useState } from "react";
+import { ChapterContent } from "@/data/chapters";
+import { ChapterId } from "@/data/questions";
 import {
   BookOpenIcon,
   ClipboardCheckIcon,
@@ -10,9 +10,9 @@ import {
   MoonIcon,
   ShareIcon,
   SunIcon,
-} from './Icons';
+} from "./Icons";
 
-export type AppView = 'overview' | 'notes' | 'quiz';
+export type AppView = "overview" | "notes" | "quiz";
 
 interface NavbarProps {
   chapters: ChapterContent[];
@@ -58,7 +58,7 @@ export function Navbar({
         <div className="flex items-center justify-between gap-3 h-14">
           <button
             type="button"
-            onClick={() => onSelectView('overview')}
+            onClick={() => onSelectView("overview")}
             className="flex items-center gap-2.5 text-left group focus:outline-none"
           >
             <div className="w-8 h-8 rounded-lg bg-neutral-950 dark:bg-white text-white dark:text-black flex items-center justify-center transition-transform group-hover:scale-105">
@@ -81,22 +81,22 @@ export function Navbar({
           >
             <button
               type="button"
-              onClick={() => onSelectView('overview')}
+              onClick={() => onSelectView("overview")}
               className={`px-2.5 sm:px-3 py-1.5 rounded-md text-xs font-semibold transition-all ${
-                activeView === 'overview'
-                  ? 'bg-white dark:bg-black text-neutral-950 dark:text-white shadow-sm'
-                  : 'text-neutral-600 dark:text-neutral-400 hover:text-neutral-950 dark:hover:text-white'
+                activeView === "overview"
+                  ? "bg-white dark:bg-black text-neutral-950 dark:text-white shadow-sm"
+                  : "text-neutral-600 dark:text-neutral-400 hover:text-neutral-950 dark:hover:text-white"
               }`}
             >
               Home
             </button>
             <button
               type="button"
-              onClick={() => onSelectView('notes')}
+              onClick={() => onSelectView("notes")}
               className={`inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-md text-xs font-semibold transition-all ${
-                activeView === 'notes'
-                  ? 'bg-white dark:bg-black text-neutral-950 dark:text-white shadow-sm'
-                  : 'text-neutral-600 dark:text-neutral-400 hover:text-neutral-950 dark:hover:text-white'
+                activeView === "notes"
+                  ? "bg-white dark:bg-black text-neutral-950 dark:text-white shadow-sm"
+                  : "text-neutral-600 dark:text-neutral-400 hover:text-neutral-950 dark:hover:text-white"
               }`}
             >
               <BookOpenIcon className="w-3.5 h-3.5" />
@@ -104,16 +104,17 @@ export function Navbar({
             </button>
             <button
               type="button"
-              onClick={() => onSelectView('quiz')}
+              onClick={() => onSelectView("quiz")}
               className={`inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-md text-xs font-semibold transition-all ${
-                activeView === 'quiz'
-                  ? 'bg-white dark:bg-black text-neutral-950 dark:text-white shadow-sm'
-                  : 'text-neutral-600 dark:text-neutral-400 hover:text-neutral-950 dark:hover:text-white'
+                activeView === "quiz"
+                  ? "bg-white dark:bg-black text-neutral-950 dark:text-white shadow-sm"
+                  : "text-neutral-600 dark:text-neutral-400 hover:text-neutral-950 dark:hover:text-white"
               }`}
             >
               <ClipboardCheckIcon className="w-3.5 h-3.5" />
               <span>
-                Quiz{activeView !== 'overview' ? ` (${activeQuestionCount})` : ''}
+                Quiz
+                {activeView !== "overview" ? ` (${activeQuestionCount})` : ""}
               </span>
             </button>
           </nav>
@@ -134,13 +135,19 @@ export function Navbar({
               className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-black text-neutral-700 dark:text-neutral-200 hover:bg-neutral-100 dark:hover:bg-neutral-900 text-xs font-medium transition-colors"
             >
               <ShareIcon className="w-3.5 h-3.5" />
-              <span className="hidden sm:inline">{copied ? 'Copied' : 'Share'}</span>
+              <span className="hidden sm:inline">
+                {copied ? "Copied" : "Share"}
+              </span>
             </button>
 
             <button
               type="button"
               onClick={onToggleTheme}
-              aria-label={isDark ? 'Switch to pure light mode' : 'Switch to pure black dark mode'}
+              aria-label={
+                isDark
+                  ? "Switch to pure light mode"
+                  : "Switch to pure black dark mode"
+              }
               className="p-1.5 rounded-lg border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-black text-neutral-800 dark:text-neutral-200 hover:bg-neutral-100 dark:hover:bg-neutral-900 transition-colors"
             >
               {isDark ? (
@@ -152,8 +159,7 @@ export function Navbar({
           </div>
         </div>
 
-        {/* Sub-bar Chapter Switcher when reading Notes or taking Quiz */}
-        {activeView !== 'overview' && (
+        {activeView !== "overview" && (
           <div className="flex items-center gap-2 py-2 border-t border-neutral-200/70 dark:border-neutral-800/80 overflow-x-auto no-scrollbar">
             <span className="text-[11px] font-semibold uppercase tracking-wider text-neutral-400 dark:text-neutral-500 shrink-0 mr-1">
               Chapters
@@ -167,8 +173,8 @@ export function Navbar({
                   onClick={() => onSelectChapter(ch.id)}
                   className={`px-3 py-1 rounded-full text-xs font-semibold whitespace-nowrap transition-all border ${
                     isSelected
-                      ? 'bg-neutral-950 dark:bg-white text-white dark:text-black border-neutral-950 dark:border-white'
-                      : 'bg-white dark:bg-black text-neutral-600 dark:text-neutral-400 border-neutral-200 dark:border-neutral-800 hover:border-neutral-400 dark:hover:border-neutral-600 hover:text-neutral-950 dark:hover:text-white'
+                      ? "bg-neutral-950 dark:bg-white text-white dark:text-black border-neutral-950 dark:border-white"
+                      : "bg-white dark:bg-black text-neutral-600 dark:text-neutral-400 border-neutral-200 dark:border-neutral-800 hover:border-neutral-400 dark:hover:border-neutral-600 hover:text-neutral-950 dark:hover:text-white"
                   }`}
                 >
                   {ch.shortTitle}
