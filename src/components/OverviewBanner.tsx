@@ -148,7 +148,6 @@ export function OverviewBanner({
                 </div>
 
                 <div className="space-y-4">
-                  {/* Question Split Pills */}
                   <div className="flex flex-wrap gap-1.5 text-[11px] font-medium text-neutral-600 dark:text-neutral-400">
                     <span className="px-2 py-0.5 rounded-md bg-neutral-100 dark:bg-neutral-900">
                       30 T/F
