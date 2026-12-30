@@ -46,9 +46,7 @@ export function Navbar({
       await navigator.clipboard.writeText(window.location.href);
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
-    } catch {
-      // Clipboard fallback ignored
-    }
+    } catch {}
   };
 
   return (
