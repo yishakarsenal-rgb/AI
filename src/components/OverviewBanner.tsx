@@ -1,14 +1,14 @@
-'use client';
+"use client";
 
-import React from 'react';
-import { ChapterContent } from '@/data/chapters';
-import { ChapterId } from '@/data/questions';
+import React from "react";
+import { ChapterContent } from "@/data/chapters";
+import { ChapterId } from "@/data/questions";
 import {
   BookOpenIcon,
   CheckCircleIcon,
   ChevronRightIcon,
   ClipboardCheckIcon,
-} from './Icons';
+} from "./Icons";
 
 export interface ChapterStats {
   reviewedSections: number;
@@ -24,7 +24,7 @@ interface OverviewBannerProps {
   totalAnswered: number;
   totalCorrect: number;
   totalQuestions: number;
-  onNavigate: (chapter: ChapterId, view: 'notes' | 'quiz') => void;
+  onNavigate: (chapter: ChapterId, view: "notes" | "quiz") => void;
 }
 
 export function OverviewBanner({
@@ -54,15 +54,16 @@ export function OverviewBanner({
               Master Chapters 1–4 before exam day.
             </h1>
             <p className="text-sm sm:text-base text-neutral-600 dark:text-neutral-400 leading-relaxed">
-              Structured lecture notes, comparison tables, search &amp; logic derivations, plus{' '}
+              Structured lecture notes, comparison tables, search &amp; logic
+              derivations, plus{" "}
               <span className="font-semibold text-neutral-950 dark:text-white">
                 {totalQuestions} practice questions
-              </span>{' '}
-              covering True/False, Multiple Choice, Fill-in-the-Blank, and Step-by-Step Workouts.
+              </span>{" "}
+              covering True/False, Multiple Choice, Fill-in-the-Blank, and
+              Step-by-Step Workouts.
             </p>
           </div>
 
-          {/* Global Progress Metric Box */}
           <div className="lg:w-72 shrink-0 rounded-xl border border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-black p-4 space-y-2.5">
             <div className="flex items-center justify-between text-xs">
               <span className="font-semibold text-neutral-500 dark:text-neutral-400 uppercase tracking-wider">
@@ -82,7 +83,11 @@ export function OverviewBanner({
               <span>
                 {totalAnswered} / {totalQuestions} answered
               </span>
-              <span>{overallAcc !== null ? `${overallAcc}% accuracy` : 'Ready to start'}</span>
+              <span>
+                {overallAcc !== null
+                  ? `${overallAcc}% accuracy`
+                  : "Ready to start"}
+              </span>
             </div>
           </div>
         </div>
@@ -167,11 +172,12 @@ export function OverviewBanner({
                     <div className="flex items-center justify-between text-xs text-neutral-500 dark:text-neutral-400">
                       <span className="inline-flex items-center gap-1.5">
                         <CheckCircleIcon className="w-3.5 h-3.5 text-emerald-500" />
-                        {stats.reviewedSections}/{stats.totalSections} note sections
+                        {stats.reviewedSections}/{stats.totalSections} note
+                        sections
                       </span>
                       <span className="font-mono font-semibold text-neutral-800 dark:text-neutral-200">
                         {stats.answeredCount}/{stats.totalQuestions} Qs
-                        {accuracy !== null ? ` • ${accuracy}%` : ''}
+                        {accuracy !== null ? ` • ${accuracy}%` : ""}
                       </span>
                     </div>
                     <div className="h-1.5 w-full rounded-full bg-neutral-100 dark:bg-neutral-900 overflow-hidden">
@@ -186,7 +192,7 @@ export function OverviewBanner({
                   <div className="grid grid-cols-2 gap-2.5 pt-1">
                     <button
                       type="button"
-                      onClick={() => onNavigate(chapter.id, 'notes')}
+                      onClick={() => onNavigate(chapter.id, "notes")}
                       className="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-black text-neutral-900 dark:text-white hover:bg-neutral-100 dark:hover:bg-neutral-900 text-xs sm:text-sm font-semibold transition-colors"
                     >
                       <BookOpenIcon className="w-4 h-4" />
@@ -194,7 +200,7 @@ export function OverviewBanner({
                     </button>
                     <button
                       type="button"
-                      onClick={() => onNavigate(chapter.id, 'quiz')}
+                      onClick={() => onNavigate(chapter.id, "quiz")}
                       className="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-neutral-950 dark:bg-white text-white dark:text-black hover:bg-neutral-800 dark:hover:bg-neutral-200 text-xs sm:text-sm font-semibold transition-colors"
                     >
                       <ClipboardCheckIcon className="w-4 h-4" />
