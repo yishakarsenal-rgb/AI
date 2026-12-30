@@ -74,7 +74,6 @@ export function Navbar({
             </div>
           </button>
 
-          {/* Primary Navigation: Overview / Notes / Quiz */}
           <nav
             aria-label="Primary Navigation"
             className="inline-flex items-center rounded-lg p-0.5 bg-neutral-100 dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800"
