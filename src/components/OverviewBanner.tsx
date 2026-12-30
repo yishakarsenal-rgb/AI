@@ -93,7 +93,6 @@ export function OverviewBanner({
         </div>
       </section>
 
-      {/* 4 Chapter Cards */}
       <section className="space-y-4">
         <div className="flex items-center justify-between">
           <h2 className="text-lg font-bold tracking-tight text-neutral-950 dark:text-white">
