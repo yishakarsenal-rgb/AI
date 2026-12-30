@@ -160,9 +160,7 @@ export function MainApp() {
         quizState: quizStates,
       };
       localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
-    } catch {
-      // Ignore quota errors
-    }
+    } catch {}
   }, [hydrated, isDark, reviewedSections, quizStates]);
 
   const handleToggleTheme = () => {
