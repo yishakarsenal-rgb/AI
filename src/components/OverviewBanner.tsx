@@ -165,7 +165,6 @@ export function OverviewBanner({
                     )}
                   </div>
 
-                  {/* Progress Bar */}
                   <div className="space-y-1.5">
                     <div className="flex items-center justify-between text-xs text-neutral-500 dark:text-neutral-400">
                       <span className="inline-flex items-center gap-1.5">
