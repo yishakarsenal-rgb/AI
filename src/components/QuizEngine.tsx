@@ -879,7 +879,6 @@ export function QuizEngine({
           </div>
         </div>
 
-        {/* Clean Progress Bar + Score Row */}
         {state.mode === "exam" ? (
           <div className="rounded-xl bg-neutral-50 dark:bg-black border border-neutral-200 dark:border-neutral-800 p-3.5 flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-4 text-xs sm:text-sm">
