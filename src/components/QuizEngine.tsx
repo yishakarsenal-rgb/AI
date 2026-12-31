@@ -1098,7 +1098,6 @@ export function QuizEngine({
             </div>
           </div>
 
-          {/* Desktop Question Palette */}
           <aside className="hidden lg:block lg:col-span-4 rounded-2xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-950 p-4 lg:sticky lg:top-28">
             <div className="flex items-center justify-between mb-3">
               <h3 className="text-sm font-bold text-neutral-950 dark:text-white">
