@@ -185,7 +185,6 @@ export function OverviewBanner({
                     </div>
                   </div>
 
-                  
                   <div className="grid grid-cols-2 gap-2.5 pt-1">
                     <button
                       type="button"
