@@ -435,7 +435,6 @@ export function QuizEngine({
           </div>
         )}
 
-        {/* MCQ Controls */}
         {q.type === "mcq" && (
           <div className="space-y-2.5">
             {(q as McqQuestion).options.map((opt, idx) => {
