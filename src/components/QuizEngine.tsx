@@ -555,7 +555,6 @@ export function QuizEngine({
           </div>
         )}
 
-        {/* Calculation / Workout Controls */}
         {q.type === "workout" && (
           <div className="space-y-3">
             <div className="flex items-center justify-between text-xs text-neutral-500 dark:text-neutral-400">
