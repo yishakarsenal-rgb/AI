@@ -1020,7 +1020,6 @@ export function QuizEngine({
         </div>
       )}
 
-      {/* Main Question Area */}
       {filteredQuestions.length === 0 ? (
         <div className="rounded-2xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-950 p-10 text-center">
           <p className="text-sm text-neutral-600 dark:text-neutral-400 mb-3">
