@@ -734,7 +734,6 @@ export function QuizEngine({
 
   return (
     <div className="space-y-5">
-      {/* Compact Workspace Toolbar */}
       <div className="rounded-2xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-950 p-4 sm:p-5 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
