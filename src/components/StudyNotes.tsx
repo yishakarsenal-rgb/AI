@@ -123,7 +123,6 @@ export function StudyNotes({
         </div>
       </div>
 
-      {/* Desktop Sticky Sidebar TOC */}
       <aside className="no-print hidden lg:block lg:col-span-4 xl:col-span-3 lg:sticky lg:top-28 space-y-4">
         <div className="rounded-2xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-950 p-4">
           <div className="flex items-center justify-between mb-3">
