@@ -200,7 +200,6 @@ export function StudyNotes({
         </div>
       </aside>
 
-      {/* Main Notes Content */}
       <div className="lg:col-span-8 xl:col-span-9 space-y-6">
         <div className="rounded-2xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-950 p-6 sm:p-8 animate-card-enter">
           <div className="flex flex-wrap items-center justify-between gap-3 mb-2">
