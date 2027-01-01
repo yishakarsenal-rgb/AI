@@ -1,13 +1,13 @@
-'use client';
+"use client";
 
-import React, { useEffect, useMemo, useState } from 'react';
-import { ChapterContent } from '@/data/chapters';
+import React, { useEffect, useMemo, useState } from "react";
+import { ChapterContent } from "@/data/chapters";
 import {
   CheckCircleIcon,
   ClipboardCheckIcon,
   SearchIcon,
   SparklesIcon,
-} from './Icons';
+} from "./Icons";
 
 interface StudyNotesProps {
   chapter: ChapterContent;
@@ -24,29 +24,33 @@ export function StudyNotes({
   onToggleReviewed,
   onStartQuiz,
 }: StudyNotesProps) {
-  const [searchQuery, setSearchQuery] = useState('');
+  const [searchQuery, setSearchQuery] = useState("");
   const [activeSectionId, setActiveSectionId] = useState<string>(
-    chapter.sections[0]?.id ?? ''
+    chapter.sections[0]?.id ?? "",
   );
 
   useEffect(() => {
-    setSearchQuery('');
-    setActiveSectionId(chapter.sections[0]?.id ?? '');
+    setSearchQuery("");
+    setActiveSectionId(chapter.sections[0]?.id ?? "");
   }, [chapter.id, chapter.sections]);
 
   const filteredSections = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
     if (!q) return chapter.sections;
     return chapter.sections.filter((sec) => {
-      if (sec.title.toLowerCase().includes(q) || sec.summary.toLowerCase().includes(q)) {
+      if (
+        sec.title.toLowerCase().includes(q) ||
+        sec.summary.toLowerCase().includes(q)
+      ) {
         return true;
       }
-      if (sec.keyTakeaways.some((t) => t.toLowerCase().includes(q))) return true;
+      if (sec.keyTakeaways.some((t) => t.toLowerCase().includes(q)))
+        return true;
       if (
         sec.blocks.some(
           (b) =>
             (b.heading && b.heading.toLowerCase().includes(q)) ||
-            b.points.some((p) => p.toLowerCase().includes(q))
+            b.points.some((p) => p.toLowerCase().includes(q)),
         )
       ) {
         return true;
@@ -55,7 +59,9 @@ export function StudyNotes({
         sec.tables?.some(
           (tbl) =>
             tbl.headers.some((h) => h.toLowerCase().includes(q)) ||
-            tbl.rows.some((r) => r.some((cell) => cell.toLowerCase().includes(q)))
+            tbl.rows.some((r) =>
+              r.some((cell) => cell.toLowerCase().includes(q)),
+            ),
         )
       ) {
         return true;
@@ -65,7 +71,7 @@ export function StudyNotes({
           (item) =>
             item.period.toLowerCase().includes(q) ||
             item.title.toLowerCase().includes(q) ||
-            item.detail.toLowerCase().includes(q)
+            item.detail.toLowerCase().includes(q),
         )
       ) {
         return true;
@@ -79,13 +85,12 @@ export function StudyNotes({
     setActiveSectionId(id);
     const el = document.getElementById(`section-${id}`);
     if (el) {
-      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      el.scrollIntoView({ behavior: "smooth", block: "start" });
     }
   };
 
   return (
     <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-      {/* Mobile Quick Section Strip + Search */}
       <div className="no-print lg:hidden space-y-3">
         <div className="relative">
           <SearchIcon className="w-4 h-4 text-neutral-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
@@ -107,8 +112,8 @@ export function StudyNotes({
                 onClick={() => scrollToSection(sec.id)}
                 className={`px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap border transition-colors ${
                   isActive
-                    ? 'bg-neutral-950 dark:bg-white text-white dark:text-black border-neutral-950 dark:border-white'
-                    : 'bg-white dark:bg-neutral-950 text-neutral-600 dark:text-neutral-400 border-neutral-200 dark:border-neutral-800'
+                    ? "bg-neutral-950 dark:bg-white text-white dark:text-black border-neutral-950 dark:border-white"
+                    : "bg-white dark:bg-neutral-950 text-neutral-600 dark:text-neutral-400 border-neutral-200 dark:border-neutral-800"
                 }`}
               >
                 {sec.title}
@@ -157,15 +162,17 @@ export function StudyNotes({
                   onClick={() => scrollToSection(sec.id)}
                   className={`w-full flex items-center justify-between gap-2 text-left px-3 py-2 rounded-xl text-xs transition-colors ${
                     isActive
-                      ? 'bg-neutral-950 dark:bg-white text-white dark:text-black font-semibold'
-                      : 'text-neutral-600 dark:text-neutral-400 hover:bg-neutral-100 dark:hover:bg-neutral-900 hover:text-neutral-950 dark:hover:text-white'
+                      ? "bg-neutral-950 dark:bg-white text-white dark:text-black font-semibold"
+                      : "text-neutral-600 dark:text-neutral-400 hover:bg-neutral-100 dark:hover:bg-neutral-900 hover:text-neutral-950 dark:hover:text-white"
                   }`}
                 >
                   <span className="truncate">{sec.title}</span>
                   {isReviewed && (
                     <CheckCircleIcon
                       className={`w-3.5 h-3.5 shrink-0 ${
-                        isActive ? 'text-emerald-400 dark:text-emerald-600' : 'text-emerald-500'
+                        isActive
+                          ? "text-emerald-400 dark:text-emerald-600"
+                          : "text-emerald-500"
                       }`}
                     />
                   )}
@@ -220,7 +227,7 @@ export function StudyNotes({
             </p>
             <button
               type="button"
-              onClick={() => setSearchQuery('')}
+              onClick={() => setSearchQuery("")}
               className="px-4 py-2 rounded-xl bg-neutral-950 dark:bg-white text-white dark:text-black text-xs font-semibold"
             >
               Clear Search
@@ -249,80 +256,86 @@ export function StudyNotes({
                     onClick={() => onToggleReviewed(section.id)}
                     className={`no-print inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border transition-colors shrink-0 ${
                       isReviewed
-                        ? 'bg-emerald-50 dark:bg-emerald-950/40 border-emerald-300 dark:border-emerald-800 text-emerald-700 dark:text-emerald-300'
-                        : 'bg-neutral-50 dark:bg-neutral-900 border-neutral-200 dark:border-neutral-800 text-neutral-600 dark:text-neutral-300 hover:bg-neutral-100 dark:hover:bg-neutral-800'
+                        ? "bg-emerald-50 dark:bg-emerald-950/40 border-emerald-300 dark:border-emerald-800 text-emerald-700 dark:text-emerald-300"
+                        : "bg-neutral-50 dark:bg-neutral-900 border-neutral-200 dark:border-neutral-800 text-neutral-600 dark:text-neutral-300 hover:bg-neutral-100 dark:hover:bg-neutral-800"
                     }`}
                   >
                     <CheckCircleIcon className="w-4 h-4" />
-                    <span>{isReviewed ? 'Reviewed' : 'Mark Reviewed'}</span>
+                    <span>{isReviewed ? "Reviewed" : "Mark Reviewed"}</span>
                   </button>
                 </div>
 
                 {/* Chapter 2 Agent-Environment Loop */}
-                {chapter.id === 2 && section.id === 'turing-and-agent-basics' && (
-                  <div className="rounded-xl border border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-black p-4 sm:p-5">
-                    <p className="text-[11px] font-mono font-bold uppercase tracking-wider text-neutral-500 dark:text-neutral-400 mb-3">
-                      Agent–Environment Interaction Loop
-                    </p>
-                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 items-center text-center text-xs sm:text-sm">
-                      <div className="rounded-xl bg-white dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 p-3">
-                        <div className="font-bold text-neutral-950 dark:text-white">Environment</div>
-                        <div className="text-xs text-neutral-500 dark:text-neutral-400 mt-0.5">
-                          World state &amp; dynamics
+                {chapter.id === 2 &&
+                  section.id === "turing-and-agent-basics" && (
+                    <div className="rounded-xl border border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-black p-4 sm:p-5">
+                      <p className="text-[11px] font-mono font-bold uppercase tracking-wider text-neutral-500 dark:text-neutral-400 mb-3">
+                        Agent–Environment Interaction Loop
+                      </p>
+                      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 items-center text-center text-xs sm:text-sm">
+                        <div className="rounded-xl bg-white dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 p-3">
+                          <div className="font-bold text-neutral-950 dark:text-white">
+                            Environment
+                          </div>
+                          <div className="text-xs text-neutral-500 dark:text-neutral-400 mt-0.5">
+                            World state &amp; dynamics
+                          </div>
                         </div>
-                      </div>
-                      <div className="flex flex-col gap-2">
-                        <div className="rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/70 px-3 py-1.5 text-xs font-semibold text-emerald-800 dark:text-emerald-300">
-                          Sensors → Percepts →
+                        <div className="flex flex-col gap-2">
+                          <div className="rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/70 px-3 py-1.5 text-xs font-semibold text-emerald-800 dark:text-emerald-300">
+                            Sensors → Percepts →
+                          </div>
+                          <div className="rounded-lg bg-neutral-100 dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 px-3 py-1.5 text-xs font-semibold text-neutral-800 dark:text-neutral-200">
+                            ← Effectors ← Actions
+                          </div>
                         </div>
-                        <div className="rounded-lg bg-neutral-100 dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 px-3 py-1.5 text-xs font-semibold text-neutral-800 dark:text-neutral-200">
-                          ← Effectors ← Actions
-                        </div>
-                      </div>
-                      <div className="rounded-xl bg-white dark:bg-neutral-950 border border-neutral-900 dark:border-white p-3">
-                        <div className="font-bold text-neutral-950 dark:text-white">
-                          Intelligent Agent
-                        </div>
-                        <div className="text-xs text-neutral-500 dark:text-neutral-400 mt-0.5 font-mono">
-                          f : P* → A
+                        <div className="rounded-xl bg-white dark:bg-neutral-950 border border-neutral-900 dark:border-white p-3">
+                          <div className="font-bold text-neutral-950 dark:text-white">
+                            Intelligent Agent
+                          </div>
+                          <div className="text-xs text-neutral-500 dark:text-neutral-400 mt-0.5 font-mono">
+                            f : P* → A
+                          </div>
                         </div>
                       </div>
                     </div>
-                  </div>
-                )}
+                  )}
 
                 {/* Chapter 4 KB Tell/Ask Architecture */}
-                {chapter.id === 4 && section.id === 'kb-agents-and-representation' && (
-                  <div className="rounded-xl border border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-black p-4 sm:p-5">
-                    <p className="text-[11px] font-mono font-bold uppercase tracking-wider text-neutral-500 dark:text-neutral-400 mb-3">
-                      Knowledge-Based Agent Architecture
-                    </p>
-                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 items-center text-center text-xs sm:text-sm">
-                      <div className="rounded-xl bg-white dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 p-3">
-                        <div className="font-bold text-neutral-950 dark:text-white">Knowledge Base (KB)</div>
-                        <div className="text-xs text-neutral-500 dark:text-neutral-400 mt-0.5">
-                          Facts &amp; Rules (Sentences)
+                {chapter.id === 4 &&
+                  section.id === "kb-agents-and-representation" && (
+                    <div className="rounded-xl border border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-black p-4 sm:p-5">
+                      <p className="text-[11px] font-mono font-bold uppercase tracking-wider text-neutral-500 dark:text-neutral-400 mb-3">
+                        Knowledge-Based Agent Architecture
+                      </p>
+                      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 items-center text-center text-xs sm:text-sm">
+                        <div className="rounded-xl bg-white dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 p-3">
+                          <div className="font-bold text-neutral-950 dark:text-white">
+                            Knowledge Base (KB)
+                          </div>
+                          <div className="text-xs text-neutral-500 dark:text-neutral-400 mt-0.5">
+                            Facts &amp; Rules (Sentences)
+                          </div>
                         </div>
-                      </div>
-                      <div className="flex flex-col gap-2">
-                        <div className="rounded-lg bg-neutral-100 dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 px-3 py-1.5 text-xs font-semibold text-neutral-800 dark:text-neutral-200">
-                          TELL (New Percepts) →
+                        <div className="flex flex-col gap-2">
+                          <div className="rounded-lg bg-neutral-100 dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 px-3 py-1.5 text-xs font-semibold text-neutral-800 dark:text-neutral-200">
+                            TELL (New Percepts) →
+                          </div>
+                          <div className="rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/70 px-3 py-1.5 text-xs font-semibold text-emerald-800 dark:text-emerald-300">
+                            ← ASK (Inferred Answers)
+                          </div>
                         </div>
-                        <div className="rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/70 px-3 py-1.5 text-xs font-semibold text-emerald-800 dark:text-emerald-300">
-                          ← ASK (Inferred Answers)
-                        </div>
-                      </div>
-                      <div className="rounded-xl bg-white dark:bg-neutral-950 border border-neutral-900 dark:border-white p-3">
-                        <div className="font-bold text-neutral-950 dark:text-white">
-                          Inference Engine
-                        </div>
-                        <div className="text-xs text-neutral-500 dark:text-neutral-400 mt-0.5 font-mono">
-                          KB ⊢ α (Proof)
+                        <div className="rounded-xl bg-white dark:bg-neutral-950 border border-neutral-900 dark:border-white p-3">
+                          <div className="font-bold text-neutral-950 dark:text-white">
+                            Inference Engine
+                          </div>
+                          <div className="text-xs text-neutral-500 dark:text-neutral-400 mt-0.5 font-mono">
+                            KB ⊢ α (Proof)
+                          </div>
                         </div>
                       </div>
                     </div>
-                  </div>
-                )}
+                  )}
 
                 <div className="space-y-5">
                   {section.blocks.map((block, idx) => (
@@ -417,8 +430,8 @@ export function StudyNotes({
                                     key={cIdx}
                                     className={`px-4 py-2.5 align-top ${
                                       cIdx === 0
-                                        ? 'font-semibold text-neutral-950 dark:text-white'
-                                        : 'text-neutral-600 dark:text-neutral-400'
+                                        ? "font-semibold text-neutral-950 dark:text-white"
+                                        : "text-neutral-600 dark:text-neutral-400"
                                     }`}
                                   >
                                     {cell}
@@ -443,7 +456,9 @@ export function StudyNotes({
                         key={kIdx}
                         className="text-xs sm:text-sm text-amber-950 dark:text-amber-100/90 flex items-start gap-2"
                       >
-                        <span className="font-bold text-amber-600 dark:text-amber-400">•</span>
+                        <span className="font-bold text-amber-600 dark:text-amber-400">
+                          •
+                        </span>
                         <span>{tk}</span>
                       </li>
                     ))}
@@ -462,8 +477,8 @@ export function StudyNotes({
             </h3>
             <p className="text-sm text-neutral-400 mt-0.5">
               {chapter.hasCalculations
-                ? '30 True/False, 30 Multiple Choice, 20 Fill-in-the-Blank, and 35 Calculation/Workout problems.'
-                : '30 True/False, 30 Multiple Choice, and 20 Fill-in-the-Blank questions.'}
+                ? "30 True/False, 30 Multiple Choice, 20 Fill-in-the-Blank, and 35 Calculation/Workout problems."
+                : "30 True/False, 30 Multiple Choice, and 20 Fill-in-the-Blank questions."}
             </p>
           </div>
           <button
