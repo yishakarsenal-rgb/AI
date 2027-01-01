@@ -107,7 +107,6 @@ export function QuizEngine({
     setConfirmReset(false);
     setShowMobilePalette(false);
     setElapsedSeconds(0);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [chapterId]);
 
   useEffect(() => {
