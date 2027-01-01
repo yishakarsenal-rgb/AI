@@ -385,7 +385,6 @@ export function QuizEngine({
           </button>
         </div>
 
-        {/* Question Prompt */}
         <h3 className="text-base sm:text-[17px] font-semibold text-neutral-950 dark:text-white leading-relaxed mb-5">
           {q.question}
         </h3>
