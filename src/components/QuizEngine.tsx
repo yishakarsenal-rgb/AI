@@ -356,7 +356,6 @@ export function QuizEngine({
             : "border-neutral-200 dark:border-neutral-800"
         }`}
       >
-        {/* Top Metadata Row */}
         <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
           <div className="flex flex-wrap items-center gap-2">
             <span className="inline-flex items-center justify-center px-2.5 py-1 rounded-md bg-neutral-100 dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 text-neutral-950 dark:text-white font-mono text-xs font-bold">
